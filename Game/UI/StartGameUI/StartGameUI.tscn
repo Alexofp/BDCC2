@@ -29,7 +29,7 @@ layout_mode = 2
 size_flags_vertical = 3
 tab_alignment = 1
 tab_sizing = 3
-current_tab = 2
+current_tab = 4
 
 [node name="Gamemode" type="MarginContainer" parent="VBoxContainer/Tabs" unique_id=865200540]
 unique_name_in_owner = true
@@ -68,6 +68,7 @@ layout_mode = 2
 
 [node name="Player" type="MarginContainer" parent="VBoxContainer/Tabs" unique_id=1182394681]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
@@ -100,7 +101,6 @@ charCreatorHide = NodePath("../../..")
 
 [node name="Overview" type="MarginContainer" parent="VBoxContainer/Tabs" unique_id=936761894]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
@@ -108,20 +108,32 @@ theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 metadata/_tab_index = 4
 
-[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Tabs/Overview" unique_id=1109493336]
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/Tabs/Overview" unique_id=576995909]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Tabs/Overview/CenterContainer" unique_id=1834894751]
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Tabs/Overview/ScrollContainer" unique_id=1109493336]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Tabs/Overview/ScrollContainer/CenterContainer" unique_id=1834894751]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 
-[node name="ReasonLabel" type="Label" parent="VBoxContainer/Tabs/Overview/CenterContainer/VBoxContainer" unique_id=523788552]
+[node name="OverviewLabel" type="Label" parent="VBoxContainer/Tabs/Overview/ScrollContainer/CenterContainer/VBoxContainer" unique_id=205162239]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="ReasonLabel" type="Label" parent="VBoxContainer/Tabs/Overview/ScrollContainer/CenterContainer/VBoxContainer" unique_id=523788552]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="StartGameButton" type="Button" parent="VBoxContainer/Tabs/Overview/CenterContainer/VBoxContainer" unique_id=2049909309]
+[node name="StartGameButton" type="Button" parent="VBoxContainer/Tabs/Overview/ScrollContainer/CenterContainer/VBoxContainer" unique_id=2049909309]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
@@ -156,7 +168,7 @@ text = "Next Tab"
 [connection signal="onPresetSelected" from="VBoxContainer/Tabs/Player/PresetSelectorUI" to="." method="_on_preset_selector_ui_on_preset_selected"]
 [connection signal="visibility_changed" from="VBoxContainer/Tabs/Population" to="." method="_on_population_visibility_changed"]
 [connection signal="visibility_changed" from="VBoxContainer/Tabs/Overview" to="." method="_on_overview_visibility_changed"]
-[connection signal="pressed" from="VBoxContainer/Tabs/Overview/CenterContainer/VBoxContainer/StartGameButton" to="." method="_on_start_game_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Tabs/Overview/ScrollContainer/CenterContainer/VBoxContainer/StartGameButton" to="." method="_on_start_game_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/CancelButton" to="." method="_on_cancel_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/PrevTabButton" to="." method="_on_prev_tab_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/NextTabButton" to="." method="_on_next_tab_button_pressed"]

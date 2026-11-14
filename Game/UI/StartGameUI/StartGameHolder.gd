@@ -70,3 +70,35 @@ func applySecondTabSetting(_settingID:String, _value) -> bool:
 #func createGameMode() -> GameModeBase:
 #	var theScene:PackedScene = load(gameModeDef.scenePath)
 #	return theScene.instantiate()
+
+func getOverviewTexts() -> Array[String]:
+	var result:Array[String]
+	
+	var popAm:int = population.size()
+	result.append("Total npc population: "+str(popAm))
+	var charTypeToAm:Dictionary[int, int]
+	var charsWithPenis:int = 0
+	var charsWithVag:int = 0
+	for theChar:StartGameCharHolder in population:
+		if(!charTypeToAm.has(theChar.charType)):
+			charTypeToAm[theChar.charType] = 1
+		else:
+			charTypeToAm[theChar.charType] += 1
+		if(theChar.preset.hasPenis()):
+			charsWithPenis += 1
+		if(theChar.preset.hasVagina()):
+			charsWithVag += 1
+
+	for theCharTypeID:int in charTypeToAm:
+		var theCharType:CharacterTypeBase = GlobalRegistry.getCharacterType(theCharTypeID)
+		var theAm:int = charTypeToAm[theCharTypeID]
+		if(!theCharType):
+			result.append("Unknown: "+str(theAm))
+		else:
+			result.append(theCharType.getName()+": "+str(theAm))
+	result.append("")
+	var charsWithPenisShare:float = (float(charsWithPenis) / float(popAm)) if popAm != 0 else 0.0
+	var charsWithVagShare:float = (float(charsWithVag) / float(popAm)) if popAm != 0 else 0.0
+	result.append("Characters with a penis: "+str(charsWithPenis)+" ("+str(Util.roundF(charsWithPenisShare*100.0, 1))+"%)")
+	result.append("Characters with a vagina: "+str(charsWithVag)+" ("+str(Util.roundF(charsWithVagShare*100.0, 1))+"%)")
+	return result

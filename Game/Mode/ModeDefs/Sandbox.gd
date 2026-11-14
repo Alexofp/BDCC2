@@ -1,6 +1,6 @@
 extends GameModeDef
 
-var population:int = 5
+var population:int = 30
 var prisonName:String = "BDCC"
 var map:String = "Prison"
 

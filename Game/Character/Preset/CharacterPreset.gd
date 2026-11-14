@@ -142,8 +142,8 @@ func applyToCharacter(_char:BaseCharacter):
 	_char.applyCharChange(CharOption.walkAnim, walkAnim)
 	_char.applyCharChange(CharOption.idleAnim, idleAnim)
 	
-	for bodypartSlot in _char.bodyparts.keys():
-		_char.removeGenericPart(BaseCharacter.GENERIC_BODYPARTS, bodypartSlot)
+	for bodypartSlot:String in _char.bodyparts.keys():
+		_char.removeGenericPart(BaseCharacter.GENERIC_BODYPARTS, BodypartSlot.slotFromString(bodypartSlot))
 		
 	_char.skinTypes.loadData(skinTypes.saveData().duplicate(true))
 	_char.traitHolder.loadData(traitHolder.saveData().duplicate(true))
@@ -295,3 +295,14 @@ func isSameAs(_otherPreset:CharacterPreset) -> bool:
 	#if(charName != _otherPreset.charName):
 	#	return false
 	return true
+
+func hasPenis() -> bool:
+	return bodyparts.has(BodypartSlot.slotToString(BodypartSlot.Penis))
+
+func hasVagina() -> bool: # Hack-ish but whatever
+	var theBodySlot:String = BodypartSlot.slotToString(BodypartSlot.Body)
+	if(!bodyparts.has(theBodySlot)):
+		return false
+	var theBodyStuff:Dictionary = bodyparts[theBodySlot]
+	var theBodyData:Dictionary = theBodyStuff.get("data", {})
+	return !!theBodyData.get("options", {}).get("vagina", false)

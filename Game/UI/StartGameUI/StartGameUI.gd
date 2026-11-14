@@ -17,6 +17,7 @@ class_name StartGameUI
 @onready var v_box_container: VBoxContainer = %VBoxContainer
 @onready var preset_selector_ui: HBoxContainer = %PresetSelectorUI
 @onready var population_list_ui: HBoxContainer = %PopulationListUI
+@onready var overview_label: Label = %OverviewLabel
 
 var game:StartGameHolder = StartGameHolder.new()
 
@@ -81,7 +82,12 @@ func _on_overview_visibility_changed() -> void:
 		else:
 			reason_label.visible = true
 			reason_label.text = theRes
-
+		var theOverviewTexts:Array[String] = game.getOverviewTexts()
+		if(theOverviewTexts.is_empty()):
+			overview_label.visible = false
+		else:
+			overview_label.visible = true
+			overview_label.text = Util.join(theOverviewTexts, "\n")
 
 func _on_tabs_tab_changed(_tab: int) -> void:
 	if(game):
