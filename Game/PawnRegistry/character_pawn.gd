@@ -758,6 +758,15 @@ func getSitPropHandler() -> PropHandlerBase:
 		return null
 	return theProp
 
+func getName() -> String:
+	return getCharacter().getName()
+
+func getFullName() -> String:
+	return getCharacter().getFullName()
+
+func getLastName() -> String:
+	return getCharacter().getLastName()
+
 func getState() -> int:
 	return pawnState
 
@@ -1004,6 +1013,10 @@ func canRecoverFromDefeat() -> bool:
 	return combatMovePlayer.canRecoverFromDefeat()
 
 func canBeHelpedToRecoverFromDefeat(_otherPawn:CharacterPawn) -> bool:
+	if(_otherPawn):
+		var theBuffsHolder:BuffsHolder = _otherPawn.getBuffsHolder()
+		if(theBuffsHolder.hasBoundArms() || theBuffsHolder.hasBlockedHands()):
+			return false
 	if(!isDefeated()):
 		return false
 	return true

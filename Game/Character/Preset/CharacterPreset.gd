@@ -142,8 +142,8 @@ func applyToCharacter(_char:BaseCharacter):
 	_char.applyCharChange(CharOption.walkAnim, walkAnim)
 	_char.applyCharChange(CharOption.idleAnim, idleAnim)
 	
-	for bodypartSlot:String in _char.bodyparts.keys():
-		_char.removeGenericPart(BaseCharacter.GENERIC_BODYPARTS, BodypartSlot.slotFromString(bodypartSlot))
+	for bodypartSlot:int in _char.bodyparts.keys():
+		_char.removeGenericPart(BaseCharacter.GENERIC_BODYPARTS, bodypartSlot)
 		
 	_char.skinTypes.loadData(skinTypes.saveData().duplicate(true))
 	_char.traitHolder.loadData(traitHolder.saveData().duplicate(true))

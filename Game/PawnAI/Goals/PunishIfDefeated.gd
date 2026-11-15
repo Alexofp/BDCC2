@@ -4,7 +4,7 @@ func _init() -> void:
 	id = "PunishIfDefeated"
 	importantGoal = true
 	goalTimeout = 120.0
-	handlingInteractions = ["DominateDefeated"]
+	handlingInteractions = ["DominateDefeated", "ApproachDefeated"]
 
 func isImpossible() -> bool:
 	var thePawn := getTarget()
@@ -23,10 +23,20 @@ func getKeepScore() -> float:
 	return super.getKeepScore()
 
 func getPlan() -> AIPlan:
-	return makePlan().add("DoAction", ["DefeatedStartPunish", getTarget(), []])
+	#return makePlan().add("DoAction", ["DefeatedStartPunish", getTarget(), []])
+	return makePlan().add("DoAction", ["ApproachDefeated", getTarget(), []])
+
+func getInteractionActionScoreOverride(_interaction:InteractionBase, _action:InteractionAction, _score:float) -> float:
+	if(_interaction.id == "ApproachDefeated"):
+		if(_action.id == "dominate"):
+			return 1.0
+		if(_action.id == "offerhelp"):
+			return 0.0
+	return _score
 
 func onPlanCompleted(_plan:AIPlan):
-	satisfyGoal()
+	#satisfyGoal()
+	pass
 
 func onPlanFail(_plan:AIPlan, _failedAction:AIActionBase, _failStatus:int):
 	failGoal()

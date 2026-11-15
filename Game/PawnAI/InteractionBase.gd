@@ -540,6 +540,15 @@ func sayText(_role:int, _text:String, _talkGesture:int = TalkGesture.Chat):
 	else:
 		Log.error(str(id)+" NOT FOUND ROLE "+str(_role)+" TO SAY TEXT: "+str(_text))
 
+func emoteText(_role:int, _text:String, _talkGesture:int = TalkGesture.None):
+	var thePawn := getPawn(_role)
+	if(thePawn):
+		thePawn.emote(_text)
+		if(_talkGesture != TalkGesture.None):
+			thePawn.doTalkGesture(_talkGesture)
+	else:
+		Log.error(str(id)+" NOT FOUND ROLE "+str(_role)+" TO SAY TEXT: "+str(_text))
+
 # Not multiplayer-synced
 #func doTalkFaceAnim(_role:int, _len:float = 3.0):
 	#var thePawn := getPawn(_role)
@@ -656,9 +665,6 @@ func onPlanCompletedFor(_pawn:CharacterPawn, _action:AIActionBase, _plan:AIPlan)
 	else:
 		onPlanCompleted(pawnToRole[_pawn], _action, _plan)
 
-func onPlanCompleted(_role:int, _action:AIActionBase, _plan:AIPlan):
-	pass
-
 func onPlanFailFor(_pawn:CharacterPawn, _action:AIActionBase, _plan:AIPlan, _failedAction:AIActionBase, _failStatus:int):
 	if(subInteraction):
 		return subInteraction.onPlanFailFor(_pawn, _action, _plan, _failedAction, _failStatus)
@@ -670,6 +676,9 @@ func onPlanFailFor(_pawn:CharacterPawn, _action:AIActionBase, _plan:AIPlan, _fai
 		call(theFuncName, pawnToRole[_pawn], _action, _plan, _failedAction, _failStatus)
 	else:
 		onPlanFail(pawnToRole[_pawn], _action, _plan, _failedAction, _failStatus)
+
+func onPlanCompleted(_role:int, _action:AIActionBase, _plan:AIPlan):
+	pass
 
 func onPlanFail(_role:int, _action:AIActionBase, _plan:AIPlan, _failedAction:AIActionBase, _failStatus:int):
 	pass

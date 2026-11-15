@@ -16,8 +16,8 @@ func getVisibleName(_context:PawnActionContext) -> String:
 	return "Dominate"
 
 func canDoAction(_context:PawnActionContext) -> bool:
-	#if(true): # Disabled
-	#	return false
+	if(true): # Disabled
+		return false
 	if(!_context.isTargetAPawn()):
 		return false
 	var theTargetPawn:CharacterPawn = _context.target

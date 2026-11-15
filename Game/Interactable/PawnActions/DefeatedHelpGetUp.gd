@@ -19,5 +19,5 @@ func doAction(_context:PawnActionContext) -> bool:
 
 func doDelayedAction(_context:PawnActionContext) -> bool:
 	_context.target.recoverFromDefeat()
-	_context.pawn.getCharacter().charState.setPain(0.0)
+	#_context.pawn.getCharacter().charState.setPain(0.0)
 	return true
