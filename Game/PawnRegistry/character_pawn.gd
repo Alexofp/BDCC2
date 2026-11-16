@@ -450,6 +450,9 @@ func onSeatChange(_newSpot:PoseSpot):
 		else:
 			setState(STATE_SITTING)
 
+func teleportToNextPathPosition() -> bool:
+	return ai.teleportToNextPathPosition()
+
 func getNavAgent() -> NavigationAgent3D:
 	return navigation_agent_3d
 

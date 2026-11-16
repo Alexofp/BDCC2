@@ -1,0 +1,59 @@
+extends AIAction2Base
+
+var actions:Array[AIAction2Base]
+
+func _init() -> void:
+	id = "Plan"
+
+func setActions(_ar:Array[AIAction2Base]):
+	actions = _ar
+
+func onStart():
+	super.onStart()
+	checkNextAction()
+
+func checkNextAction():
+	if(subAction):
+		return
+	if(actions.is_empty()):
+		completeAction()
+		return
+	setAction(actions[0])
+	actions.pop_front()
+
+func onSubActionEnded(_status:int, _action:AIAction2Base, _args:Array) -> bool:
+	if(super.onSubActionEnded(_status, _action, _args)):
+		return true
+	checkNextAction()
+	return true
+
+func getDebugText() -> String:
+	return "ActionsLeft:"+str(actions.size())
+
+func saveData() -> Dictionary:
+	var theData:Dictionary = super.saveData()
+	
+	var theActions:Array[Dictionary] = []
+	for theAction:AIAction2Base in actions:
+		theActions.append({
+			id = theAction.id,
+			data = theAction.saveData(),
+		})
+	theData["ac"] = theActions
+	
+	return theData
+
+func loadData(_data:Dictionary):
+	super.loadData(_data)
+	actions.clear()
+	
+	var theActions:Array[Dictionary] = SAVE.loadArrayOfDicts(_data, "ac")
+	for theActionEntry:Dictionary in theActions:
+		var theID:String = SAVE.loadStr(theActionEntry, "id")
+		var theData:Dictionary = SAVE.loadDict(theActionEntry, "data")
+		
+		var theAction:AIAction2Base = GlobalRegistry.createAIAction2(theID)
+		if(!theAction):
+			continue
+		theAction.loadData(theData)
+		actions.append(theAction)

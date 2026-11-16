@@ -1,0 +1,243 @@
+extends RefCounted
+class_name AIAction2Base
+
+var id:String = ""
+var tag:String = ""
+
+var pawn:CharacterPawn
+#var ai:PawnAI
+
+var subAction:AIAction2Base
+var parentAction:AIAction2Base
+
+const STATUS_UNKNOWN:int = 0
+const STATUS_COMPLETED:int = 1
+const STATUS_FAILED:int = 2
+const STATUS_IMPOSSIBLE:int = 3
+
+var flags:int = 0
+const FLAG_THINK_ALWAYS:int = 1 # Call think() function even if we have a subAction
+const FLAG_THINK_WHILE_QUEUE:int = 2
+
+var queue:Array
+const QUEUE_DELAY:int = 0
+const QUEUE_EVENT:int = 1
+const QUEUE_COMPLETE_STATUS:int = 2
+
+## TO OVERRIDE ##
+
+# Called before each think() but can also sometimes be called before the action even began to check if its possible
+func isPossible() -> bool:
+	return true
+
+# Called roughly once every second
+func think():
+	pass
+
+# Called every 50ms or so, don't put anything heavy here
+func processAction(_dt:float):
+	pass
+
+func onStart():
+	onStartBeingActive()
+
+func onEnd():
+	onStopBeingActive()
+
+func onStartBeingActive():
+	pass
+
+func onStopBeingActive():
+	pass
+
+func onAIEvent(_aiEvent:AIEvent) -> bool:
+	return false
+
+func onSubActionEnded(_status:int, _action:AIAction2Base, _args:Array) -> bool:
+	if(_status == STATUS_FAILED || _status == STATUS_IMPOSSIBLE):
+		pushCompleteStatus(_status, _args)
+		return true
+	return false
+
+func onQueueEvent(_event:String, _args:Array):
+	pass
+
+func shouldBeInCombatMode() -> bool:
+	return false
+
+## END OVERRIDE ##
+
+func setPawn(_pawn:CharacterPawn):
+	if(pawn):
+		pawn.tree_exiting.disconnect(onPawnDelete)
+	pawn = _pawn
+	pawn.tree_exiting.connect(onPawnDelete)
+	pawn.ai.actionHandler.actions.append(self)
+
+func onPawnDelete():
+	if(pawn):
+		pawn.tree_exiting.disconnect(onPawnDelete)
+		pawn.ai.actionHandler.actions.erase(self)
+	pawn = null
+	parentAction = null
+
+func setAction(_action:AIAction2Base):
+	if(subAction == _action):
+		return
+	var _hadSubAction:bool = (subAction != null)
+	if(subAction):
+		#subAction.onStopBeingActive()
+		subAction.onEnd()
+		subAction.onPawnDelete()
+	elif(_action):
+		onStopBeingActive()
+	subAction = _action
+	if(subAction):
+		subAction.parentAction = self
+		subAction.setPawn(pawn)
+		subAction.onStart()
+		#subAction.onBecomeActive()
+	elif(_hadSubAction):
+		onStartBeingActive()
+	
+	if(pawn):
+		if(!subAction):
+			pawn.ai.actionHandler.lowestAction = self
+		else:
+			pawn.ai.actionHandler.lowestAction = pawn.ai.actionHandler.findMostLowestAIAction()
+
+func onAIEventFinal(_aiEvent:AIEvent) -> bool:
+	return onAIEvent(_aiEvent)
+
+func completeAction(_args:Array = []):
+	internal_sendActionStatusToParent(STATUS_COMPLETED, _args)
+
+func failAction(_args:Array = []):
+	internal_sendActionStatusToParent(STATUS_FAILED, _args)
+
+func impossibleAction(_args:Array = []):
+	internal_sendActionStatusToParent(STATUS_IMPOSSIBLE, _args)
+
+func internal_sendActionStatusToParent(_status:int, _args:Array = []) -> bool:
+	if(parentAction):
+		return parentAction.onSubActionEnded(_status, self, _args)
+	if(pawn):
+		return pawn.ai.actionHandler.onActionResult(_status, self, _args)
+	return false
+
+func internal_sendAIEvent(_event:AIEvent) -> bool:
+	if(parentAction):
+		return parentAction.onAIEventFinal(_event)
+	if(pawn):
+		return pawn.ai.actionHandler.onAIEvent(_event)
+	return false
+	
+func setTag(_tag:String) -> AIAction2Base:
+	tag = _tag
+	return self
+
+# Helper funcs below
+
+func goTowards(_pos:Vector3, _run:bool = false):
+	pawn.ai.goTowards(_pos, _run)
+
+func stopWalking():
+	pawn.ai.stopWalking()
+
+func doJump():
+	pawn.ai.doJump()
+
+func getInteraction() -> InteractionBase:
+	return pawn.getInteraction()
+
+func getPos() -> Vector3:
+	return pawn.global_position
+
+func getPosNoY() -> Vector3:
+	var thePos := pawn.global_position
+	thePos.y = 0.0
+	return thePos
+
+func isSitting() -> bool:
+	return pawn.isSittingSomewhere()#!!GM.sitManager.getSeatOfPawn(pawn)
+
+func getDebugText() -> String:
+	return ""
+
+func strSmart(_val:Variant) -> String:
+	if(_val is float):
+		return str(Util.roundF(_val, 2))
+	if(_val is Vector3):
+		return "("+str(Util.roundF(_val.x, 1))+","+str(Util.roundF(_val.y, 1))+","+str(Util.roundF(_val.z, 1))+")"
+	
+	return str(_val)
+
+func pushDelay(_seconds:float):
+	queue.append([QUEUE_DELAY, _seconds])
+
+# Only put simple stuff into args (numbers, strings, etc, no references)
+func pushEvent(_id:String, _args:Array = []):
+	queue.append([QUEUE_EVENT, _id, _args])
+	
+func pushCompleteStatus(_status:int = STATUS_COMPLETED, _args:Array = []):
+	queue.append([QUEUE_COMPLETE_STATUS, _status, _args])
+
+
+
+func clearQueue():
+	queue.clear()
+
+func processQueue(_dt:float) -> bool:
+	if(queue.is_empty()):
+		return false
+	while(!queue.is_empty()):
+		var theEntry:Array = queue.front()
+		var theQueueType:int = theEntry[0]
+		if(theQueueType == QUEUE_DELAY):
+			theEntry[1] -= _dt
+			if(theEntry[1] > 0.0):
+				return true
+			queue.pop_front()
+		elif(theQueueType == QUEUE_EVENT):
+			queue.pop_front()
+			onQueueEvent(theEntry[1], theEntry[2])
+		elif(theQueueType == QUEUE_COMPLETE_STATUS):
+			queue.pop_front()
+			internal_sendActionStatusToParent(theEntry[1], theEntry[2])
+	return false
+
+func processActionFinal(_dt:float):
+	if(processQueue(_dt)):
+		return
+	processAction(_dt)
+
+func thinkFinal():
+	if(!(flags & FLAG_THINK_WHILE_QUEUE) && !queue.is_empty()):
+		return
+	think()
+
+func saveData() -> Dictionary:
+	return {
+		t = tag,
+		q = queue,
+		s = {id=subAction.id,data=subAction.saveData()} if subAction else {},
+	}
+
+func loadData(_data:Dictionary):
+	tag = SAVE.loadStr(_data, "t")
+	queue = SAVE.loadArray(_data, "q")
+	
+	var theSubEntry:Dictionary = SAVE.loadDict(_data, "s")
+	if(theSubEntry.is_empty()):
+		subAction = null
+	else:
+		var theID:String = SAVE.loadStr(theSubEntry, "id")
+		var theData:Dictionary = SAVE.loadDict(theSubEntry, "data")
+		
+		var theAction:AIAction2Base = GlobalRegistry.createAIAction2(theID)
+		if(!theAction):
+			subAction = null
+		else:
+			subAction = theAction
+			subAction.setPawn(pawn)
+			theAction.loadData(theData)

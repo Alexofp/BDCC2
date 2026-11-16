@@ -73,6 +73,7 @@ var characterTypeToScore:Dictionary[CharacterTypeBase, float]
 var mapDefs:Dictionary[String, MapDef]
 var animLibs:Dictionary[String, DollAnimLib]
 var animLibsAlwaysAdd:Array[DollAnimLib]
+var aiActions2:Dictionary
 
 signal initialized
 
@@ -316,6 +317,7 @@ func doInit():
 	registerDollGestureFolder("res://Game/Doll/Posing/Gestures/")
 	
 	registerAIActionFolder("res://Game/PawnAI/Actions/")
+	registerAIAction2Folder("res://Game/PawnAI/Actions2/")
 	
 	registerMemoriesFolder("res://Game/Systems/MemorySystem/Memories/")
 	
@@ -1721,3 +1723,26 @@ func getDollLibAnimationInfo(_name:String) -> Array:
 	if(!theLib.animToInfo.has(theSplit[1])):
 		return []
 	return theLib.animToInfo[theSplit[1]]
+
+
+
+
+
+func registerAIAction2(path: String):
+	var loadedClass = load(path)
+	var object = loadedClass.new()
+	
+	if(object is AIAction2Base):
+		aiActions2[object.id] = loadedClass
+
+func registerAIAction2Folder(folder: String):
+	var scripts = Util.getScriptsInFolderSmart(folder)
+	for scriptPath in scripts:
+		registerAIAction2(scriptPath)
+
+func createAIAction2(id: String) -> AIAction2Base:
+	if(aiActions2.has(id)):
+		return aiActions2[id].new
+	else:
+		Log.Printerr("ERROR: ai action with the id "+str(id)+" wasn't found")
+		return null

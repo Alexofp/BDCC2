@@ -1,0 +1,2 @@
+extends AIEvent
+class_name AIEventUpdate

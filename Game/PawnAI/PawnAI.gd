@@ -6,6 +6,7 @@ const DEBUG_RELATIONSHIPS := false
 
 var pawn:CharacterPawn
 var vision:PawnVision
+var actionHandler: AIActionHandler = AIActionHandler.new()
 
 #var bigUpdateTime:float = 0.0 # Unused because processRare now called inside the pawn
 #var nextBigUpdateAt:float = 1.0
@@ -48,6 +49,7 @@ func setPawn(_thePawn:CharacterPawn):
 	assert(!pawn, "Pawn already assigned!")
 	pawn = _thePawn
 	goalHandler.setAI(self)
+	actionHandler.setPawn(pawn)
 	pawn.tree_exiting.connect(func():
 		pawn = null
 	)
@@ -116,19 +118,17 @@ func processAI(_dt:float):
 		return
 	#vision.processVision(_dt) # Called inside the pawn now
 	if(pawn.isControlledByAnyPlayer()):
-		stopAction()
+		#stopAction()
+		actionHandler.setAction(null)
 		return
 	
-	#var isPC:bool = isControlledByUs()
-	
-	#if(!isPC):
 	if(pawn.isDollSpawned()):
 		pawn.getDoll().reset_input()
-	if(aiAction):
-		aiAction.processActionFinal(_dt)
-		checkAction()
-	#else:
-	#	pass
+	actionHandler.processHandler(_dt)
+	#if(aiAction):
+	#	aiAction.processActionFinal(_dt)
+	#	checkAction()
+
 	
 	#bigUpdateTime += _dt # Called inside the pawn now
 	#if(bigUpdateTime >= nextBigUpdateAt):
@@ -165,14 +165,15 @@ func processRare(_dt:float):
 	if(pawn.isControlledByAnyPlayer()):
 		stopAction()
 		return
-	if(!aiAction):
-		startAction("BasicAI")
+	#if(!aiAction):
+	#	startAction("BasicAI")
 	if(pawn.isDefeated() && aiAction && aiAction.shouldTryToRecoverIfDefeated()):
 		pawn.combatAI.recoverIfDefeated()
 	
-	if(aiAction):
-		aiAction.processRareFinal()
-		checkAction()
+	actionHandler.processRare(_dt)
+	#if(aiAction):
+	#	aiAction.processRareFinal()
+	#	checkAction()
 	
 	checkCombatMode()
 	goalHandler.processRare(_dt)
@@ -186,8 +187,6 @@ func processRare(_dt:float):
 	#var targetPos:Vector3 = theTarget.global_position
 	#goTowards(targetPos, (pawn.global_position.distance_squared_to(currentMoveTarget) > 20.0))
 	
-#func gatherAllPossibleActions
-
 
 func startAction(_id:String, _args:Array = []):
 	var theAction:AIActionBase = GlobalRegistry.createAIAction(_id)
