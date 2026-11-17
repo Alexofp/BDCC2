@@ -2,6 +2,7 @@ extends AIAction2Base
 
 func _init() -> void:
 	id = "Combat"
+	flags = FLAG_ALWAYS_COMBINE
 
 func processAction(_dt:float):
 	if(pawn.isDefeated()):
@@ -14,7 +15,7 @@ func think():
 		completeAction()
 
 func getDebugText() -> String:
-	return "nya"
+	return "Enemies:"+str(pawn.combatAI.activeEnemies.size())
 
 func shouldBeInCombatMode() -> bool:
 	return true

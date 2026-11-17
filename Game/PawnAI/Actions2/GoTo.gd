@@ -7,6 +7,13 @@ var completeDistance:float = 2.0
 var run:bool = false
 var runDist:float = 5.0
 
+func tryCombine(_otherAction:AIAction2Base) -> bool:
+	target = _otherAction.target
+	completeDistance = _otherAction.completeDistance
+	run = _otherAction.run
+	runDist = _otherAction.runDist
+	return true
+
 func saveData() -> Dictionary:
 	var theData:Dictionary = super.saveData()
 	theData["ta"] = target
@@ -40,6 +47,7 @@ func processAction(_dt:float):
 	#getDistSquaredTo(target) < 10.0 && 
 	var theNavAgent := pawn.ai.getNavAgent()
 	if((theNavAgent.is_navigation_finished() && theNavAgent.target_position.distance_squared_to(target) <= (completeDistance*completeDistance)*0.5) || pawn.global_position.distance_squared_to(target) <= (completeDistance*completeDistance)):
+		stopWalking()
 		completeAction()
 
 func isPossible() -> bool:

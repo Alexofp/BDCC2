@@ -1,7 +1,7 @@
 extends RefCounted
 class_name PawnAI
 
-const DEBUG_AI := false
+const DEBUG_AI := true
 const DEBUG_RELATIONSHIPS := false
 
 var pawn:CharacterPawn
@@ -40,7 +40,9 @@ func loadData(_data:Dictionary):
 	aiAction = null # Trying to save/load these is too much work. Might as well just let the goal give us a new action
 	lowestAIAction = null
 	#lowestAIAction = findLowestAIAction()
-	pawn.getNavAgent().target_position = currentMoveTarget
+	
+	#pawn.getNavAgent().target_position = currentMoveTarget
+	stopWalking()
 
 func _init() -> void:
 	pass
@@ -117,9 +119,9 @@ func processAI(_dt:float):
 	if(!pawn):
 		return
 	#vision.processVision(_dt) # Called inside the pawn now
-	if(pawn.isControlledByAnyPlayer()):
+	if(pawn.isControlledByAnyPlayer() || pawn.isDoingSex()):
 		#stopAction()
-		actionHandler.setAction(null)
+		actionHandler.stopAll()
 		return
 	
 	if(pawn.isDollSpawned()):
@@ -165,17 +167,12 @@ func processRare(_dt:float):
 	if(pawn.isControlledByAnyPlayer()):
 		stopAction()
 		return
-	#if(!aiAction):
-	#	startAction("BasicAI")
 	if(pawn.isDefeated() && aiAction && aiAction.shouldTryToRecoverIfDefeated()):
 		pawn.combatAI.recoverIfDefeated()
 	
 	actionHandler.processRare(_dt)
-	#if(aiAction):
-	#	aiAction.processRareFinal()
-	#	checkAction()
 	
-	checkCombatMode()
+	#checkCombatMode()
 	goalHandler.processRare(_dt)
 	#var theTarget:DollController = GM.pcDoll
 	#if(!theTarget):
@@ -234,13 +231,13 @@ func isLeashed() -> bool:
 func getDebugText() -> String:
 	var resultTexts:Array[String]
 	
-	var theAction := aiAction
-	var preText:String = ""
-	while(theAction):
-		resultTexts.append(preText+theAction.id+": "+theAction.getDebugText())
-		preText += "-"
-		theAction = theAction.subAction
-	
+	#var theAction := aiAction
+	#var preText:String = ""
+	#while(theAction):
+	#	resultTexts.append(preText+theAction.id+": "+theAction.getDebugText())
+	#	preText += "-"
+	#	theAction = theAction.subAction
+	resultTexts.append_array(actionHandler.getDebugTexts())
 	resultTexts.append(vision.getDebugString())
 	
 	return ""+Util.join(resultTexts, "\n")
@@ -252,30 +249,39 @@ func isDoingDelayedActions() -> bool:
 	return !GM.actionSystem.getAllActionsOfUser(pawn).is_empty()
 
 func onInteractionChange(_interaction:InteractionBase):
-	if(!lowestAIAction || !Network.isServer()):
+	if(!Network.isServer()):
 		return
-	lowestAIAction.handleInteractionChangeFinal(_interaction)
+	actionHandler.sendAIEventUpTheChain(AIEventInteractionUpdate.create(_interaction))
+	#if(!lowestAIAction):
+	#	return
+	#lowestAIAction.handleInteractionChangeFinal(_interaction)
 
 func onInteractionStateChange(_interaction:InteractionBase):
-	if(!lowestAIAction || !Network.isServer()):
+	if(!Network.isServer()):
 		return
-	lowestAIAction.handleInteractionStateChangeFinal(_interaction)
+	actionHandler.sendAIEventUpTheChain(AIEventInteractionUpdate.create(_interaction))
+	#if(!lowestAIAction):
+	#	return
+	#lowestAIAction.handleInteractionStateChangeFinal(_interaction)
 
 func onGettingHit(_attack:AttackContext):
-	if(!lowestAIAction || !Network.isServer()):
+	if(!Network.isServer()):
 		return
-	lowestAIAction.onGettingHitFinal(_attack)
+	actionHandler.sendAIEventUpTheChain(AIEventGotHit.create(_attack))
+	#if(!lowestAIAction):
+	#	return
+	#lowestAIAction.onGettingHitFinal(_attack)
 
-func checkCombatMode():
-	if(getPawn().isControlledByAnyPlayer()):
-		return
-	if(!lowestAIAction):
-		getPawn().exitCombatMode()
-		return
-	if(lowestAIAction.shouldBeInCombatMode()):
-		getPawn().enterCombatMode()
-	else:
-		getPawn().exitCombatMode()
+#func checkCombatMode():
+#	if(getPawn().isControlledByAnyPlayer()):
+#		return
+#	if(!lowestAIAction):
+#		getPawn().exitCombatMode()
+#		return
+#	if(lowestAIAction.shouldBeInCombatMode()):
+#		getPawn().enterCombatMode()
+#	else:
+#		getPawn().exitCombatMode()
 
 func isPlayer() -> bool:
 	return pawn.isControlledByAnyPlayer()
@@ -336,11 +342,14 @@ func findLowestAIAction() -> AIActionBase:
 		theAction = theAction.subAction
 	return theAction
 
-func onCurrentAIGoalSwitch():
+func onCurrentAIGoalSwitch(_goal:AIGoalBase):
 	#var _newGoal := goalHandler.getCurrentGoal()
 	
-	if(aiAction):
-		aiAction.replan()
+	#if(aiAction):
+	#	aiAction.replan()
+	if(!Network.isServer()):
+		return
+	actionHandler.sendAIEventUpTheChain(AIEventGoalSwitch.create(_goal))
 
 #Social: Send this to the interactions/ai-goals?
 func onDefeated(_cause:DefeatCause):
@@ -348,3 +357,8 @@ func onDefeated(_cause:DefeatCause):
 
 func onSeeNewPawn(_thePawn:CharacterPawn):
 	goalHandler.onSeeNewPawn(_thePawn)
+
+func onDelayedActionEnd(_entry:ActionSystemEntry, _res:bool):
+	if(!Network.isServer()):
+		return
+	actionHandler.sendAIEventUpTheChain(AIEventDelayedActionEnded.create(_entry, _res))

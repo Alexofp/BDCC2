@@ -4,12 +4,12 @@ var actions:Array[AIAction2Base]
 
 func _init() -> void:
 	id = "Plan"
+	flags = FLAG_ALWAYS_COMBINE
 
 func setActions(_ar:Array[AIAction2Base]):
 	actions = _ar
 
 func onStart():
-	super.onStart()
 	checkNextAction()
 
 func checkNextAction():
@@ -22,8 +22,6 @@ func checkNextAction():
 	actions.pop_front()
 
 func onSubActionEnded(_status:int, _action:AIAction2Base, _args:Array) -> bool:
-	if(super.onSubActionEnded(_status, _action, _args)):
-		return true
 	checkNextAction()
 	return true
 

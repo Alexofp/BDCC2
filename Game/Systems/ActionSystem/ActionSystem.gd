@@ -112,6 +112,7 @@ func deleteAction(_actionEntry:ActionSystemEntry) -> bool:
 
 func cancelAction(_actionEntry:ActionSystemEntry) -> bool:
 	#Log.Print("CANCELLED AN ACTION! "+str(_actionEntry))
+	_actionEntry.sendResultToPawns(false)
 	return deleteAction(_actionEntry)
 
 func doUserAction(theEntry:ActionSystemEntry, _pawn:CharacterPawn, _actionID:String):
@@ -150,6 +151,9 @@ func doAction(_actionEntry:ActionSystemEntry) -> bool:
 	var theRes := theAction.doDelayedAction(theContext)
 	
 	theContext.clearContext()
+	
+	_actionEntry.sendResultToPawns(theRes)
+	
 	return theRes
 
 func startAction(_actionEntry:ActionSystemEntry) -> bool:

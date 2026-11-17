@@ -354,3 +354,12 @@ func onTargetActionEntry(_node:Node, _id:String):
 		#if(!didEveryoneConsent()):
 		#	return
 		#doMe()
+
+func sendResultToPawns(theRes:bool):
+	if(user):
+		user.onDelayedActionEnd(self, theRes)
+	if(target && (target.node is CharacterPawn)):
+		target.node.onDelayedActionEnd(self, theRes)
+	for theExtraTarget:ActionSystemTarget in extraTargets:
+		if(theExtraTarget && (theExtraTarget.node is CharacterPawn)):
+			theExtraTarget.node.onDelayedActionEnd(self, theRes)

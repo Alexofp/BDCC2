@@ -1844,6 +1844,9 @@ func doInteractEntryDo(_entry:InteractEntryDo, _target) -> bool:
 	pawnActionContext.clearContext()
 	return theRes
 
+func onDelayedActionEnd(_entry:ActionSystemEntry, _res:bool):
+	ai.onDelayedActionEnd(_entry, _res)
+
 func isInInteractRangeOf(_node:Node) -> bool:
 	if(!_node):
 		return false

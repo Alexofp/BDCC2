@@ -264,7 +264,7 @@ func setCurrentGoal(_newGoal:AIGoalBase):
 	onCurrentGoalSwitch()
 
 func onCurrentGoalSwitch():
-	ai.onCurrentAIGoalSwitch()
+	ai.onCurrentAIGoalSwitch(currentGoal)
 
 func getCurrentGoal() -> AIGoalBase:
 	return currentGoal

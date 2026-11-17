@@ -31,6 +31,7 @@ func updateAction():
 		action.onAIEventFinal(AIEventUpdate.new())
 
 func onActionResult(_status:int, _action:AIAction2Base, _args:Array) -> bool:
+	setAction(null)
 	if(!action):
 		updateAction()
 	return false
@@ -54,35 +55,65 @@ func processRare(_dt:float):
 	var theAction:AIAction2Base = action
 	while(theAction):
 		if(theAction.subAction):
-			if(theAction.flags & theAction.FLAG_THINK_ALWAYS):
+			if(theAction.flags & theAction.FLAG_THINK_WHILE_SUBACTION):
 				theAction.thinkFinal()
-			theAction = theAction.subAction
 		else:
 			theAction.thinkFinal()
+		theAction = theAction.subAction
 	
 	checkCombatMode()
 
+func sendAIEventDownTheChain(_event:AIEvent) -> bool:
+	if(!action):
+		return false
+	var theAction:AIAction2Base = action
+	while(theAction):
+		if(theAction.onAIEventFinal(_event)):
+			return true
+		theAction = theAction.subAction
+	return true
+
+func sendAIEventUpTheChain(_event:AIEvent) -> bool:
+	if(!lowestAction):
+		return false
+	var theAction:AIAction2Base = lowestAction
+	while(theAction):
+		if(theAction.onAIEventFinal(_event)):
+			return true
+		theAction = theAction.parentAction
+	return true
+	
 func findMostLowestAIAction() -> AIAction2Base:
 	var theAction:AIAction2Base = action
 	while(theAction):
 		if(theAction.subAction):
 			theAction = theAction.subAction
+		else:
+			return theAction
 	return theAction
 
 func onAIEvent(_aiEvent:AIEvent) -> bool:
 	return false
 
-func setAction(_action:AIAction2Base) -> bool:
+func stopAll():
+	setAction(null)
+
+func setAction(_action:AIAction2Base, _tryCombine:bool = true) -> bool:
 	if(_action == action):
 		return false
-	if(_action):
-		action.onEnd()
+		
+	if(_tryCombine && action && _action && action.id == _action.id):
+		if(action.tryCombine(_action)):
+			return true
+		
+	if(action):
+		action.onEndFinal()
 		action.onPawnDelete()
 	action = _action
 	if(action):
 		#subAction.parentAction = self
 		action.setPawn(pawn)
-		action.onStart()
+		action.onStartFinal()
 	
 	lowestAction = findMostLowestAIAction()
 	return true
@@ -97,6 +128,18 @@ func checkCombatMode():
 		pawn.enterCombatMode()
 	else:
 		pawn.exitCombatMode()
+
+func getDebugTexts() -> Array[String]:
+	var resultTexts:Array[String]
+	
+	var theAction:AIAction2Base = action
+	var preText:String = ""
+	while(theAction):
+		resultTexts.append(preText+theAction.id+": "+theAction.getDebugText())
+		preText += "-"
+		theAction = theAction.subAction
+	return resultTexts
+	
 
 func saveData() -> Dictionary:
 	return {

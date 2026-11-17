@@ -21,3 +21,26 @@ static func goTo(_pos:Vector3, _run:bool = false, _runDist:float = 5.0, _complet
 static func combat() -> AIAction2Base:
 	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/Combat.gd").new()
 	return theAction
+
+static func interaction() -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/Interaction.gd").new()
+	return theAction
+
+static func goal() -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/Goal.gd").new()
+	return theAction
+
+static func approachPawn(_pawn:CharacterPawn) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/ApproachPawn.gd").new()
+	theAction.targetPawn = _pawn.getID() if _pawn else ""
+	return theAction
+
+static func approachPawnID(_pawnID:String) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/ApproachPawn.gd").new()
+	theAction.targetPawn = _pawnID
+	return theAction
+
+static func plan(_actions:Array[AIAction2Base]) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/Plan.gd").new()
+	theAction.actions = _actions
+	return theAction

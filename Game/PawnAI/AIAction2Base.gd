@@ -16,8 +16,11 @@ const STATUS_FAILED:int = 2
 const STATUS_IMPOSSIBLE:int = 3
 
 var flags:int = 0
-const FLAG_THINK_ALWAYS:int = 1 # Call think() function even if we have a subAction
+const FLAG_THINK_WHILE_SUBACTION:int = 1 # Call think() function even if we have a subAction
 const FLAG_THINK_WHILE_QUEUE:int = 2
+const FLAG_ALWAYS_COMBINE:int = 4
+const FLAG_NO_END_IF_SUBACTION_FAIL:int = 8
+const FLAG_THINK_ON_START:int = 16
 
 var queue:Array
 const QUEUE_DELAY:int = 0
@@ -38,11 +41,22 @@ func think():
 func processAction(_dt:float):
 	pass
 
-func onStart():
+func onStartFinal():
 	onStartBeingActive()
+	onStart()
+	if(flags & FLAG_THINK_ON_START):
+		think()
+	
+func onStart():
+	pass
 
-func onEnd():
+func onEndFinal():
 	onStopBeingActive()
+	setAction(null)
+	onEnd()
+	
+func onEnd():
+	pass
 
 func onStartBeingActive():
 	pass
@@ -53,16 +67,26 @@ func onStopBeingActive():
 func onAIEvent(_aiEvent:AIEvent) -> bool:
 	return false
 
+func onSubActionEndedFinal(_status:int, _action:AIAction2Base, _args:Array) -> bool:
+	setAction(null)
+	if(!(flags & FLAG_NO_END_IF_SUBACTION_FAIL)):
+		if(_status == STATUS_FAILED || _status == STATUS_IMPOSSIBLE):
+			pushCompleteStatus(_status, _args)
+			return true
+	return onSubActionEnded(_status, _action, _args)
+
 func onSubActionEnded(_status:int, _action:AIAction2Base, _args:Array) -> bool:
-	if(_status == STATUS_FAILED || _status == STATUS_IMPOSSIBLE):
-		pushCompleteStatus(_status, _args)
-		return true
 	return false
 
 func onQueueEvent(_event:String, _args:Array):
 	pass
 
 func shouldBeInCombatMode() -> bool:
+	return false
+
+func tryCombine(_otherAction:AIAction2Base) -> bool:
+	if(flags & FLAG_ALWAYS_COMBINE):
+		return true
 	return false
 
 ## END OVERRIDE ##
@@ -81,13 +105,18 @@ func onPawnDelete():
 	pawn = null
 	parentAction = null
 
-func setAction(_action:AIAction2Base):
+func setAction(_action:AIAction2Base, _tryCombine:bool = true):
 	if(subAction == _action):
 		return
+		
+	if(_tryCombine && subAction && _action && subAction.id == _action.id):
+		if(subAction.tryCombine(_action)):
+			return
+		
 	var _hadSubAction:bool = (subAction != null)
 	if(subAction):
 		#subAction.onStopBeingActive()
-		subAction.onEnd()
+		subAction.onEndFinal()
 		subAction.onPawnDelete()
 	elif(_action):
 		onStopBeingActive()
@@ -95,7 +124,7 @@ func setAction(_action:AIAction2Base):
 	if(subAction):
 		subAction.parentAction = self
 		subAction.setPawn(pawn)
-		subAction.onStart()
+		subAction.onStartFinal()
 		#subAction.onBecomeActive()
 	elif(_hadSubAction):
 		onStartBeingActive()
@@ -105,6 +134,11 @@ func setAction(_action:AIAction2Base):
 			pawn.ai.actionHandler.lowestAction = self
 		else:
 			pawn.ai.actionHandler.lowestAction = pawn.ai.actionHandler.findMostLowestAIAction()
+
+func getSubActionID() -> String:
+	if(!subAction):
+		return ""
+	return subAction.id
 
 func onAIEventFinal(_aiEvent:AIEvent) -> bool:
 	return onAIEvent(_aiEvent)
@@ -120,7 +154,7 @@ func impossibleAction(_args:Array = []):
 
 func internal_sendActionStatusToParent(_status:int, _args:Array = []) -> bool:
 	if(parentAction):
-		return parentAction.onSubActionEnded(_status, self, _args)
+		return parentAction.onSubActionEndedFinal(_status, self, _args)
 	if(pawn):
 		return pawn.ai.actionHandler.onActionResult(_status, self, _args)
 	return false
@@ -215,6 +249,9 @@ func thinkFinal():
 	if(!(flags & FLAG_THINK_WHILE_QUEUE) && !queue.is_empty()):
 		return
 	think()
+
+func getDistSquaredTo(_pos:Vector3) -> float:
+	return pawn.global_position.distance_squared_to(_pos)
 
 func saveData() -> Dictionary:
 	return {
