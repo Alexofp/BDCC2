@@ -26,7 +26,7 @@ func think():
 	if(!subAction):
 		doInteractionAction()
 	# Make me work
-	#theInteraction.thinkFor(pawn, self)
+	theInteraction.thinkFor(pawn, self)
 	makeInteractionChoices()
 
 # This function should be somewhere else?

@@ -175,6 +175,7 @@ func _physics_process(_delta: float) -> void:
 		if(physicsNode1 && leashSettings.targetPull >= 0.5):
 			pullSoftlyTowards(physicsNode1, pos1, pos2, leashSettings.targetPull)
 		if(physicsNode2):
+			unsitDoll(physicsNode2)
 			pullSoftlyTowards(physicsNode2, pos2, pos1, leashSettings.sourcePull)
 		
 		if(theDistance > leashSettings.distance):
@@ -185,6 +186,19 @@ func _physics_process(_delta: float) -> void:
 
 	#if(visibleLeash):
 	#	visibleLeash.setPoints(p1, p2)
+
+func unsitDoll(_node:PhysicsBody3D):
+	if(!(_node is DollController)):
+		return
+	var theDoll:DollController = _node
+	var thePawn:CharacterPawn = theDoll.getPawn()
+	if(!thePawn):
+		return
+	# WHY DO I HAVE 2 FUNCTIONS THAT DO THE SAME BUT HAVE DIFFERENT CODE
+	#if(thePawn.isSittingCanGetUpEasily()):
+	if(thePawn.canGetUpFromPropIfNeedTo()):
+		#thePawn.getUpFromPropIfNeedToAndCan()
+		thePawn.getUpFromSittingOnSomething()
 
 func pullTowards(_node:PhysicsBody3D, _sourcePos:Vector3, _targetPos:Vector3, _mult:float = 1.0):
 	if(_node is RigidBody3D):

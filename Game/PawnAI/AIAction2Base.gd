@@ -21,6 +21,7 @@ const FLAG_THINK_WHILE_QUEUE:int = 2
 const FLAG_ALWAYS_COMBINE:int = 4
 const FLAG_NO_END_IF_SUBACTION_FAIL:int = 8
 const FLAG_THINK_ON_START:int = 16
+const FLAG_THINK_WHILE_DOING_ACTION:int = 32
 
 var queue:Array
 const QUEUE_DELAY:int = 0
@@ -140,6 +141,11 @@ func getSubActionID() -> String:
 		return ""
 	return subAction.id
 
+func hasSubAction() -> bool:
+	if(subAction):
+		return true
+	return false
+
 func onAIEventFinal(_aiEvent:AIEvent) -> bool:
 	return onAIEvent(_aiEvent)
 
@@ -247,6 +253,8 @@ func processActionFinal(_dt:float):
 
 func thinkFinal():
 	if(!(flags & FLAG_THINK_WHILE_QUEUE) && !queue.is_empty()):
+		return
+	if(!(flags & FLAG_THINK_WHILE_DOING_ACTION) && pawn.isDoingAnyDelayedActions()):
 		return
 	think()
 

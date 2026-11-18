@@ -107,7 +107,16 @@ func doing_processRare(_dt:float):
 
 func doing_plan(_role:int, _action:AIActionBase) -> AIPlan:
 	return planApproachEachOther(ROLE_MAIN, ROLE_TARGET, _role, _action)
-	
+
+func think(_role:int, _pawn:CharacterPawn, _action:AIAction2Base):
+	if(getState() == "doing"):
+		if(_role == ROLE_MAIN):
+			_action.setAction(AIAction.approachPawn(getPawn(ROLE_TARGET)))
+		if(_role == ROLE_TARGET):
+			_action.setAction(AIAction.approachPawn(getPawn(ROLE_MAIN)))
+		return
+	super.think(_role, _pawn, _action)
+
 #func plan(_role:int, _action:AIActionBase) -> AIPlan:
 #	return planFaceEachOther(ROLE_MAIN, ROLE_TARGET, _role, _action)
 

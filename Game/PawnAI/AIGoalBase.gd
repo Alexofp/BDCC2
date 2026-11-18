@@ -76,6 +76,9 @@ func getScore() -> float:
 func isMainGoal() -> bool:
 	return mainGoal
 
+func doThink(_action:AIAction2Base):
+	_action.setAction(null)
+
 func getPlan() -> AIPlan:
 	return null
 

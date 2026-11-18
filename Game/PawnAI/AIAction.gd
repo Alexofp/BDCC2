@@ -44,3 +44,85 @@ static func plan(_actions:Array[AIAction2Base]) -> AIAction2Base:
 	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/Plan.gd").new()
 	theAction.actions = _actions
 	return theAction
+
+static func doAction(_target:Node3D, _actionID:String, _args:Array = [], _shouldRun:bool = true) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/DoAction.gd").new()
+	theAction.target = _target
+	theAction.actionID = _actionID
+	theAction.actionArgs = _args
+	theAction.shouldRun = _shouldRun
+	return theAction
+
+static func despawn() -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/Despawn.gd").new()
+	return theAction
+
+static func facePawn(_pawn:CharacterPawn) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/Face.gd").new()
+	theAction.targetPawnID = _pawn.getID() if _pawn else ""
+	return theAction
+
+static func facePawnID(_pawnID:String) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/Face.gd").new()
+	theAction.targetPawnID = _pawnID
+	return theAction
+
+static func followPawn(_pawn:CharacterPawn, _followDist:float = 5.0) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/Follow.gd").new()
+	theAction.targetPawnID = _pawn.getID() if _pawn else ""
+	theAction.followDistance = _followDist
+	return theAction
+
+static func followPawnID(_pawnID:String, _followDist:float = 5.0) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/Follow.gd").new()
+	theAction.targetPawnID = _pawnID
+	theAction.followDistance = _followDist
+	return theAction
+
+static func unleashPawn(_pawn:CharacterPawn) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/StopLeashing.gd").new()
+	theAction.targetPawnID = _pawn.getID() if _pawn else ""
+	return theAction
+
+static func unleashPawnID(_pawnID:String) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/StopLeashing.gd").new()
+	theAction.targetPawnID = _pawnID
+	return theAction
+
+static func leashPawn(_pawn:CharacterPawn) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/LeashPawn.gd").new()
+	theAction.targetPawnID = _pawn.getID() if _pawn else ""
+	return theAction
+
+static func leashPawnID(_pawnID:String) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/LeashPawn.gd").new()
+	theAction.targetPawnID = _pawnID
+	return theAction
+
+static func wander() -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/Wander.gd").new()
+	return theAction
+
+static func sitAndChill() -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/SitAndChill.gd").new()
+	return theAction
+
+static func leanAndChill() -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/LeanAndChill.gd").new()
+	return theAction
+
+static func obey() -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/Obey.gd").new()
+	return theAction
+
+static func leashAndWalkPawn(_pawn:CharacterPawn, _loc:Vector3) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/LeashWalkTo.gd").new()
+	theAction.targetPawnID = _pawn.getID() if _pawn else ""
+	theAction.targetLoc = _loc
+	return theAction
+
+static func forceSitPawn(_pawn:CharacterPawn, _targetProp:PropHandlerBase) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/ForcePawnSit.gd").new()
+	theAction.targetPawnID = _pawn.getID() if _pawn else ""
+	theAction.targetProp = _targetProp
+	return theAction

@@ -625,15 +625,27 @@ func stopLookAt(_role1:int):
 	if(doll1 && doll1.getDoll()):
 		GM.dollHolder.askLookAtClear(doll1)
 
-func thinkFor(_pawn:CharacterPawn, _action:AIActionBase):
+func thinkFor(_pawn:CharacterPawn, _action:AIAction2Base):
+	if(subInteraction):
+		subInteraction.thinkFor(_pawn, _action)
+		return
+	
 	if(!pawnToRole.has(_pawn)):
 		return
 	var theRole := pawnToRole[_pawn]
-	var theAi := _pawn.ai
-	think(theRole, _pawn, theAi, _action)
+	think(theRole, _pawn, _action)
 
-func think(_role:int, _pawn:CharacterPawn, _ai:PawnAI, _action:AIActionBase):
+func think(_role:int, _pawn:CharacterPawn, _action:AIAction2Base):
 	pass
+
+func onActionResultFor(_pawn:CharacterPawn, _action:AIAction2Base, _status:int, _result:Array) -> bool:
+	if(!pawnToRole.has(_pawn)):
+		return false
+	var theRole := pawnToRole[_pawn]
+	return onActionResult(theRole, _pawn, _action, _status, _result)
+
+func onActionResult(_role:int, _pawn:CharacterPawn, _action:AIAction2Base, _status:int, _result:Array) -> bool:
+	return false
 
 func onSubActionResult(_role:int, _pawn:CharacterPawn, _ai:PawnAI, _action:AIActionBase, _tag:String, _status:int, _result:Array):
 	pass

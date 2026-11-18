@@ -9,6 +9,14 @@ func _init() -> void:
 func setActions(_ar:Array[AIAction2Base]):
 	actions = _ar
 
+func tryCombine(_otherAction:AIAction2Base) -> bool:
+	if(actions.size() != _otherAction.actions.size()):
+		return false
+	for _i:int in actions.size():
+		if(actions[_i].id != _otherAction.actions[_i].id || !actions[_i].tryCombine(_otherAction.actions[_i])):
+			return false
+	return true
+
 func onStart():
 	checkNextAction()
 

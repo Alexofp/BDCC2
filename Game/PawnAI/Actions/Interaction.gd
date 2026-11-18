@@ -53,7 +53,7 @@ func think():
 		completeAction()
 		return
 	var thePawn:CharacterPawn = getPawn()
-	theInteraction.thinkFor(thePawn, self)
+	#theInteraction.thinkFor(thePawn, self) # Doesn't work anymore, is fine
 	
 	# Action selection
 	var theActions := theInteraction.getActionsFor(thePawn)

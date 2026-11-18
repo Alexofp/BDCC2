@@ -18,7 +18,8 @@ func doGoalAction():
 	#setAction(theGoal.getAction())
 	#setAction(AIAction.wait(4.0))
 	#setAction(AIAction.approachPawn(GM.pcPawn))
-	setAction(AIAction.plan([AIAction.approachPawn(GM.pcPawn), AIAction.wait(2.0)]))
+	#setAction(AIAction.plan([AIAction.approachPawn(GM.pcPawn), AIAction.wait(2.0)]))
+	theGoal.doThink(self)
 
 func onStart():
 	doGoalAction()

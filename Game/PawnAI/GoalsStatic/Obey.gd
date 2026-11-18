@@ -16,3 +16,6 @@ func getKeepScore() -> float:
 
 func getPlan() -> AIPlan:
 	return makePlan().add("Obey")
+
+func doThink(_action:AIAction2Base):
+	_action.setAction(AIAction.obey())

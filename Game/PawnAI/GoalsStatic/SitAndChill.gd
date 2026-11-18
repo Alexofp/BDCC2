@@ -10,3 +10,6 @@ func getScore() -> float:
 
 func getPlan() -> AIPlan:
 	return makePlan().add("SitAndChill")
+
+func doThink(_action:AIAction2Base):
+	_action.setAction(AIAction.sitAndChill())

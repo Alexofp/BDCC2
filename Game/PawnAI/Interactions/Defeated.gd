@@ -89,6 +89,12 @@ func plan(_role:int, _action:AIActionBase) -> AIPlan:
 		return _action.makePlan().add("Face", [getPawn(ROLE_MAIN)])
 	return null
 
+func think(_role:int, _pawn:CharacterPawn, _action:AIAction2Base):
+	if(_role == ROLE_MAIN):
+		_action.setAction(AIAction.approachPawn(getPawn(ROLE_TARGET)))
+	if(_role == ROLE_TARGET):
+		_action.setAction(AIAction.facePawn(getPawn(ROLE_MAIN)))
+
 func onPlanCompleted(_role:int, _action:AIActionBase, _plan:AIPlan):
 	if(_plan.id == "lockIntoStocks"):
 		stopInteraction()
@@ -96,9 +102,6 @@ func onPlanCompleted(_role:int, _action:AIActionBase, _plan:AIPlan):
 func onPlanFail(_role:int, _action:AIActionBase, _plan:AIPlan, _failedAction:AIActionBase, _failStatus:int):
 	if(_plan.id == "lockIntoStocks"):
 		stopInteraction()
-
-func think(_role:int, _pawn:CharacterPawn, _ai:PawnAI, _action:AIActionBase):
-	pass
 		
 func onSubActionResult(_role:int, _pawn:CharacterPawn, _ai:PawnAI, _action:AIActionBase, _tag:String, _status:int, _result:Array):
 	pass

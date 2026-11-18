@@ -20,3 +20,6 @@ func getScore() -> float:
 
 func getPlan() -> AIPlan:
 	return makePlan().add("Despawn")
+
+func doThink(_action:AIAction2Base):
+	_action.setAction(AIAction.despawn())

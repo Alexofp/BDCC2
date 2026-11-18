@@ -101,6 +101,12 @@ func plan(_role:int, _action:AIActionBase) -> AIPlan:
 		return _action.makePlan().add("Combat")
 	return super.plan(_role, _action)
 
+func think(_role:int, _pawn:CharacterPawn, _action:AIAction2Base):
+	if(getState() == "fight"):
+		_action.setAction(AIAction.combat())
+		return
+	super.think(_role, _pawn, _action)
+
 func onGettingHit(_role:int, _attackContext:AttackContext) -> bool:
 	if(!isDoingAFriendlyFight()):
 		return super.onGettingHit(_role, _attackContext)
