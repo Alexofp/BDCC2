@@ -7,6 +7,10 @@ var tryCount:int = 0
 var waitingForAction:bool = false
 var shouldRun:bool = true
 
+func resetForAnotherTry():
+	tryCount = 0
+	waitingForAction = false
+
 func saveData() -> Dictionary:
 	var theData:Dictionary = super.saveData()
 	theData["ta"] = GI.getUniqueIDOf(target)
@@ -25,6 +29,14 @@ func loadData(_data:Dictionary):
 	tryCount = SAVE.loadInt(_data, "tc")
 	waitingForAction = SAVE.loadBool(_data, "wfa")
 	shouldRun = SAVE.loadBool(_data, "sr")
+
+func tryCombine(_otherAction:AIAction2Base) -> bool:
+	if(target != _otherAction.target):
+		return false
+	actionID = _otherAction.actionID
+	actionArgs = _otherAction.actionArgs
+	shouldRun = _otherAction.shouldRun
+	return true
 
 func _init() -> void:
 	id = "DoAction"
@@ -56,6 +68,8 @@ func think():
 
 	if(!pawn.doInteractEntryDo(InteractEntryDo.create(actionID, actionArgs), target)):
 		didFailShouldTryAgain()
+		return
+	if(didWeEnd()):
 		return
 	if(pawn.isDoingAnyDelayedActions()):
 		waitingForAction = true

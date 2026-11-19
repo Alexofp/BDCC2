@@ -120,6 +120,47 @@ func onSexEngineResult(_result:SexEngineResult):
 func doingSex_plan(_role:int, _action:AIActionBase) -> AIPlan:
 	return null
 
+func think(_role:int, _pawn:CharacterPawn, _action:AIAction2Base):
+	if(getState() == "timeToSex" && _role == ROLE_MAIN):
+		if(_action.getSubActionTag() == "doSex"):
+			return
+		var theTarget := getPawn(ROLE_TARGET)
+		var theStocksProp := theTarget.getSitPropHandler()
+		if(!theStocksProp || !theStocksProp.canStartSexOnProp([getPawn(ROLE_MAIN), theTarget])):
+			stopInteraction()
+			return null
+		_action.setAction(AIAction.doAction(theStocksProp, "Generic", ["use"]).setTag("doSex"))
+		return
+	elif(getState() == "" && _role == ROLE_MAIN):
+		if(_action.getSubActionTag() == "lockIntoStocks"):
+			return
+		var someStocks := GM.world.getNearbyStocks(getPawn(_role).global_position, 100.0)
+		if(!someStocks):
+			setState("")
+			stopInteraction()
+			return
+		_action.setAction(AIAction.forceSitPawn(getPawn(ROLE_TARGET), someStocks).setTag("lockIntoStocks"))
+		return
+	super.think(_role, _pawn, _action)
+
+func onSubActionCompleted(_role:int, _goalAction:AIAction2Base, _status:int, _action:AIAction2Base, _args:Array) -> bool:
+	if(_action.tag == "doSex"):
+		setState("doingSex")
+		return true
+	if(_action.tag == "lockIntoStocks"):
+		var theTarget := getPawn(ROLE_TARGET)
+		var theStocksProp := theTarget.getSitPropHandler()
+		
+		if(RNG.chance(100) && theStocksProp && theStocksProp.canStartSexOnProp([getPawn(ROLE_MAIN), theTarget])):
+			setState("justNothing")
+			pushSay(ROLE_MAIN, "DefeatLockUpSex", ROLE_TARGET)
+			pushSetState("timeToSex")
+		else:
+			setState("afterLock")
+			pushSay(ROLE_MAIN, "DefeatLockUpEnd", ROLE_TARGET)
+			pushStopInteraction()
+	return false
+
 func _plan(_role:int, _action:AIActionBase) -> AIPlan:
 	if(_role == ROLE_MAIN):
 		var someStocks := GM.world.getNearbyStocks(getPawn(_role).global_position, 100.0)

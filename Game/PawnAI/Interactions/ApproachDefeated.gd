@@ -152,7 +152,7 @@ func plan(_role:int, _action:AIActionBase) -> AIPlan:
 
 func think(_role:int, _pawn:CharacterPawn, _action:AIAction2Base):
 	if(_role == ROLE_MAIN):
-		_action.setAction(AIAction.approachPawn(getPawn(ROLE_TARGET)))
+		_action.setAction(AIAction.followPawn(getPawn(ROLE_TARGET), 3.0))
 	if(_role == ROLE_TARGET):
 		_action.setAction(AIAction.facePawn(getPawn(ROLE_MAIN)))
 

@@ -67,10 +67,11 @@ static func facePawnID(_pawnID:String) -> AIAction2Base:
 	theAction.targetPawnID = _pawnID
 	return theAction
 
-static func followPawn(_pawn:CharacterPawn, _followDist:float = 5.0) -> AIAction2Base:
+static func followPawn(_pawn:CharacterPawn, _followDist:float = 5.0, _faceIfClose:bool = true) -> AIAction2Base:
 	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/Follow.gd").new()
 	theAction.targetPawnID = _pawn.getID() if _pawn else ""
 	theAction.followDistance = _followDist
+	theAction.faceIfClose = _faceIfClose
 	return theAction
 
 static func followPawnID(_pawnID:String, _followDist:float = 5.0) -> AIAction2Base:
@@ -125,4 +126,10 @@ static func forceSitPawn(_pawn:CharacterPawn, _targetProp:PropHandlerBase) -> AI
 	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/ForcePawnSit.gd").new()
 	theAction.targetPawnID = _pawn.getID() if _pawn else ""
 	theAction.targetProp = _targetProp
+	return theAction
+
+static func retryOnFail(_action:AIAction2Base, _tryCount:int = 3) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/RetryOnFail.gd").new()
+	theAction.retryAction = _action
+	theAction.tryCountMax = _tryCount
 	return theAction

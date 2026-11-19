@@ -14,10 +14,6 @@ func doGoalAction():
 	if(!theGoal):
 		completeAction()
 		return
-	# Make me work
-	#setAction(theGoal.getAction())
-	#setAction(AIAction.wait(4.0))
-	#setAction(AIAction.approachPawn(GM.pcPawn))
 	#setAction(AIAction.plan([AIAction.approachPawn(GM.pcPawn), AIAction.wait(2.0)]))
 	theGoal.doThink(self)
 
@@ -25,12 +21,14 @@ func onStart():
 	doGoalAction()
 
 func think():
-	if(!subAction):
-		doGoalAction()
+	doGoalAction()
 
 func onAIEvent(_aiEvent:AIEvent) -> bool:
 	if(_aiEvent is AIEventGoalSwitch):
 		doGoalAction()
+		return true
+	var theGoal:AIGoalBase = pawn.ai.goalHandler.getCurrentGoal()
+	if(theGoal && theGoal.onAIEvent(self, _aiEvent)):
 		return true
 	return false
 
@@ -38,10 +36,8 @@ func onSubActionEnded(_status:int, _action:AIAction2Base, _args:Array) -> bool:
 	var theGoal:AIGoalBase = pawn.ai.goalHandler.getCurrentGoal()
 	if(!theGoal):
 		return false
-	# Make me work
-	#theGoal.onActionEnded(_status, _action, _args)
-	return true
+	return theGoal.onSubActionEnded(self, _status, _action, _args)
 
 func getDebugText() -> String:
 	var theGoal:AIGoalBase = pawn.ai.goalHandler.getCurrentGoal()
-	return "Goal:"+(str(theGoal.id) if theGoal else "Error?")
+	return ""+(str(theGoal.id) if theGoal else "Error?")

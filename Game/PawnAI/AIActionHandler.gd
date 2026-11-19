@@ -102,7 +102,7 @@ func setAction(_action:AIAction2Base, _tryCombine:bool = true) -> bool:
 	if(_action == action):
 		return false
 		
-	if(_tryCombine && action && _action && action.id == _action.id):
+	if(_tryCombine && action && _action && action.id == _action.id && action.tag == _action.tag):
 		if(action.tryCombine(_action)):
 			return true
 		

@@ -1,6 +1,10 @@
 extends AIAction2Base
 
+var curAction:int = 0
 var actions:Array[AIAction2Base]
+
+func resetForAnotherTry():
+	curAction = 0
 
 func _init() -> void:
 	id = "Plan"
@@ -23,18 +27,19 @@ func onStart():
 func checkNextAction():
 	if(subAction):
 		return
-	if(actions.is_empty()):
+	if(curAction >= actions.size()):
 		completeAction()
 		return
-	setAction(actions[0])
-	actions.pop_front()
+	setAction(actions[curAction])
+	curAction += 1
+	#actions.pop_front()
 
 func onSubActionEnded(_status:int, _action:AIAction2Base, _args:Array) -> bool:
 	checkNextAction()
 	return true
 
 func getDebugText() -> String:
-	return "ActionsLeft:"+str(actions.size())
+	return "Size:"+str(actions.size())
 
 func saveData() -> Dictionary:
 	var theData:Dictionary = super.saveData()
@@ -46,6 +51,7 @@ func saveData() -> Dictionary:
 			data = theAction.saveData(),
 		})
 	theData["ac"] = theActions
+	theData["ca"] = curAction
 	
 	return theData
 
@@ -63,3 +69,4 @@ func loadData(_data:Dictionary):
 			continue
 		theAction.loadData(theData)
 		actions.append(theAction)
+	curAction = SAVE.loadInt(_data, "ca")

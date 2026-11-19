@@ -76,8 +76,20 @@ func getScore() -> float:
 func isMainGoal() -> bool:
 	return mainGoal
 
-func doThink(_action:AIAction2Base):
+func doThink(_action:AIAction2Base): # used
 	_action.setAction(null)
+
+func onAIEvent(_action:AIAction2Base, _aiEvent:AIEvent) -> bool: # used
+	return false
+
+func onSubActionEnded(_goalAction:AIAction2Base, _status:int, _action:AIAction2Base, _args:Array) -> bool:
+	if(_status == AIAction2Base.STATUS_COMPLETED):
+		satisfyGoal()
+		return true
+	if(!isStaticGoal()): # Something went wrong
+		failGoal()
+		return true
+	return false
 
 func getPlan() -> AIPlan:
 	return null

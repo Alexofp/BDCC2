@@ -7,6 +7,9 @@ var completeDistance:float = 2.0
 var run:bool = false
 var runDist:float = 5.0
 
+func resetForAnotherTry():
+	stuckTimer = 0
+
 func tryCombine(_otherAction:AIAction2Base) -> bool:
 	target = _otherAction.target
 	completeDistance = _otherAction.completeDistance

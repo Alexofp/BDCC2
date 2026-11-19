@@ -24,6 +24,9 @@ func getScore() -> float:
 func getPlan() -> AIPlan:
 	return makePlan().add("DoAction", ["DefeatedHelpGetUp", getTarget(), []])
 
+func doThink(_action:AIAction2Base):
+	_action.setAction(AIAction.doAction(getTarget(), "DefeatedHelpGetUp"))
+
 func onPlanCompleted(_plan:AIPlan):
 	satisfyGoal()
 

@@ -47,10 +47,10 @@ func think():
 		completeAction()
 		return
 	
-	if(getDistSquaredTo(theTarget.global_position) >= 16.0):
-		setAction(AIAction.goTo(theTarget.global_position, true, 5.0, 4.0))
-	else:
-		setAction(AIAction.doAction(theTarget, "Leash"))
+	if(pawn.isDoingSomething() || theTarget.isDoingSomething()):
+		setAction(null)
+		return
+	setAction(AIAction.doAction(theTarget, "Leash"))
 
 func onSubActionEnded(_status:int, _action:AIAction2Base, _args:Array) -> bool:
 	if(pawn.isLeashingPawn(getTargetPawn())):

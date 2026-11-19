@@ -42,16 +42,17 @@ func think():
 	if(!theTarget):
 		impossibleAction()
 		return
+		
+	if(!pawn.isLeashingPawn(theTarget)):
+		setAction(AIAction.leashPawn(theTarget))
+		return
+		
 	if(theTarget.isDefeated()):
 		if(!theTarget.isDoingSomething()):
 			setAction(AIAction.doAction(theTarget, "DefeatedHelpGetUp"))
 			return
 		else:
-			setAction(AIAction.approachPawn(theTarget))
-		return
-	
-	if(!pawn.isLeashingPawn(theTarget)):
-		setAction(AIAction.leashPawn(theTarget))
+			setAction(AIAction.followPawn(theTarget, 3.0))
 		return
 	
 	setAction(AIAction.goTo(targetLoc).setTag("complete"))

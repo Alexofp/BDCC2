@@ -42,8 +42,17 @@ func think():
 	if(!theTarget || !targetProp):
 		impossibleAction()
 		return
+	if(hasSubAction()):
+		return
+	var theSlots := targetProp.getAllFreeSitterSlots()
+	if(theSlots.is_empty()):
+		failAction()
+		return
+	if(hasSubAction()):
+		return
 	setAction(AIAction.plan([
-		AIAction.leashAndWalkPawn(theTarget, targetProp.global_position),
+		AIAction.retryOnFail( AIAction.leashAndWalkPawn(theTarget, targetProp.global_position) ),
+		AIAction.retryOnFail( AIAction.doAction(targetProp, "SitPropLeashed", [RNG.pick(theSlots),"",targetPawnID]) ),
 		AIAction.unleashPawn(theTarget),
 	]))
 	#if(subAction):

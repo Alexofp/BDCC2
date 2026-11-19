@@ -9,3 +9,4 @@ func registerLibs():
 	addAnimLib("res://Anims/Raw/LocomotionAnims.glb", true)
 	addAnimLib("res://Anims/Raw/Poses.glb", true)
 	addAnimLib("res://Anims/Raw/RestraintAnims.glb", true)
+	addAnimLib("res://Anims/Raw/FriendlyAnims.glb", true)

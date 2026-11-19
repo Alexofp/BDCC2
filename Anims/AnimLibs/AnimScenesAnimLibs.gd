@@ -11,7 +11,6 @@ func registerLibs():
 	addAnimLib("res://Anims/Raw/AgainstWallSexStart.glb")
 	addAnimLib("res://Anims/Raw/AgainstWallSolo.glb")
 	addAnimLib("res://Anims/Raw/BenchCuddleAnim.glb")
-	addAnimLib("res://Anims/Raw/FriendlyAnims.glb")
 	addAnimLib("res://Anims/Raw/SexCowgirl.glb")
 	addAnimLib("res://Anims/Raw/SexSideways.glb")
 	addAnimLib("res://Anims/Raw/SexStandingAnims.glb")

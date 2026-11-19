@@ -26,6 +26,9 @@ func getPlan() -> AIPlan:
 	#return makePlan().add("DoAction", ["DefeatedStartPunish", getTarget(), []])
 	return makePlan().add("DoAction", ["ApproachDefeated", getTarget(), []])
 
+func doThink(_action:AIAction2Base):
+	_action.setAction(AIAction.doAction(getTarget(), "ApproachDefeated"))
+
 func getInteractionActionScoreOverride(_interaction:InteractionBase, _action:InteractionAction, _score:float) -> float:
 	if(_interaction.id == "ApproachDefeated"):
 		if(_action.id == "dominate"):

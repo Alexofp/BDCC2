@@ -70,6 +70,8 @@ func onAIEvent(_aiEvent:AIEvent) -> bool:
 
 func onSubActionEndedFinal(_status:int, _action:AIAction2Base, _args:Array) -> bool:
 	setAction(null)
+	if(didWeEnd()): # setAction might call onStartBeingActive() which might end us
+		return false
 	if(!(flags & FLAG_NO_END_IF_SUBACTION_FAIL)):
 		if(_status == STATUS_FAILED || _status == STATUS_IMPOSSIBLE):
 			pushCompleteStatus(_status, _args)
@@ -89,6 +91,9 @@ func tryCombine(_otherAction:AIAction2Base) -> bool:
 	if(flags & FLAG_ALWAYS_COMBINE):
 		return true
 	return false
+
+func resetForAnotherTry():
+	pass
 
 ## END OVERRIDE ##
 
@@ -141,10 +146,19 @@ func getSubActionID() -> String:
 		return ""
 	return subAction.id
 
+func getSubActionTag() -> String:
+	if(!subAction):
+		return ""
+	return subAction.tag
+
 func hasSubAction() -> bool:
 	if(subAction):
 		return true
 	return false
+
+func resetForAnotherTryFinal():
+	queue.clear()
+	resetForAnotherTry()
 
 func onAIEventFinal(_aiEvent:AIEvent) -> bool:
 	return onAIEvent(_aiEvent)
@@ -158,7 +172,14 @@ func failAction(_args:Array = []):
 func impossibleAction(_args:Array = []):
 	internal_sendActionStatusToParent(STATUS_IMPOSSIBLE, _args)
 
+const STATUS_TO_TEXT:Dictionary[int, String] = {
+	STATUS_COMPLETED: "COMPLETED",
+	STATUS_FAILED: "FAILED",
+	STATUS_IMPOSSIBLE: "IMPOSSIBLE",
+}
+
 func internal_sendActionStatusToParent(_status:int, _args:Array = []) -> bool:
+	Log.Print("- "+id+(("(tag="+tag+"): ") if !tag.is_empty() else ": ")+STATUS_TO_TEXT.get(_status, "error"))
 	if(parentAction):
 		return parentAction.onSubActionEndedFinal(_status, self, _args)
 	if(pawn):
@@ -260,6 +281,11 @@ func thinkFinal():
 
 func getDistSquaredTo(_pos:Vector3) -> float:
 	return pawn.global_position.distance_squared_to(_pos)
+
+func didWeEnd() -> bool:
+	if(!pawn):
+		return true
+	return false
 
 func saveData() -> Dictionary:
 	return {

@@ -1621,17 +1621,22 @@ func isLeashingAnyone() -> bool:
 func stopLeashingAll() -> bool:
 	return doInteractEntryDo(InteractEntryDo.create("LeashLetGoAll"), self)
 
-func isLeashedBy(_otherPawn:CharacterPawn) -> bool:
-	var allLeashes := GM.leashSystem.getAllLeashesOfTargetNode(self)
-	for leash in allLeashes:
-		if(leash.p1con.isSpecificPawn(_otherPawn)):
-			return true
-	return false
-
 func isLeashedByAnyone() -> bool:
 	if(!GM.leashSystem.getAllLeashesOfTargetNode(self).is_empty()):
 		return true
 	return false
+
+func isLeashing(_other:CharacterPawn) -> bool:
+	return GM.leashSystem.hasAnyLeashesBetween(self, _other)
+
+func isLeashedBy(_other:CharacterPawn) -> bool:
+	return GM.leashSystem.hasAnyLeashesBetween(_other, self)
+
+func unleashOther(_other:CharacterPawn):
+	GM.leashSystem.deleteAllLeashesBetween(self, _other)
+
+func unleashUsFrom(_other:CharacterPawn):
+	GM.leashSystem.deleteAllLeashesBetween(_other, self)
 
 func isDominatedByAnyone() -> bool:
 	return submission.isObeying()
@@ -1842,6 +1847,7 @@ func doInteractEntryDo(_entry:InteractEntryDo, _target) -> bool:
 	#Log.Print("DOING AN ACTION!!!")
 	var theRes := theAction.doAction(pawnActionContext)
 	pawnActionContext.clearContext()
+	updateDelayedActionCache()
 	return theRes
 
 func onDelayedActionEnd(_entry:ActionSystemEntry, _res:bool):

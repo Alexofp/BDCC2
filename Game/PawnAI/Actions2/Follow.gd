@@ -2,6 +2,7 @@ extends AIAction2Base
 
 var targetPawnID:String = ""
 var followDistance:float = 5.0
+var faceIfClose:bool = true
 
 func saveData() -> Dictionary:
 	var theData:Dictionary = super.saveData()
@@ -45,6 +46,8 @@ func think():
 		impossibleAction()
 		return
 	if(getDistSquaredTo(theTarget.global_position) <= followDistance*followDistance):
+		if(faceIfClose):
+			setAction(AIAction.facePawn(theTarget))
 		return
 	setAction(AIAction.goTo(theTarget.global_position, true, 5.0, followDistance))
 	

@@ -9,24 +9,17 @@ func isPossible() -> bool:
 		return false
 	return true
 
-func doInteractionAction():
+func doInteractionAction() -> bool:
 	var theInteraction:InteractionBase = pawn.getInteraction()
 	if(!theInteraction):
 		completeAction()
-		return
-	# Make me work!
-	#setAction(theInteraction.getAIActionFor(pawn))
-	setAction(AIAction.wait(2.0))
+		return true
+	theInteraction.thinkFor(pawn, self)
+	return false
 
 func think():
-	var theInteraction:InteractionBase = pawn.getInteraction()
-	if(!theInteraction):
-		completeAction()
+	if(doInteractionAction()):
 		return
-	if(!subAction):
-		doInteractionAction()
-	# Make me work
-	theInteraction.thinkFor(pawn, self)
 	makeInteractionChoices()
 
 # This function should be somewhere else?
@@ -73,22 +66,21 @@ func makeInteractionChoices():
 
 func onSubActionEnded(_status:int, _action:AIAction2Base, _args:Array) -> bool:
 	var theInteraction:InteractionBase = pawn.getInteraction()
-	if(theInteraction):
-		# Make this work!
-		#theInteraction.onSubActionResultFor(pawn, _status, _action, _args)
-		pass
-	doInteractionAction()
-	return true
+	if(!theInteraction):
+		return false
+	return theInteraction.onSubActionEndedFor(pawn, self, _status, _action, _args)
 
 func onAIEvent(_aiEvent:AIEvent) -> bool:
 	if(_aiEvent is AIEventInteractionUpdate):
 		doInteractionAction()
 		return true
+	var theInteraction:InteractionBase = pawn.getInteraction()
+	if(!theInteraction):
+		return false
 	if(_aiEvent is AIEventGotHit):
-		var theInteraction:InteractionBase = pawn.getInteraction()
-		if(theInteraction && theInteraction.isHandlingCombatFor(pawn) && theInteraction.onGettingHitFor(pawn, _aiEvent.context)):
+		if(theInteraction.isHandlingCombatFor(pawn) && theInteraction.onGettingHitFor(pawn, _aiEvent.context)):
 			return true
-	return false
+	return theInteraction.onAIEventFor(pawn, _aiEvent)
 
 func getDebugText() -> String:
 	var theInteraction:InteractionBase = pawn.getInteraction()

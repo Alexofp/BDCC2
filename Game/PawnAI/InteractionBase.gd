@@ -638,6 +638,36 @@ func thinkFor(_pawn:CharacterPawn, _action:AIAction2Base):
 func think(_role:int, _pawn:CharacterPawn, _action:AIAction2Base):
 	pass
 
+func onSubActionEndedFor(_pawn:CharacterPawn, _goalAction:AIAction2Base, _status:int, _action:AIAction2Base, _args:Array) -> bool:
+	if(subInteraction):
+		return subInteraction.onSubActionEndedFor(_pawn, _goalAction, _status, _action, _args)
+	if(!pawnToRole.has(_pawn)):
+		return false
+	var theRole := pawnToRole[_pawn]
+	if(_status != AIAction2Base.STATUS_COMPLETED):
+		return onSubActionFailed(theRole, _goalAction, _status, _action, _args)
+	return onSubActionCompleted(theRole, _goalAction, _status, _action, _args)
+
+func onSubActionCompleted(_role:int, _goalAction:AIAction2Base, _status:int, _action:AIAction2Base, _args:Array) -> bool:
+	return false
+
+func onSubActionFailed(_role:int, _goalAction:AIAction2Base, _status:int, _action:AIAction2Base, _args:Array) -> bool:
+	stopInteraction()
+	return true
+
+func onAIEventFor(_pawn:CharacterPawn, _aiEvent:AIEvent) -> bool:
+	if(subInteraction):
+		if(subInteraction.onAIEventFor(_pawn, _aiEvent)):
+			return true
+	if(!pawnToRole.has(_pawn)):
+		return false
+	var theRole := pawnToRole[_pawn]
+	return onAIEvent(theRole, _aiEvent)
+
+func onAIEvent(_role:int, _aiEvent:AIEvent) -> bool:
+	return false
+
+
 func onActionResultFor(_pawn:CharacterPawn, _action:AIAction2Base, _status:int, _result:Array) -> bool:
 	if(!pawnToRole.has(_pawn)):
 		return false

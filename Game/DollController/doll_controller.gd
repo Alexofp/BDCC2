@@ -797,7 +797,8 @@ func doCoupleAnimLocal(_animation:String):
 	var theDollAnim:DollAnimBase = GlobalRegistry.getDollAnim(_animation)
 	if(!theDollAnim):
 		return
-	theDoll.dollDynAnimTree.getALayer(DollDynAnimTreeDef.LAYER_COUPLE).play(theDollAnim.getAnimFinal(_animation), 1.0, 0.25, true)
+	var theAnimFinal:String = theDollAnim.getAnimFinal(_animation)
+	theDoll.dollDynAnimTree.getALayer(DollDynAnimTreeDef.LAYER_COUPLE).play(theAnimFinal, 1.0, 0.25, true)
 	#theDoll.animation_tree.playLayer(theDoll.animation_tree.LAYER_COUPLE, _animation, 1.0, true)
 
 func doCombatAnimLocal(_animation:String, _speedMult:float = 1.0, _forceAnim:bool = true):
