@@ -4,3 +4,5 @@
 
 *.exe
 project_builds_config.txt
+addons/godot_iroh/~godot_iroh.dll
+addons/nodetunnel/bin/~nodetunnel.dll
