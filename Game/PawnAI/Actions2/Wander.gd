@@ -6,8 +6,10 @@ func _init() -> void:
 func tryCombine(_otherAction:AIAction2Base) -> bool:
 	return true
 
+#func onStartBeingActive():
 func onStart():
-	goToRandomSpot()
+	if(isCurrent()):
+		goToRandomSpot()
 
 func think():
 	if(!subAction):

@@ -7,6 +7,7 @@ var id:String = ""
 var tag:String = ""
 
 var pawn:CharacterPawn
+var actionHandler:AIActionHandlerSet
 #var ai:PawnAI
 
 var subAction:AIAction2Base
@@ -45,19 +46,23 @@ func processAction(_dt:float):
 	pass
 
 func onStartFinal():
-	onStartBeingActive()
+	if(isCurrent()):
+		onStartBeingActive()
 	onStart()
-	if(flags & FLAG_THINK_ON_START):
+	if((flags & FLAG_THINK_ON_START) && isCurrent()):
 		think()
-	
+
+# Always gets called so you must check if(isCurrent()): for important things
 func onStart():
 	pass
 
 func onEndFinal():
-	onStopBeingActive()
+	if(isCurrent()):
+		onStopBeingActive()
 	setAction(null)
 	onEnd()
 	
+# Always gets called so you must check if(isCurrent()): for important things
 func onEnd():
 	pass
 
@@ -99,17 +104,18 @@ func resetForAnotherTry():
 
 ## END OVERRIDE ##
 
-func setPawn(_pawn:CharacterPawn):
+func setPawn(_pawn:CharacterPawn, _actionHandler:AIActionHandlerSet):
 	if(pawn):
 		pawn.tree_exiting.disconnect(onPawnDelete)
 	pawn = _pawn
+	actionHandler = _actionHandler
 	pawn.tree_exiting.connect(onPawnDelete)
-	pawn.ai.actionHandler.actions.append(self)
+	actionHandler.actions.append(self)
 
 func onPawnDelete():
 	if(pawn):
 		pawn.tree_exiting.disconnect(onPawnDelete)
-		pawn.ai.actionHandler.actions.erase(self)
+		actionHandler.actions.erase(self)
 	pawn = null
 	parentAction = null
 
@@ -131,7 +137,7 @@ func setAction(_action:AIAction2Base, _tryCombine:bool = true):
 	subAction = _action
 	if(subAction):
 		subAction.parentAction = self
-		subAction.setPawn(pawn)
+		subAction.setPawn(pawn, actionHandler)
 		subAction.onStartFinal()
 		#subAction.onBecomeActive()
 	elif(_hadSubAction):
@@ -139,9 +145,9 @@ func setAction(_action:AIAction2Base, _tryCombine:bool = true):
 	
 	if(pawn):
 		if(!subAction):
-			pawn.ai.actionHandler.lowestAction = self
+			actionHandler.lowestAction = self
 		else:
-			pawn.ai.actionHandler.lowestAction = pawn.ai.actionHandler.findMostLowestAIAction()
+			actionHandler.lowestAction = actionHandler.findMostLowestAIAction()
 
 func getSubActionID() -> String:
 	if(!subAction):
@@ -185,15 +191,15 @@ func internal_sendActionStatusToParent(_status:int, _args:Array = []) -> bool:
 		Log.Print("- "+pawn.getID()+":"+id+(("(tag="+tag+"): ") if !tag.is_empty() else ": ")+STATUS_TO_TEXT.get(_status, "error"))
 	if(parentAction):
 		return parentAction.onSubActionEndedFinal(_status, self, _args)
-	if(pawn):
-		return pawn.ai.actionHandler.onActionResult(_status, self, _args)
+	if(actionHandler):
+		return actionHandler.onActionResult(_status, self, _args)
 	return false
 
 func internal_sendAIEvent(_event:AIEvent) -> bool:
 	if(parentAction):
 		return parentAction.onAIEventFinal(_event)
-	if(pawn):
-		return pawn.ai.actionHandler.onAIEvent(_event)
+	if(actionHandler):
+		return actionHandler.onAIEvent(_event)
 	return false
 	
 func setTag(_tag:String) -> AIAction2Base:
@@ -210,6 +216,14 @@ func stopWalking():
 
 func doJump():
 	pawn.ai.doJump()
+
+func lookAtPawn(_otherPawn:CharacterPawn, _howLong:float, _turnTowardsThem:bool = true):
+	if(_turnTowardsThem):
+		pawn.ai.lookTowardsRaw(_otherPawn.global_position)
+	var theDoll := pawn.getDoll()
+	var theTargetDoll := _otherPawn.getDoll()
+	if(theDoll && theTargetDoll):
+		GM.dollHolder.askLookAtDoll(theDoll, theTargetDoll, _howLong)
 
 func getInteraction() -> InteractionBase:
 	return pawn.getInteraction()
@@ -290,6 +304,11 @@ func didWeEnd() -> bool:
 		return true
 	return false
 
+func isCurrent() -> bool:
+	if(!actionHandler):
+		return false
+	return actionHandler.current
+
 func saveData() -> Dictionary:
 	return {
 		t = tag,
@@ -313,5 +332,5 @@ func loadData(_data:Dictionary):
 			subAction = null
 		else:
 			subAction = theAction
-			subAction.setPawn(pawn)
+			subAction.setPawn(pawn, actionHandler)
 			theAction.loadData(theData)

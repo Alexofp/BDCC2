@@ -5,9 +5,13 @@ var pawn:CharacterPawn
 var ai:PawnAI
 #var goalHandler:AIGoalHandler
 
-var action:AIAction2Base
-var lowestAction:AIAction2Base
-var actions:Array[AIAction2Base]
+var main:AIActionHandlerSet = AIActionHandlerSet.new()
+var interrupt:AIActionHandlerSet = AIActionHandlerSet.new()
+var doingMain:bool = true
+
+func _init() -> void:
+	main.current = true
+	interrupt.current = false
 
 func setPawn(_pawn:CharacterPawn):
 	if(pawn):
@@ -15,6 +19,8 @@ func setPawn(_pawn:CharacterPawn):
 	pawn = _pawn
 	pawn.tree_exiting.connect(onPawnDelete)
 	ai = pawn.ai
+	main.setPawn(_pawn)
+	interrupt.setPawn(_pawn)
 	#goalHandler = pawn.ai.goalHandler
 
 func onPawnDelete():
@@ -24,144 +30,82 @@ func onPawnDelete():
 	ai = null
 	#goalHandler = null
 
-func updateAction():
-	if(!action):
-		setAction(AIAction.basicAI())
-	else:
-		action.onAIEventFinal(AIEventUpdate.new())
+func getCurrentSet() -> AIActionHandlerSet:
+	if(doingMain):
+		return main
+	return interrupt
 
-func onActionResult(_status:int, _action:AIAction2Base, _args:Array) -> bool:
-	setAction(null)
-	if(!action):
-		updateAction()
-	return false
+func setDoingMain(_d:bool):
+	if(doingMain == _d):
+		return
+	doingMain = _d
+	if(doingMain):
+		interrupt.setCurrent(false)
+		main.setCurrent(true)
+	else:
+		main.setCurrent(false)
+		interrupt.setCurrent(true)
+
+func updateActionFor(_set:AIActionHandlerSet):
+	if(_set == main):
+		_set.updateActionBasicAI()
 
 # Called often
 func processHandler(_dt:float):
-	if(lowestAction):
-		lowestAction.processActionFinal(_dt)
-	#var theAction:AIAction2Base = action
-	#while(theAction): # being able to track the lowest-most action would be nice
-	#	if(theAction.subAction):
-	#		theAction = theAction.subAction
-	#	else:
-	#		theAction.processAction(_dt)
+	setDoingMain(!interrupt.action)
+	
+	if(doingMain):
+		main.processHandler(_dt)
+	else:
+		interrupt.processHandler(_dt)
 
 # Should be called once every second roughly
 func processRare(_dt:float):
-	if(!action):
-		updateAction()
-	
-	var theAction:AIAction2Base = action
-	while(theAction):
-		if(theAction.subAction):
-			if(theAction.flags & theAction.FLAG_THINK_WHILE_SUBACTION):
-				theAction.thinkFinal()
-		else:
-			theAction.thinkFinal()
-		theAction = theAction.subAction
-	
-	checkCombatMode()
+	if(doingMain):
+		main.processRare(_dt)
+	else:
+		interrupt.processRare(_dt)
 
 func sendAIEventDownTheChain(_event:AIEvent) -> bool:
-	if(!action):
-		return false
-	var theAction:AIAction2Base = action
-	while(theAction):
-		if(theAction.onAIEventFinal(_event)):
-			return true
-		theAction = theAction.subAction
-	return true
+	if(doingMain):
+		return main.sendAIEventDownTheChain(_event)
+	return interrupt.sendAIEventDownTheChain(_event)
 
 func sendAIEventUpTheChain(_event:AIEvent) -> bool:
-	if(!lowestAction):
-		return false
-	var theAction:AIAction2Base = lowestAction
-	while(theAction):
-		if(theAction.onAIEventFinal(_event)):
-			return true
-		theAction = theAction.parentAction
-	return true
-	
-func findMostLowestAIAction() -> AIAction2Base:
-	var theAction:AIAction2Base = action
-	while(theAction):
-		if(theAction.subAction):
-			theAction = theAction.subAction
-		else:
-			return theAction
-	return theAction
+	if(doingMain):
+		return main.sendAIEventUpTheChain(_event)
+	return interrupt.sendAIEventUpTheChain(_event)
 
 func onAIEvent(_aiEvent:AIEvent) -> bool:
 	return false
 
 func stopAll():
-	setAction(null)
+	main.stopAll()
+	interrupt.stopAll()
 
 func setAction(_action:AIAction2Base, _tryCombine:bool = true) -> bool:
-	if(_action == action):
-		return false
-		
-	if(_tryCombine && action && _action && action.id == _action.id && action.tag == _action.tag):
-		if(action.tryCombine(_action)):
-			return true
-		
-	if(action):
-		action.onEndFinal()
-		action.onPawnDelete()
-	action = _action
-	if(action):
-		#subAction.parentAction = self
-		action.setPawn(pawn)
-		action.onStartFinal()
-	
-	lowestAction = findMostLowestAIAction()
-	return true
+	return main.setAction(_action, _tryCombine)
 
-func checkCombatMode():
-	if(pawn.isControlledByAnyPlayer()):
-		return
-	if(!lowestAction):
-		pawn.exitCombatMode()
-		return
-	if(lowestAction.shouldBeInCombatMode()):
-		pawn.enterCombatMode()
-	else:
-		pawn.exitCombatMode()
+func setInterruptAction(_action:AIAction2Base, _tryCombine:bool = true) -> bool:
+	setDoingMain(!_action)
+	#var theRes:bool = interrupt.setAction(_action, _tryCombine)
+	return interrupt.setAction(_action, _tryCombine)
 
 func getDebugTexts() -> Array[String]:
-	var resultTexts:Array[String]
-	
-	var theAction:AIAction2Base = action
-	var preText:String = ""
-	while(theAction):
-		resultTexts.append(preText+theAction.id+": "+theAction.getDebugText())
-		preText += "-"
-		theAction = theAction.subAction
-	return resultTexts
-	
+	if(doingMain):
+		return main.getDebugTexts()
+	return interrupt.getDebugTexts()
 
 func saveData() -> Dictionary:
 	return {
-		action = {id=action.id,data=action.saveData()} if action else {},
+		d = doingMain,
+		m = main.saveData(),
+		i = interrupt.saveData(),
 	}
 
 func loadData(_data:Dictionary):
-	actions.clear()
-	lowestAction = null
-	var theActionEntry:Dictionary = SAVE.loadDict(_data, "action")
-	if(theActionEntry.is_empty()):
-		action = null
-	else:
-		var theID:String = SAVE.loadStr(theActionEntry, "id")
-		var theData:Dictionary = SAVE.loadDict(theActionEntry, "data")
-		
-		var theAction:AIAction2Base = GlobalRegistry.createAIAction2(theID)
-		if(!theAction):
-			action = null
-		else:
-			action = theAction
-			action.setPawn(pawn)
-			theAction.loadData(theData)
-	lowestAction = findMostLowestAIAction()
-	
+	doingMain = SAVE.loadBool(_data, "d", true)
+	main.loadData(SAVE.loadDict(_data, "m"))
+	interrupt.loadData(SAVE.loadDict(_data, "i"))
+	main.current = doingMain
+	interrupt.current = !doingMain

@@ -223,11 +223,12 @@ func reactDelayedAction(_action:ActionSystemEntry):
 		pawn.sayReaction("AnnoyedStartFight", TalkGesture.None, _action.user)
 		pass
 	else:
+		actionHandler.setInterruptAction(AIAction.annoyedAt(_action.user))
 		#Social: Do an interrupt ai action instead?
-		GM.main.interactionSystem.startInteraction("Annoyed", {
-			main = pawn,
-			target = _action.user,
-		})
+		#GM.main.interactionSystem.startInteraction("Annoyed", {
+		#	main = pawn,
+		#	target = _action.user,
+		#})
 
 func onCurrentAIGoalSwitch(_goal:AIGoalBase):
 	if(!Network.isServer()):

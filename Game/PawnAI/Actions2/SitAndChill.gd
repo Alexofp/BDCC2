@@ -18,7 +18,8 @@ func tryCombine(_otherAction:AIAction2Base) -> bool:
 	return true
 
 func onStart():
-	goSitOnRandomProp()
+	if(isCurrent()):
+		goSitOnRandomProp()
 
 func think():
 	if(!subAction):

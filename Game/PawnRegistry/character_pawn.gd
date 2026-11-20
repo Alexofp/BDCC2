@@ -1531,6 +1531,19 @@ func hasItemsCanGift() -> bool:
 			return true
 	return false
 
+func getReactionText(_reaction:String, _target:CharacterPawn = null, _args:Dictionary[String, Variant] = {}) -> String:
+	var theContext := ReactionSystem.ReactionContext.new()
+	theContext.main = getCharacter()
+	theContext.target = _target.getCharacter() if _target else null
+	theContext.args = _args
+	var theReaction := GM.main.reactionSystem.generateReaction(_reaction, theContext)
+	if(!theReaction):
+		Log.Printerr("# WRITE ME: "+_reaction+" #")
+		return "#WRITE_ME: "+_reaction+"#"
+	return theReaction.line
+
+
+
 
 
 

@@ -133,3 +133,8 @@ static func retryOnFail(_action:AIAction2Base, _tryCount:int = 3) -> AIAction2Ba
 	theAction.retryAction = _action
 	theAction.tryCountMax = _tryCount
 	return theAction
+
+static func annoyedAt(_pawn:CharacterPawn) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/Annoyed.gd").new()
+	theAction.targetPawnID = _pawn.getID()
+	return theAction

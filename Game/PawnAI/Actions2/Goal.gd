@@ -18,7 +18,8 @@ func doGoalAction():
 	theGoal.doThink(self)
 
 func onStart():
-	doGoalAction()
+	if(isCurrent()):
+		doGoalAction()
 
 func think():
 	doGoalAction()

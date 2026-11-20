@@ -28,11 +28,12 @@ func doBestAction():
 	setAction(AIAction.wait(3.0)) # Fallback
 
 func onStart():
-	doBestAction()
+	if(isCurrent()):
+		doBestAction()
 
 func think():
-	if(!subAction):
-		doBestAction()
+	#if(!subAction):
+	doBestAction()
 	
 	if(pawn.isDefeated() && pawn.canRecoverFromDefeat()):
 		pawn.combatAI.recoverIfDefeated()
@@ -63,10 +64,11 @@ func reactGotHit(_attackContext:AttackContext):
 	var theAffection:float = pawn.getAffection(_attackContext.attacker)
 	if(theAffection >= 1.0 && pawn.getAnnoyance(_attackContext.attacker) < 0.6):
 		pawn.addAnnoyance(_attackContext.attacker, 1.0)
-		GM.main.interactionSystem.startInteraction("Annoyed", {
-			main = pawn,
-			target = _attackContext.attacker,
-		}, [1.0])
+		pawn.ai.actionHandler.setInterruptAction(AIAction.annoyedAt(_attackContext.attacker))
+		#GM.main.interactionSystem.startInteraction("Annoyed", {
+		#	main = pawn,
+		#	target = _attackContext.attacker,
+		#}, [1.0])
 		pawn.addAffection(_attackContext.attacker, -0.5)
 	elif(pawn.combatAI.addEnemy(_attackContext.attacker, CombatPawnAI.ENEMY_GOT_SUDDENLY_ATTACKED)):
 		pawn.onGettingAttackedEnemyAdded(_attackContext.attacker)

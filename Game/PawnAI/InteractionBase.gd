@@ -519,15 +519,7 @@ func getSay(_roleSay:int, _reaction:String, _roleTarget:int = -1, _args:Dictiona
 	var thePawn := getPawn(_roleSay)
 	if(!thePawn):
 		return _reaction
-	var theContext := ReactionSystem.ReactionContext.new()
-	theContext.main = thePawn.getCharacter()
-	theContext.target = getPawn(_roleTarget).getCharacter() if _roleTarget >= 0 else null
-	theContext.args = _args
-	var theReaction := GM.main.reactionSystem.generateReaction(_reaction, theContext)
-	if(!theReaction):
-		Log.Printerr("# WRITE ME: "+_reaction+" #")
-		return "#WRITE_ME: "+_reaction+"#"
-	return theReaction.line
+	return thePawn.getReactionText(_reaction, getPawn(_roleTarget) if _roleTarget >= 0 else null, _args)
 
 func say(_roleSay:int, _reaction:String, _roleTarget:int = -1, _args:Dictionary[String, Variant] = {}, _talkGesture:int = TalkGesture.Chat):
 	sayText(_roleSay, getSay(_roleSay, _reaction, _roleTarget, _args), _talkGesture)

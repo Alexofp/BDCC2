@@ -39,9 +39,4 @@ func think():
 		return
 	if(pawn.isDoingSex()):# || theTarget.isDoingSex()):
 		return
-	pawn.ai.lookTowardsRaw(theTarget.global_position)
-
-	var theDoll := pawn.getDoll()
-	var theTargetDoll := theTarget.getDoll()
-	if(theDoll && theTargetDoll):
-		GM.dollHolder.askLookAtDoll(theDoll, theTargetDoll, 2.5)
+	lookAtPawn(theTarget, 2.5)
