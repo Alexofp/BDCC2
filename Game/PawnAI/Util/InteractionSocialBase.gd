@@ -142,9 +142,6 @@ func _actions(_role:int):
 func _do(_role:int, _action:InteractionAction):
 	pass
 
-func plan(_role:int, _action:AIActionBase) -> AIPlan:
-	return planFaceEachOther(ROLE_MAIN, ROLE_TARGET, _role, _action)
-
 func think(_role:int, _pawn:CharacterPawn, _action:AIAction2Base):
 	if(_role == ROLE_MAIN):
 		_action.setAction(AIAction.facePawn(getPawn(ROLE_TARGET)))

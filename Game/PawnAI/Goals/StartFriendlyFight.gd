@@ -16,18 +16,8 @@ func isImpossible() -> bool:
 func getScore() -> float:
 	return 1.0
 
-func getPlan() -> AIPlan:
-	return makePlan().add("DoAction", ["TalkTest", getTarget(), []])
-
 func doThink(_action:AIAction2Base):
 	_action.setAction(AIAction.doAction(getTarget(), "TalkStart"))
-
-func onPlanCompleted(_plan:AIPlan):
-	#satisfyGoal()
-	pass
-
-func onPlanFail(_plan:AIPlan, _failedAction:AIActionBase, _failStatus:int):
-	failGoal()
 
 func onAction(_action:PawnActionBase, _context:PawnActionContext):
 	#if(_action.id == "DefeatedHelpGetUp" && _context.target == getTarget()):

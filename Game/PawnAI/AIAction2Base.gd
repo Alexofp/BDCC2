@@ -1,6 +1,8 @@
 extends RefCounted
 class_name AIAction2Base
 
+const DEBUG_AI_ACTIONS:bool = false
+
 var id:String = ""
 var tag:String = ""
 
@@ -179,7 +181,8 @@ const STATUS_TO_TEXT:Dictionary[int, String] = {
 }
 
 func internal_sendActionStatusToParent(_status:int, _args:Array = []) -> bool:
-	Log.Print("- "+id+(("(tag="+tag+"): ") if !tag.is_empty() else ": ")+STATUS_TO_TEXT.get(_status, "error"))
+	if(DEBUG_AI_ACTIONS && OS.is_debug_build()):
+		Log.Print("- "+pawn.getID()+":"+id+(("(tag="+tag+"): ") if !tag.is_empty() else ": ")+STATUS_TO_TEXT.get(_status, "error"))
 	if(parentAction):
 		return parentAction.onSubActionEndedFinal(_status, self, _args)
 	if(pawn):

@@ -7,7 +7,7 @@ extends AIAction2Base
 
 func _init() -> void:
 	id = "BasicAI"
-	flags = FLAG_ALWAYS_COMBINE | FLAG_NO_END_IF_SUBACTION_FAIL
+	flags = FLAG_ALWAYS_COMBINE | FLAG_NO_END_IF_SUBACTION_FAIL | FLAG_THINK_WHILE_SUBACTION
 
 func doBestAction():
 	if(pawn.isInCombat()):
@@ -33,6 +33,9 @@ func onStart():
 func think():
 	if(!subAction):
 		doBestAction()
+	
+	if(pawn.isDefeated() && pawn.canRecoverFromDefeat()):
+		pawn.combatAI.recoverIfDefeated()
 
 func onAIEvent(_aiEvent:AIEvent) -> bool:
 	if(_aiEvent is AIEventUpdate):

@@ -269,14 +269,6 @@ func onCurrentGoalSwitch():
 func getCurrentGoal() -> AIGoalBase:
 	return currentGoal
 
-func onPlanCompleted(_plan:AIPlan):
-	if(currentGoal):
-		currentGoal.onPlanCompleted(_plan)
-
-func onPlanFail(_plan:AIPlan, _failedAction:AIActionBase, _failStatus:int):
-	if(currentGoal):
-		currentGoal.onPlanFail(_plan, _failedAction, _failStatus)
-
 func getInteractionActionScoreOverride(_interaction:InteractionBase, _action:InteractionAction, _score:float) -> float:
 	if(!interactionToGoal.has(_interaction.id)):
 		return _score

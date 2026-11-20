@@ -96,12 +96,6 @@ func shouldAllowDelayedAction(_role:int, _action:ActionSystemEntry) -> bool:
 		return true
 	return false
 
-func follow_plan(_role:int, _action:AIActionBase) -> AIPlan:
-	return planApproachEachOther(ROLE_MAIN, ROLE_TARGET, _role, _action)
-	
-#func plan(_role:int, _action:AIActionBase) -> AIPlan:
-#	return planFaceEachOther(ROLE_MAIN, ROLE_TARGET, _role, _action)
-
 func think(_role:int, _pawn:CharacterPawn, _action:AIAction2Base):
 	if(getState() == "follow"):
 		if(_role == ROLE_MAIN):

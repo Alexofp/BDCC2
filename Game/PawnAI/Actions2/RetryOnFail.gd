@@ -6,6 +6,8 @@ var tryCountMax:int = 3
 
 func resetForAnotherTry():
 	tryCount = 0
+	if(retryAction):
+		retryAction.resetForAnotherTryFinal()
 
 func _init() -> void:
 	id = "RetryOnFail"

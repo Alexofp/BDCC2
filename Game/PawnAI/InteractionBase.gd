@@ -565,20 +565,6 @@ func doTalkGesture(_role:int, _talkGesture:int = TalkGesture.Chat):
 	if(thePawn):
 		thePawn.doTalkGesture(_talkGesture)
 
-func startAction(_role:int, actionID:String, args:Array = []):
-	var thePawn:CharacterPawn = getPawn(_role)
-	if(!thePawn):
-		return
-	var theAI:PawnAI = thePawn.getAI()
-	theAI.startAction(actionID, args)
-
-func stopAction(_role:int):
-	var thePawn:CharacterPawn = getPawn(_role)
-	if(!thePawn):
-		return
-	var theAI:PawnAI = thePawn.getAI()
-	theAI.stopAction()
-
 func startInteraction(_id:String, _roles:Dictionary, _args:Array = []):
 	var rolesFinal:Dictionary[String, CharacterPawn] = {}
 	for roleID in _roles:
@@ -677,54 +663,6 @@ func onActionResultFor(_pawn:CharacterPawn, _action:AIAction2Base, _status:int, 
 func onActionResult(_role:int, _pawn:CharacterPawn, _action:AIAction2Base, _status:int, _result:Array) -> bool:
 	return false
 
-func onSubActionResult(_role:int, _pawn:CharacterPawn, _ai:PawnAI, _action:AIActionBase, _tag:String, _status:int, _result:Array):
-	pass
-
-func planFor(_pawn:CharacterPawn, _action:AIActionBase) -> AIPlan:
-	if(subInteraction):
-		return subInteraction.planFor(_pawn, _action)
-	
-	if(!pawnToRole.has(_pawn)):
-		return null
-	var theFuncName := getStateFunc("plan")
-	if(has_method(theFuncName)):
-		return call(theFuncName, pawnToRole[_pawn], _action)
-	else:
-		return plan(pawnToRole[_pawn], _action)
-
-func plan(_role:int, _action:AIActionBase) -> AIPlan:
-	return null
-
-func onPlanCompletedFor(_pawn:CharacterPawn, _action:AIActionBase, _plan:AIPlan):
-	if(subInteraction):
-		return subInteraction.onPlanCompletedFor(_pawn, _action, _plan)
-
-	if(!pawnToRole.has(_pawn)):
-		return
-	var theFuncName := getStateFunc("planDone")
-	if(has_method(theFuncName)):
-		call(theFuncName, pawnToRole[_pawn], _action, _plan)
-	else:
-		onPlanCompleted(pawnToRole[_pawn], _action, _plan)
-
-func onPlanFailFor(_pawn:CharacterPawn, _action:AIActionBase, _plan:AIPlan, _failedAction:AIActionBase, _failStatus:int):
-	if(subInteraction):
-		return subInteraction.onPlanFailFor(_pawn, _action, _plan, _failedAction, _failStatus)
-
-	if(!pawnToRole.has(_pawn)):
-		return
-	var theFuncName := getStateFunc("planFail")
-	if(has_method(theFuncName)):
-		call(theFuncName, pawnToRole[_pawn], _action, _plan, _failedAction, _failStatus)
-	else:
-		onPlanFail(pawnToRole[_pawn], _action, _plan, _failedAction, _failStatus)
-
-func onPlanCompleted(_role:int, _action:AIActionBase, _plan:AIPlan):
-	pass
-
-func onPlanFail(_role:int, _action:AIActionBase, _plan:AIPlan, _failedAction:AIActionBase, _failStatus:int):
-	pass
-
 func isAnyoneInCombat() -> bool:
 	for thePawn in pawnToRole:
 		if(thePawn.isInCombat()):
@@ -784,20 +722,6 @@ func checkTooFarAutoStop(_dist:float = 10.0) -> bool:
 		stopInteraction()
 		return true
 	return false
-
-func planFaceEachOther(_role1:int, _role2:int, _role:int, _action:AIActionBase) -> AIPlan:
-	if(_role == _role1):
-		return _action.makePlan().add("Face", [getPawn(_role2)])
-	if(_role == _role2):
-		return _action.makePlan().add("Face", [getPawn(_role1)])
-	return null
-
-func planApproachEachOther(_role1:int, _role2:int, _role:int, _action:AIActionBase) -> AIPlan:
-	if(_role == _role1):
-		return _action.makePlan().add("ApproachPawn", [getPawn(_role2)])
-	if(_role == _role2):
-		return _action.makePlan().add("ApproachPawn", [getPawn(_role1)])
-	return null
 
 func isInteractionQueueEmpty() -> bool:
 	return interactionQueue.is_empty()

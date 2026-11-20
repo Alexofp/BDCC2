@@ -82,29 +82,11 @@ func doAction(_role:int, _action:InteractionAction):
 func onQueueEvent(_eventID:String, _args:Array):
 	pass
 
-func plan(_role:int, _action:AIActionBase) -> AIPlan:
-	if(_role == ROLE_MAIN):
-		return _action.makePlan().add("ApproachPawn", [getPawn(ROLE_TARGET)])
-	elif(_role == ROLE_TARGET):
-		return _action.makePlan().add("Face", [getPawn(ROLE_MAIN)])
-	return null
-
 func think(_role:int, _pawn:CharacterPawn, _action:AIAction2Base):
 	if(_role == ROLE_MAIN):
-		_action.setAction(AIAction.followPawn(getPawn(ROLE_TARGET), 3.0))
+		_action.setAction(AIAction.followPawn(getPawn(ROLE_TARGET), 2.5))
 	if(_role == ROLE_TARGET):
 		_action.setAction(AIAction.facePawn(getPawn(ROLE_MAIN)))
-
-func onPlanCompleted(_role:int, _action:AIActionBase, _plan:AIPlan):
-	if(_plan.id == "lockIntoStocks"):
-		stopInteraction()
-
-func onPlanFail(_role:int, _action:AIActionBase, _plan:AIPlan, _failedAction:AIActionBase, _failStatus:int):
-	if(_plan.id == "lockIntoStocks"):
-		stopInteraction()
-		
-func onSubActionResult(_role:int, _pawn:CharacterPawn, _ai:PawnAI, _action:AIActionBase, _tag:String, _status:int, _result:Array):
-	pass
 
 func onGettingHit(_role:int, _attackContext:AttackContext) -> bool:
 	#if(_attackContext.attacker != getPawn(ROLE_MAIN) && _attackContext.attacker != getPawn(ROLE_TARGET)):

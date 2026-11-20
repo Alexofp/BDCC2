@@ -51,19 +51,13 @@ func isImpossible() -> bool:
 func getScore() -> float:
 	return 1.0
 
-func getPlan() -> AIPlan:
-	#return makePlan().add("DoSocialInteraction", ["Hug", getTarget(), []])
-	return makePlan().add("DoAction", ["TalkStart", getTarget(), []])
-
 func doThink(_action:AIAction2Base):
 	_action.setAction(AIAction.doAction(getTarget(), "TalkStart"))
 
-func onPlanCompleted(_plan:AIPlan):
-	#satisfyGoal()
-	pass
-
-func onPlanFail(_plan:AIPlan, _failedAction:AIActionBase, _failStatus:int):
-	failGoal()
+func onSubActionEnded(_goalAction:AIAction2Base, _status:int, _action:AIAction2Base, _args:Array) -> bool:
+	if(_status != AIAction2Base.STATUS_COMPLETED):
+		failGoal()
+	return true
 
 func processRare(_dt:float):
 	pass

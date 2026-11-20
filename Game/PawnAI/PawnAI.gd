@@ -15,9 +15,6 @@ var currentMoveTarget:Vector3
 var shouldRunToTarget:bool = false
 var shouldRunDistance:float = 5.0
 
-var aiAction:AIActionBase
-var lowestAIAction:AIActionBase
-
 var goalHandler:AIGoalHandler = AIGoalHandler.new()
 
 func saveData() -> Dictionary:
@@ -36,10 +33,6 @@ func loadData(_data:Dictionary):
 	shouldRunDistance = SAVE.loadFloat(_data, "srd")
 	vision.loadData(SAVE.loadDict(_data, "vision"))
 	goalHandler.loadData(SAVE.loadDict(_data, "goals"))
-	
-	aiAction = null # Trying to save/load these is too much work. Might as well just let the goal give us a new action
-	lowestAIAction = null
-	#lowestAIAction = findLowestAIAction()
 	
 	#pawn.getNavAgent().target_position = currentMoveTarget
 	stopWalking()
@@ -120,23 +113,12 @@ func processAI(_dt:float):
 		return
 	#vision.processVision(_dt) # Called inside the pawn now
 	if(pawn.isControlledByAnyPlayer() || pawn.isDoingSex()):
-		#stopAction()
 		actionHandler.stopAll()
 		return
 	
 	if(pawn.isDollSpawned()):
 		pawn.getDoll().reset_input()
 	actionHandler.processHandler(_dt)
-	#if(aiAction):
-	#	aiAction.processActionFinal(_dt)
-	#	checkAction()
-
-	
-	#bigUpdateTime += _dt # Called inside the pawn now
-	#if(bigUpdateTime >= nextBigUpdateAt):
-	#	nextBigUpdateAt = 1.0
-	#	processRare(bigUpdateTime)
-	#	bigUpdateTime = 0.0
 	
 	#if(!isPC):
 	var theNavAgent:NavigationAgent3D = pawn.getNavAgent()
@@ -152,8 +134,6 @@ func processAI(_dt:float):
 		_shouldRun = true
 	
 	goTowardsRaw(next_path_position, _dt, _shouldRun)
-	#velocity = current_agent_position.direction_to(next_path_position) * movement_speed
-	#move_and_slide()
 
 func teleportToNextPathPosition() -> bool:
 	var theNavAgent:NavigationAgent3D = pawn.getNavAgent()
@@ -165,123 +145,45 @@ func teleportToNextPathPosition() -> bool:
 
 func processRare(_dt:float):
 	if(pawn.isControlledByAnyPlayer()):
-		stopAction()
+		#actionHandler.stopAll()
 		return
-	if(pawn.isDefeated() && aiAction && aiAction.shouldTryToRecoverIfDefeated()):
-		pawn.combatAI.recoverIfDefeated()
-	
-	actionHandler.processRare(_dt)
-	
-	#checkCombatMode()
 	goalHandler.processRare(_dt)
-	#var theTarget:DollController = GM.pcDoll
-	#if(!theTarget):
-		#return
-	#
-	#if(!aiAction):
-		#startAction("GoTo", [theTarget.global_position])
-		
-	#var targetPos:Vector3 = theTarget.global_position
-	#goTowards(targetPos, (pawn.global_position.distance_squared_to(currentMoveTarget) > 20.0))
-	
-
-func startAction(_id:String, _args:Array = []):
-	var theAction:AIActionBase = GlobalRegistry.createAIAction(_id)
-	if(!theAction):
-		assert(false, "No ai action found: "+str(_id))
-		return
-	aiAction = theAction
-	lowestAIAction = aiAction
-	aiAction.setAI(self)
-	aiAction.startFinal(_args)
-	checkAction()
-
-func checkAction():
-	if(!aiAction):
-		return
-	if(!aiAction.hasEnded()):
-		return
-	stopAction()
-
-func stopAction():
-	if(!aiAction):
-		return
-	var theAction := aiAction
-	aiAction = null
-	lowestAIAction = null
-	stopWalking()
-	
-	theAction.stopSubAction()
-	theAction.onEnd()
-
-func isDoingAction() -> bool:
-	return aiAction != null
+	actionHandler.processRare(_dt)
 
 func isControlledByUs():
 	return pawn.isControlledByUs()
 
-func getActionID() -> String:
-	if(!aiAction):
-		return ""
-	return aiAction.id
-
 func isLeashed() -> bool:
-	return !GM.leashSystem.getAllLeashesOfTargetNode(pawn).is_empty()
+	return pawn.isLeashedByAnyone()
 
 func getDebugText() -> String:
 	var resultTexts:Array[String]
 	
-	#var theAction := aiAction
-	#var preText:String = ""
-	#while(theAction):
-	#	resultTexts.append(preText+theAction.id+": "+theAction.getDebugText())
-	#	preText += "-"
-	#	theAction = theAction.subAction
 	resultTexts.append_array(actionHandler.getDebugTexts())
 	resultTexts.append(vision.getDebugString())
 	
 	return ""+Util.join(resultTexts, "\n")
 
 func isSitting() -> bool:
-	return !!GM.sitManager.getSeatOfPawn(getPawn())
+	return pawn.isSittingSomewhere()
 
 func isDoingDelayedActions() -> bool:
-	return !GM.actionSystem.getAllActionsOfUser(pawn).is_empty()
+	return pawn.isDoingAnyDelayedActions()
 
 func onInteractionChange(_interaction:InteractionBase):
 	if(!Network.isServer()):
 		return
 	actionHandler.sendAIEventUpTheChain(AIEventInteractionUpdate.create(_interaction))
-	#if(!lowestAIAction):
-	#	return
-	#lowestAIAction.handleInteractionChangeFinal(_interaction)
 
 func onInteractionStateChange(_interaction:InteractionBase):
 	if(!Network.isServer()):
 		return
 	actionHandler.sendAIEventUpTheChain(AIEventInteractionUpdate.create(_interaction))
-	#if(!lowestAIAction):
-	#	return
-	#lowestAIAction.handleInteractionStateChangeFinal(_interaction)
 
 func onGettingHit(_attack:AttackContext):
 	if(!Network.isServer()):
 		return
 	actionHandler.sendAIEventUpTheChain(AIEventGotHit.create(_attack))
-	#if(!lowestAIAction):
-	#	return
-	#lowestAIAction.onGettingHitFinal(_attack)
-
-#func checkCombatMode():
-#	if(getPawn().isControlledByAnyPlayer()):
-#		return
-#	if(!lowestAIAction):
-#		getPawn().exitCombatMode()
-#		return
-#	if(lowestAIAction.shouldBeInCombatMode()):
-#		getPawn().enterCombatMode()
-#	else:
-#		getPawn().exitCombatMode()
 
 func isPlayer() -> bool:
 	return pawn.isControlledByAnyPlayer()
@@ -321,32 +223,13 @@ func reactDelayedAction(_action:ActionSystemEntry):
 		pawn.sayReaction("AnnoyedStartFight", TalkGesture.None, _action.user)
 		pass
 	else:
+		#Social: Do an interrupt ai action instead?
 		GM.main.interactionSystem.startInteraction("Annoyed", {
 			main = pawn,
 			target = _action.user,
 		})
 
-func getActionThatHandlesCombat() -> AIActionBase:
-	if(!lowestAIAction):
-		return null
-	var theAction := lowestAIAction
-	while(theAction):
-		if(theAction.isHandlingCombat()):
-			return theAction
-		theAction = theAction.parentAction
-	return null
-
-func findLowestAIAction() -> AIActionBase:
-	var theAction:AIActionBase = aiAction
-	while(theAction && theAction.subAction):
-		theAction = theAction.subAction
-	return theAction
-
 func onCurrentAIGoalSwitch(_goal:AIGoalBase):
-	#var _newGoal := goalHandler.getCurrentGoal()
-	
-	#if(aiAction):
-	#	aiAction.replan()
 	if(!Network.isServer()):
 		return
 	actionHandler.sendAIEventUpTheChain(AIEventGoalSwitch.create(_goal))

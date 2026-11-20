@@ -105,9 +105,6 @@ func doing_processRare(_dt:float):
 			if(giveUpTimer > 7):
 				stopInteraction()
 
-func doing_plan(_role:int, _action:AIActionBase) -> AIPlan:
-	return planApproachEachOther(ROLE_MAIN, ROLE_TARGET, _role, _action)
-
 func think(_role:int, _pawn:CharacterPawn, _action:AIAction2Base):
 	if(getState() == "doing"):
 		if(_role == ROLE_MAIN):
@@ -116,9 +113,6 @@ func think(_role:int, _pawn:CharacterPawn, _action:AIAction2Base):
 			_action.setAction(AIAction.followPawn(getPawn(ROLE_MAIN), 1.0))
 		return
 	super.think(_role, _pawn, _action)
-
-#func plan(_role:int, _action:AIActionBase) -> AIPlan:
-#	return planFaceEachOther(ROLE_MAIN, ROLE_TARGET, _role, _action)
 
 func canstopanim_actions(_role:int):
 	var _hasPlayer:bool = false

@@ -21,9 +21,6 @@ var itemRefs:Dictionary = {}
 var clothingSceneSelectors:Array = []
 var clothingSceneSelectorsByItemID:Dictionary[String, Array] = {}
 var dollPoses:Dictionary = {}
-var aiActions:Dictionary = {}
-var aiActionRefs:Dictionary[String, AIActionBase] = {}
-var aiActionsBasicAI:Array[AIActionBase]
 var interactions:Dictionary = {}
 var interactionRefs:Dictionary = {}
 var interactionsBySocialType:Dictionary[int, Array] = {}
@@ -316,7 +313,6 @@ func doInit():
 	registerDollPoseFolder("res://Game/Doll/Posing/Poses/")
 	registerDollGestureFolder("res://Game/Doll/Posing/Gestures/")
 	
-	registerAIActionFolder("res://Game/PawnAI/Actions/")
 	registerAIAction2Folder("res://Game/PawnAI/Actions2/")
 	
 	registerMemoriesFolder("res://Game/Systems/MemorySystem/Memories/")
@@ -785,40 +781,6 @@ func getDollPose(id: String) -> DollPoseBase:
 		return null
 
 
-func registerAIAction(path: String):
-	var loadedClass = load(path)
-	var object = loadedClass.new()
-	
-	if(object is AIActionBase):
-		aiActions[object.id] = loadedClass
-		aiActionRefs[object.id] = object
-		if(object.groupBasicAI):
-			aiActionsBasicAI.append(object)
-
-func registerAIActionFolder(folder: String):
-	var scripts = Util.getScriptsInFolderSmart(folder)
-	for scriptPath in scripts:
-		registerAIAction(scriptPath)
-
-func createAIAction(id: String) -> AIActionBase:
-	if(aiActions.has(id)):
-		return aiActions[id].new()
-	else:
-		Log.Printerr("ERROR: ai action with the id "+str(id)+" wasn't found")
-		return null
-
-func getAIActionRefs() -> Dictionary[String, AIActionBase]:
-	return aiActionRefs
-
-func getAIActionRef(id: String) -> AIActionBase:
-	if(aiActionRefs.has(id)):
-		return aiActionRefs[id]
-	else:
-		Log.Printerr("ERROR: ai action with the id "+str(id)+" wasn't found")
-		return null
-
-func getAIActionGroupBasicAI() -> Array[AIActionBase]:
-	return aiActionsBasicAI
 
 func registerInteraction(path: String):
 	var loadedClass = load(path)

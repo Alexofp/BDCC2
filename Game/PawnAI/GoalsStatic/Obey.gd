@@ -14,8 +14,5 @@ func getKeepScore() -> float:
 		return 0.0
 	return super.getKeepScore()
 
-func getPlan() -> AIPlan:
-	return makePlan().add("Obey")
-
 func doThink(_action:AIAction2Base):
 	_action.setAction(AIAction.obey())

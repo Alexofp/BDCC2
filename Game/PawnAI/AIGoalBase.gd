@@ -3,7 +3,6 @@ class_name AIGoalBase
 
 var id:String = "error"
 var pawn:CharacterPawn
-#var savedPlan:AIPlan
 
 var handlingInteractions:Array[String] # The IDs of the interactions that this goal wants to handle the actions of
 var mainGoal:bool = true # if false, the goal will only influence the existing actions, not give new ones
@@ -91,15 +90,6 @@ func onSubActionEnded(_goalAction:AIAction2Base, _status:int, _action:AIAction2B
 		return true
 	return false
 
-func getPlan() -> AIPlan:
-	return null
-
-func onPlanCompleted(_plan:AIPlan):
-	satisfyGoal()
-
-func onPlanFail(_plan:AIPlan, _failedAction:AIActionBase, _failStatus:int):
-	failGoal()
-
 # Not implemented
 func onAction(_action:PawnActionBase, _context:PawnActionContext):
 	pass
@@ -142,11 +132,6 @@ func getPawn(_id:String) -> CharacterPawn:
 
 func setPawn(_p:CharacterPawn):
 	pawn = _p
-
-func makePlan(_id:String = "") -> AIPlan:
-	var newPlan:AIPlan = AIPlan.new()
-	newPlan.id = _id
-	return newPlan
 
 func isStaticGoal() -> bool:
 	return false

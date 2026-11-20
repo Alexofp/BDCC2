@@ -103,22 +103,9 @@ func doAction(_role:int, _action:InteractionAction):
 func onQueueEvent(_eventID:String, _args:Array):
 	pass
 
-func timeToSex_plan(_role:int, _action:AIActionBase) -> AIPlan:
-	if(_role == ROLE_MAIN):
-		var theTarget := getPawn(ROLE_TARGET)
-		var theStocksProp := theTarget.getSitPropHandler()
-		if(!theStocksProp || !theStocksProp.canStartSexOnProp([getPawn(ROLE_MAIN), theTarget])):
-			stopInteraction()
-			return null
-		return _action.makePlan("doSex").add("DoAction", ["Generic", theStocksProp, ["use"]])
-	return super.plan(_role, _action)
-
 func onSexEngineResult(_result:SexEngineResult):
 	pushSay(ROLE_MAIN, "DefeatLockUpAfterSex", ROLE_TARGET)
 	pushStopInteraction()
-
-func doingSex_plan(_role:int, _action:AIActionBase) -> AIPlan:
-	return null
 
 func think(_role:int, _pawn:CharacterPawn, _action:AIAction2Base):
 	if(getState() == "timeToSex" && _role == ROLE_MAIN):
@@ -160,36 +147,6 @@ func onSubActionCompleted(_role:int, _goalAction:AIAction2Base, _status:int, _ac
 			pushSay(ROLE_MAIN, "DefeatLockUpEnd", ROLE_TARGET)
 			pushStopInteraction()
 	return false
-
-func _plan(_role:int, _action:AIActionBase) -> AIPlan:
-	if(_role == ROLE_MAIN):
-		var someStocks := GM.world.getNearbyStocks(getPawn(_role).global_position, 100.0)
-		if(!someStocks):
-			setState("")
-			stopInteraction()
-			return
-		return _action.makePlan("lockIntoStocks").add("ForcePawnSit", [getPawn(ROLE_TARGET), someStocks])
-	return super.plan(_role, _action)
-
-func onPlanCompleted(_role:int, _action:AIActionBase, _thePlan:AIPlan):
-	if(_thePlan.id == "doSex"):
-		setState("doingSex")
-	if(_thePlan.id == "lockIntoStocks"):
-		var theTarget := getPawn(ROLE_TARGET)
-		var theStocksProp := theTarget.getSitPropHandler()
-		
-		if(RNG.chance(100) && theStocksProp && theStocksProp.canStartSexOnProp([getPawn(ROLE_MAIN), theTarget])):
-			setState("justNothing")
-			pushSay(ROLE_MAIN, "DefeatLockUpSex", ROLE_TARGET)
-			pushSetState("timeToSex")
-		else:
-			setState("afterLock")
-			pushSay(ROLE_MAIN, "DefeatLockUpEnd", ROLE_TARGET)
-			pushStopInteraction()
-
-func onPlanFail(_role:int, _action:AIActionBase, _thePlan:AIPlan, _failedAction:AIActionBase, _failStatus:int):
-	#if(_thePlan.id == "lockIntoStocks"):
-	stopInteraction()
 
 func onGettingHit(_role:int, _attackContext:AttackContext) -> bool:
 	#if(_attackContext.attacker != getPawn(ROLE_MAIN) && _attackContext.attacker != getPawn(ROLE_TARGET)):

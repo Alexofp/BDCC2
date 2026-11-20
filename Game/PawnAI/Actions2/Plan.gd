@@ -5,6 +5,8 @@ var actions:Array[AIAction2Base]
 
 func resetForAnotherTry():
 	curAction = 0
+	for theAction:AIAction2Base in actions:
+		theAction.resetForAnotherTryFinal()
 
 func _init() -> void:
 	id = "Plan"
