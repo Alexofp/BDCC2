@@ -6,6 +6,7 @@ var savedPos:Vector3 = Vector3(0.0, 0.0, 0.0)
 var completeDistance:float = 2.0
 var run:bool = false
 var runDist:float = 5.0
+var checkReachable:bool = false
 
 func resetForAnotherTry():
 	stuckTimer = 0
@@ -15,6 +16,7 @@ func tryCombine(_otherAction:AIAction2Base) -> bool:
 	completeDistance = _otherAction.completeDistance
 	run = _otherAction.run
 	runDist = _otherAction.runDist
+	checkReachable = _otherAction.checkReachable
 	return true
 
 func saveData() -> Dictionary:
@@ -25,6 +27,7 @@ func saveData() -> Dictionary:
 	theData["cd"] = completeDistance
 	theData["ru"] = run
 	theData["rd"] = runDist
+	theData["cr"] = checkReachable
 	return theData
 
 func loadData(_data:Dictionary):
@@ -35,6 +38,7 @@ func loadData(_data:Dictionary):
 	completeDistance = SAVE.loadFloat(_data, "cd")
 	run = SAVE.loadBool(_data, "ru")
 	runDist = SAVE.loadFloat(_data, "rd")
+	checkReachable = SAVE.loadBool(_data, "cr")
 
 func _init() -> void:
 	id = "GoTo"
@@ -90,6 +94,11 @@ func think():
 		return
 		
 	goTowards(target, run)
+	
+	if(checkReachable && !pawn.ai.isMoveTargetReachable()):
+		impossibleAction()
+		return
+	
 	var curPos := getPosNoY()
 	var theDist := curPos.distance_squared_to(savedPos)
 	#print(theDist)

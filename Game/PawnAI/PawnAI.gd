@@ -11,6 +11,7 @@ var actionHandler: AIActionHandler = AIActionHandler.new()
 #var bigUpdateTime:float = 0.0 # Unused because processRare now called inside the pawn
 #var nextBigUpdateAt:float = 1.0
 
+var goingToMoveTarget:bool = false
 var currentMoveTarget:Vector3
 var shouldRunToTarget:bool = false
 var shouldRunDistance:float = 5.0
@@ -19,6 +20,7 @@ var goalHandler:AIGoalHandler = AIGoalHandler.new()
 
 func saveData() -> Dictionary:
 	return {
+		gmt = goingToMoveTarget,
 		cmt = currentMoveTarget,
 		srtt = shouldRunToTarget,
 		srd = shouldRunDistance,
@@ -28,14 +30,17 @@ func saveData() -> Dictionary:
 
 # Must be loaded late
 func loadData(_data:Dictionary):
+	goingToMoveTarget = SAVE.loadBool(_data, "gmt")
 	currentMoveTarget = SAVE.loadVec3(_data, "cmt")
 	shouldRunToTarget = SAVE.loadBool(_data, "srtt")
 	shouldRunDistance = SAVE.loadFloat(_data, "srd")
 	vision.loadData(SAVE.loadDict(_data, "vision"))
 	goalHandler.loadData(SAVE.loadDict(_data, "goals"))
 	
-	#pawn.getNavAgent().target_position = currentMoveTarget
-	stopWalking()
+	if(goingToMoveTarget):
+		pawn.getNavAgent().target_position = currentMoveTarget
+	else:
+		stopWalking()
 
 func _init() -> void:
 	pass
@@ -78,8 +83,10 @@ func goTowards(_pos:Vector3, shouldRun:bool=false, _shouldRunDist:float = 5.0):
 	
 	if(currentMoveTarget.distance_squared_to(_pos) < 0.1 || !pawn):
 		#pawn.getNavAgent().target_position = currentMoveTarget
+		goingToMoveTarget = true
 		return
 	
+	goingToMoveTarget = true
 	currentMoveTarget = _pos
 	pawn.getNavAgent().target_position = currentMoveTarget
 
@@ -97,8 +104,20 @@ func stopWalking():
 	if(!thePawn):
 		return
 	goTowards(thePawn.global_position)
+	thePawn.getNavAgent().get_next_path_position() # To make it update
+	goingToMoveTarget = false
 	#pawn.getNavAgent().target_position = getPawn().global_position
 	#pawn.getNavAgent().set_velocity_forced(Vector3.ZERO)
+
+func isMoveTargetReachable() -> bool:
+	if(!goingToMoveTarget):
+		return true
+	return pawn.getNavAgent().is_target_reachable()
+
+func isMoveTargetReached() -> bool:
+	if(!goingToMoveTarget):
+		return true
+	return pawn.getNavAgent().is_navigation_finished()#is_target_reached()
 
 func doJump():
 	if(!pawn):
@@ -126,6 +145,7 @@ func processAI(_dt:float):
 	#var current_agent_position: Vector3 = pawn.global_position
 	var next_path_position: Vector3 = pawn.getNavAgentNextPathPosAvoidance()#theNavAgent.get_next_path_position()
 	if theNavAgent.is_navigation_finished():
+		goingToMoveTarget = false
 		return
 	
 	var theDist:float = pawn.global_position.distance_squared_to(currentMoveTarget)
@@ -245,4 +265,10 @@ func onSeeNewPawn(_thePawn:CharacterPawn):
 func onDelayedActionEnd(_entry:ActionSystemEntry, _res:bool):
 	if(!Network.isServer()):
 		return
+	goalHandler.onDelayedActionEnd(_entry, _res)
 	actionHandler.sendAIEventUpTheChain(AIEventDelayedActionEnded.create(_entry, _res))
+
+func onAction(_action:PawnActionBase, _context:PawnActionContext):
+	if(!Network.isServer()):
+		return
+	goalHandler.onAction(_action, _context)

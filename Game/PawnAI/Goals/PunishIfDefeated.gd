@@ -12,6 +12,8 @@ func isImpossible() -> bool:
 		return true
 	if(thePawn.global_position.distance_squared_to(pawn.global_position) > 625.0): # 25 meters
 		return true
+	if(!thePawn.isDefeated() || thePawn.submission.isObeying()):
+		return true
 	return false
 
 func getScore() -> float:
@@ -38,13 +40,12 @@ func getInteractionActionScoreOverride(_interaction:InteractionBase, _action:Int
 			return 0.0
 	return _score
 
-# Not implemented but also useless
-func onAction(_action:PawnActionBase, _context:PawnActionContext):
-	if(_action.id == "DefeatedStartPunish" && _context.target == getTarget()):
-		satisfyGoal()
-
-func onDelayedAction(_action:ActionSystemEntry, _context:PawnActionContext):
-	pass
+#func onAction(_action:PawnActionBase, _context:PawnActionContext):
+#	if(_action.id == "DefeatedStartPunish" && _context.target == getTarget()):
+#		satisfyGoal()
+#
+#func onDelayedAction(_action:ActionSystemEntry, _success:bool):
+#	pass
 
 # Currently useless really
 func handleInteractionAction(_pawn:CharacterPawn, _interaction:InteractionBase, _action:InteractionAction) -> bool:

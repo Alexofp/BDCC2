@@ -50,6 +50,7 @@ enum QueueEntry {
 	SocialInteractionEnd,
 	SocialInteractionDeny,
 	SocialInteractionShowSuccess,
+	StopDominating,
 }
 
 func saveData() -> Dictionary:
@@ -378,6 +379,9 @@ func pushSocialDenied():
 func pushSocialShowSuccess():
 	interactionQueue.append([QueueEntry.SocialInteractionShowSuccess])
 
+func pushStopDominating(_roleDom:int, _roleSub:int):
+	interactionQueue.append([QueueEntry.StopDominating, _roleDom, _roleSub])
+
 func clearPushQueue():
 	interactionQueue.clear()
 
@@ -435,6 +439,12 @@ func processQueue(_dt:float):
 				interactionQueue.pop_front()
 			QueueEntry.AddAffection:
 				addAffection(theEntry[1], theEntry[2], theEntry[3])
+				interactionQueue.pop_front()
+			QueueEntry.StopDominating:
+				var thePawnDom:CharacterPawn = getPawn(theEntry[1])
+				var theSubDom:CharacterPawn = getPawn(theEntry[2])
+				if(thePawnDom && theSubDom):
+					theSubDom.submission.stopObeing(thePawnDom)
 				interactionQueue.pop_front()
 			QueueEntry.SocialInteractionEnd:
 				socialInteractionEnd()

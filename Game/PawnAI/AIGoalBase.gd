@@ -90,15 +90,16 @@ func onSubActionEnded(_goalAction:AIAction2Base, _status:int, _action:AIAction2B
 		return true
 	return false
 
-# Not implemented
+# Implemented.
 func onAction(_action:PawnActionBase, _context:PawnActionContext):
 	pass
 
-# Not implemented
-func onDelayedAction(_action:ActionSystemEntry, _context:PawnActionContext):
+# Implemented.
+func onDelayedAction(_action:ActionSystemEntry, _success:bool):
 	pass
 
-# is actually implemented
+# Implemented.
+# Should the AI allow the _action to happen.
 func shouldAllowDelayedAction(_action:ActionSystemEntry) -> bool:
 	return false
 

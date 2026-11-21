@@ -1859,6 +1859,7 @@ func doInteractEntryDo(_entry:InteractEntryDo, _target) -> bool:
 		return false
 	#Log.Print("DOING AN ACTION!!!")
 	var theRes := theAction.doAction(pawnActionContext)
+	ai.onAction(theAction, pawnActionContext)
 	pawnActionContext.clearContext()
 	updateDelayedActionCache()
 	return theRes

@@ -105,6 +105,7 @@ func onQueueEvent(_eventID:String, _args:Array):
 
 func onSexEngineResult(_result:SexEngineResult):
 	pushSay(ROLE_MAIN, "DefeatLockUpAfterSex", ROLE_TARGET)
+	pushStopDominating(ROLE_MAIN, ROLE_TARGET)
 	pushStopInteraction()
 
 func think(_role:int, _pawn:CharacterPawn, _action:AIAction2Base):
@@ -145,6 +146,7 @@ func onSubActionCompleted(_role:int, _goalAction:AIAction2Base, _status:int, _ac
 		else:
 			setState("afterLock")
 			pushSay(ROLE_MAIN, "DefeatLockUpEnd", ROLE_TARGET)
+			pushStopDominating(ROLE_MAIN, ROLE_TARGET)
 			pushStopInteraction()
 	return false
 

@@ -328,3 +328,15 @@ func onInteractionEnd(_interaction:InteractionBase, _role:int):
 		theGoal.onInteractionEnd(_interaction, _role)
 	for theGen:GoalGeneratorBase in goalGenerators:
 		theGen.onInteractionEnd(_interaction, _role)
+
+func onAction(_action:PawnActionBase, _context:PawnActionContext):
+	if(isPlayer()):
+		return
+	for theGoal:AIGoalBase in goals:
+		theGoal.onAction(_action, _context)
+
+func onDelayedActionEnd(_entry:ActionSystemEntry, _success:bool):
+	if(isPlayer()):
+		return
+	for theGoal:AIGoalBase in goals:
+		theGoal.onDelayedAction(_entry, _success)

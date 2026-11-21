@@ -61,6 +61,8 @@ func onSubActionEnded(_status:int, _action:AIAction2Base, _args:Array) -> bool:
 func reactGotHit(_attackContext:AttackContext):
 	if(!pawn):
 		return
+	if(pawn.isDefeated()):
+		return
 	var theAffection:float = pawn.getAffection(_attackContext.attacker)
 	if(theAffection >= 1.0 && pawn.getAnnoyance(_attackContext.attacker) < 0.6):
 		pawn.addAnnoyance(_attackContext.attacker, 1.0)
@@ -69,6 +71,7 @@ func reactGotHit(_attackContext:AttackContext):
 		#	main = pawn,
 		#	target = _attackContext.attacker,
 		#}, [1.0])
+		#pawn.addCooldownForPawn(_attackContext.attacker, "")
 		pawn.addAffection(_attackContext.attacker, -0.5)
 	elif(pawn.combatAI.addEnemy(_attackContext.attacker, CombatPawnAI.ENEMY_GOT_SUDDENLY_ATTACKED)):
 		pawn.onGettingAttackedEnemyAdded(_attackContext.attacker)

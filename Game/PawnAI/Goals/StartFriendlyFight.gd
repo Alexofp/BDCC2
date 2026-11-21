@@ -24,7 +24,7 @@ func onAction(_action:PawnActionBase, _context:PawnActionContext):
 	#	satisfyGoal()
 	pass
 
-func onDelayedAction(_action:ActionSystemEntry, _context:PawnActionContext):
+func onDelayedAction(_action:ActionSystemEntry, _success:bool):
 	pass
 
 func processRare(_dt:float):
