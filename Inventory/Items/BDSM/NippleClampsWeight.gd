@@ -2,6 +2,7 @@ extends ItemBase
 
 func _init():
 	id = "NippleClampsWeight"
+	initClothingPart()
 
 func getName() -> String:
 	return "Nipple clamps (weights)"

@@ -52,8 +52,10 @@ func shouldSubscribeToDollHoleData() -> bool:
 	var thePart := getPart()
 	if(thePart is BodypartBodyBase):
 		return true
-	if(thePart is ItemBase):
-		var curSlot:int = thePart.currentSlot
+	#if(thePart is ItemBase):
+	if(thePart is GenericItemPart):
+		var theItem:ItemBase = thePart.getItem()
+		var curSlot:int = theItem.currentSlot#thePart.currentSlot
 		if(curSlot == InventorySlot.UnderwearBottom):
 			return true
 		if(curSlot == InventorySlot.Bottom):

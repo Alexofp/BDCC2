@@ -1,8 +1,8 @@
-extends "res://Inventory/Items/InmateTop.gd"
+extends "res://Inventory/Items/Clothing/InmateTop.gd"
 
 func _init():
-	super._init()
 	id = "InmateTankTop"
+	initClothingPart()
 
 func getName() -> String:
 	return "Inmate tank top"

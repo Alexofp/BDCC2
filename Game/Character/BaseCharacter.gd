@@ -184,7 +184,7 @@ func getGenericParts() -> Dictionary:
 	
 	var itemResult:Dictionary = {}
 	for invSlot in inventory.getEquippedItems():
-		itemResult[invSlot] = inventory.getEquippedItem(invSlot)
+		itemResult[invSlot] = inventory.getEquippedItemGenericPart(invSlot)
 	result[GENERIC_CLOTHING] = itemResult
 	return result
 
@@ -192,7 +192,7 @@ func getGenericPart(_genericType:int, _id:int) -> GenericPart:
 	if(_genericType == GENERIC_BODYPARTS):
 		return getBodypart(_id)
 	if(_genericType == GENERIC_CLOTHING):
-		return inventory.getEquippedItem(_id)
+		return inventory.getEquippedItemGenericPart(_id)
 	return null
 
 #func addBodypart(slot:String, part:BodypartBase):
@@ -201,7 +201,8 @@ func addGenericPart(_genericType:int, slot:int, part:GenericPart):
 		addBodypart(slot, part)
 		return
 	if(_genericType == GENERIC_CLOTHING):
-		inventory.setEquippedItem(slot, part)
+		#inventory.setEquippedItem(slot, part)
+		Log.Printerr("Adding items through addGenericPart() is not supported! Use the inventory.")
 		return
 	Log.Printerr("Trying to add a generic part of unknown type: "+str(_genericType))
 
@@ -675,7 +676,7 @@ func updatePartFilter():
 	for slot in inventory.getEquippedItems():
 		var theItem:ItemBase = inventory.getEquippedItem(slot)
 		
-		var currentVal:bool = theItem.internalHidePart
+		var currentVal:bool = theItem.genericPart.internalHidePart
 		
 		var finalVal:bool = false
 		var theItemHideTags:Dictionary = theItem.getSexHideTags()
@@ -686,7 +687,7 @@ func updatePartFilter():
 		
 		if(finalVal != currentVal):
 			shouldEmit = true
-		theItem.internalHidePart = finalVal
+		theItem.genericPart.internalHidePart = finalVal
 	if(shouldEmit):
 		onChange.emit(BaseCharChange.createPartFilterUpdate())
 

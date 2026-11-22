@@ -11,7 +11,7 @@ const PANEL_NOT_SELECTED = preload("res://Inventory/UI/PanelNotSelected.tres")
 signal onSelected(itemUID:int)
 
 func setItem(_item:ItemBase):
-	name_label.text = _item.getName()
+	name_label.text = _item.getInventoryName()
 	itemUID = _item.uniqueID
 
 func getItemUID() -> int:

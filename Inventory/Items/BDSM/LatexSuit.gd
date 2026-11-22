@@ -2,6 +2,7 @@ extends ItemBase
 
 func _init():
 	id = "LatexSuit"
+	initClothingPart()
 
 func getName() -> String:
 	return "Latex suit"

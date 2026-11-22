@@ -6,6 +6,8 @@ const ITEM_UNEQUIPPED = 1
 const ITEM_ADDED = 2
 const ITEM_REMOVED = 3
 const ITEM_OPTION_CHANGED = 4
+const ITEM_GLOBAL_EVENT = 5
+const ITEM_UPDATE_AMOUNT = 6
 
 var invRef:WeakRef
 var invUID:int = -1
@@ -72,6 +74,22 @@ static func makeItemRemoved(_inv:Inventory, _item:ItemBase) -> InventoryChange:
 	newChange.invRef = weakref(_inv)
 	newChange.changeType = ITEM_REMOVED
 	newChange.data = _item
+	return newChange
+
+static func makeGlobalEvent(_inv:Inventory, _item:ItemBase, _eventID:int, _args:Array) -> InventoryChange:
+	var newChange := InventoryChange.new()
+	newChange.invUID = _inv.uniqueID
+	newChange.invRef = weakref(_inv)
+	newChange.changeType = ITEM_GLOBAL_EVENT
+	newChange.data = [_item, _eventID, _args]
+	return newChange
+
+static func makeUpdateAmount(_inv:Inventory, _item:ItemBase, _newAm:int) -> InventoryChange:
+	var newChange := InventoryChange.new()
+	newChange.invUID = _inv.uniqueID
+	newChange.invRef = weakref(_inv)
+	newChange.changeType = ITEM_UPDATE_AMOUNT
+	newChange.data = [_item, _newAm]
 	return newChange
 
 func optionChangedGetOptionID() -> String:

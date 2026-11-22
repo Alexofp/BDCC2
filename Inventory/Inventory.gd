@@ -107,13 +107,24 @@ func removeItem(theItem:ItemBase) -> bool:
 	return true
 
 func addItem(_item:ItemBase):
-	if(_item == null):
-		return
-	assert(_item.getInventory() == null, "Item already has an inventory attached to it!")
+	if(_item.canCombine()):
+		for theExistingItem:ItemBase in items:
+			if(theExistingItem.id == _item.id && theExistingItem.tryCombine(_item)):
+				return
+	internal_addItem(_item)
+	onChange.emit(InventoryChange.makeItemAdded(self, _item))
+
+func updateAmount(_item:ItemBase):
+	onChange.emit(InventoryChange.makeUpdateAmount(self, _item, _item.amount))
+
+func internal_addItem(_item:ItemBase) -> bool:
+	if(!_item):
+		return false
+	assert(!_item.getInventory(), "Item already has an inventory attached to it!")
 	items.append(_item)
 	_item.currentSlot = -1
 	_item.setInventory(self)
-	onChange.emit(InventoryChange.makeItemAdded(self, _item))
+	return true
 
 func clear():
 	for _slot:int in equipped.keys():
@@ -174,6 +185,9 @@ func onItemOptionChangeCallback(optionID:String, value, _part:ItemBase, slot:int
 	onEquippedItemOptionChange.emit(optionID, value, _part, slot)
 	onChange.emit(InventoryChange.makeOptionChanged(self, optionID, value, _part, slot))
 
+func sendGlobalEvent(_item:ItemBase, _eventID:int, _args:Array):
+	onChange.emit(InventoryChange.makeGlobalEvent(self, _item, _eventID, _args))
+
 #func canEquipReason(_slot:int, _item:ItemBase) -> Array:
 	#if(hasSlotEquipped(_slot)):
 		#return [false, "This slot already has something in it"]
@@ -204,6 +218,11 @@ func getEquippedItem(_slot:int) -> ItemBase:
 		return null
 	return equipped[_slot]
 
+func getEquippedItemGenericPart(_slot:int) -> GenericPart:
+	if(!equipped.has(_slot)):
+		return null
+	return equipped[_slot].genericPart
+
 func shouldHobbleLegs() -> bool:
 	for slot in equipped:
 		var theItem:ItemBase = equipped[slot]
@@ -214,7 +233,7 @@ func shouldHobbleLegs() -> bool:
 func getPickupName() -> String:
 	var result:Array[String] = []
 	for theItem in items:
-		result.append(theItem.getName())
+		result.append(theItem.getInventoryName())
 	return Util.join(result, ", ")
 
 # Unable to equip items into this slot

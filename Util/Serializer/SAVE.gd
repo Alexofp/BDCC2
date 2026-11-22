@@ -23,6 +23,8 @@ static func loadArray(_data:Dictionary, _theKey:String, _default:Array = []) -> 
 	return loadVar(_data, _theKey, _default)
 static func loadVec3(_data:Dictionary, _theKey:String, _default:Vector3 = Vector3.ZERO) -> Vector3:
 	return loadVar(_data, _theKey, _default)
+static func loadColor(_data:Dictionary, _theKey:String, _default:Color = Color.WHITE) -> Color:
+	return loadVar(_data, _theKey, _default) as Color
 static func loadArrayOfDicts(_data:Dictionary, _theKey:String, _default:Array[Dictionary] = []) -> Array[Dictionary]:
 	var res:Array[Dictionary]
 	var theAr:Array = loadArray(_data, _theKey, _default)

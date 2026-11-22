@@ -1,17 +1,26 @@
-extends GenericPart
+extends RefCounted
 class_name ItemBase
 
-#var id:String = ""
+var id:String = ""
 var uniqueID:int = 0
 
 var invRef:WeakRef
 var currentSlot:int = -1
+
+var amount:int = 1
 
 var staticBuffs:Array[Buff]
 var buffsNeedUpdate:bool = true
 
 const CACHEDFLAG_NOGIFTING:int = 1
 var cachedFlags:int = 0
+
+var genericPart:GenericItemPart
+
+const EDITOR_PART = GenericPart.EDITOR_PART
+const EDITOR_INTERACT = GenericPart.EDITOR_INTERACT
+
+signal onOptionChanged(_optionID:String, _newValue:Variant)
 
 # Runs on the ref, can do all the expensive calculations here
 func postRegistration():
@@ -23,10 +32,20 @@ func postCreation(_ref:ItemBase):
 	cachedFlags = _ref.cachedFlags
 
 func _init():
-	super._init()
+	#super._init()
+	pass
+
+func initClothingPart():
+	genericPart = GenericItemPart.new()
+	genericPart.setItem(self)
 
 func getName() -> String:
 	return id+":"+str(uniqueID)
+
+func getInventoryName() -> String:
+	if(amount == 1):
+		return getName()
+	return str(amount)+"x "+getName()
 
 func getDescription() -> String:
 	return "Fill me!"
@@ -50,8 +69,8 @@ func getBuffsDescription() -> String:
 func getInteractOptionsDescription() -> Array[String]:
 	var result:Array[String] = []
 	
-	var theOptions := getOptionsFinalWithValues()
-	for optionID in theOptions:
+	var theOptions:Dictionary = genericPart.getOptionsFinalWithValues() if genericPart else {}
+	for optionID:String in theOptions:
 		var theEntry:Dictionary = theOptions[optionID]
 		if(!theEntry.has("value")):
 			continue
@@ -67,10 +86,14 @@ func getInteractOptionsDescription() -> Array[String]:
 		elif(theValue is String):
 			result.append(theName+": "+str(theValue))
 		elif(theValue is Color):
-			result.append(theName+": [outline_size=8][outline_color=#444444][color=#"+theValue.to_html(false)+"]"+str(theValue.to_html())+"[/color][/outline_color][/outline_size]")
+			result.append(theName+": [outline_size=8][outline_color=#444444][color=#"+theValue.to_html(false)+"]■"+str(theValue.to_html())+"[/color][/outline_color][/outline_size]")
 		elif(theValue is bool):
 			result.append(theName+": "+("yes" if theValue else "no"))
 	return result
+
+func getOptions() -> Dictionary:
+	return {
+	}
 
 func getSlotsToEquipTo() -> Array[int]:
 	var theSlot:int = getSlot()
@@ -163,6 +186,30 @@ func removeSelf() -> bool:
 	if(!theInv):
 		return false
 	return theInv.removeItem(self)
+
+## Returns true if fully removed.
+func removeXOfSelf(_am:int) -> bool:
+	setAmount(amount - _am)
+	if(amount <= 0):
+		return true
+	return false
+
+func removeOne() -> bool:
+	return removeXOfSelf(1)
+
+# New item isn't added to any inventory, do it yourself
+func split(_takeAm:int) -> ItemBase:
+	if(_takeAm <= 0 || !canCombine()):
+		return null
+	if(_takeAm > amount):
+		_takeAm = amount
+	var curNewAm:int = amount - _takeAm
+	
+	var theNewItem:ItemBase = GlobalRegistry.createItem(id)
+	theNewItem.loadData(saveData().duplicate(true))
+	theNewItem.setAmount(_takeAm)
+	setAmount(curNewAm)
+	return theNewItem
 
 func unequipSelf() -> bool:
 	if(!isEquipable() || !isEquipped()):
@@ -355,18 +402,19 @@ func getPawn() -> CharacterPawn:
 		return null
 	return thePawn
 
-func startDelayedDoAction(_text:String, _timer:float, _id:String, _args:Array):
+# No checks, just starts it
+func startDelayedDoAction(_target:Node, _text:String, _timer:float, _id:String, _args:Array) -> bool:
 	var thePawn := getPawn()
 	if(!thePawn):
-		return
+		return false
 	var newEntry := ActionSystemEntry.new()
 	
 	var mainTarget := ActionSystemTarget.new()
-	mainTarget.node = thePawn
+	mainTarget.node = _target if _target else thePawn
+	newEntry.target = mainTarget
 	
 	#newEntry.actionText = _text
 	newEntry.user = thePawn
-	newEntry.target = mainTarget
 	newEntry.action = GlobalRegistry.getPawnAction("ItemActionDelayed")# self
 	newEntry.timeFull = _timer
 	newEntry.args = [uniqueID, _id, _args]
@@ -375,7 +423,7 @@ func startDelayedDoAction(_text:String, _timer:float, _id:String, _args:Array):
 	#	newEntry.addExtraTarget(extra)
 	
 	newEntry.setActionText(_text)
-	GM.actionSystem.startAction(newEntry)
+	return GM.actionSystem.startAction(newEntry)
 
 func playGesture(_gesture:String):
 	var thePawn := getPawn()
@@ -383,13 +431,16 @@ func playGesture(_gesture:String):
 		return
 	thePawn.playGesture(_gesture)
 
-func doDelayedDisplaceAction(_anim:String, _time:float, _actionID:String, _args:Array, _text:String):
+## Plays a gesture, makes sure we aren't doing something already.
+func startDelayedDoActionGesture(_anim:String, _time:float, _actionID:String, _args:Array, _text:String) -> bool:
 	var thePawn := getPawn()
 	if(thePawn):
 		if(thePawn.isDoingSomething() || thePawn.isDoingSex()):
-			return
-	playGesture(_anim)
-	startDelayedDoAction(_text, _time, _actionID, _args)
+			return false
+	if(startDelayedDoAction(null, _text, _time, _actionID, _args)):
+		playGesture(_anim)
+		return true
+	return false
 
 func getBuyPrice() -> int:
 	return 1
@@ -453,31 +504,106 @@ func canGiftItemAtAll() -> bool:
 func recolorForCharacterType(_type:CharacterTypeBase):
 	pass
 
-# Just in case I need it later
 func getItemAmount() -> int:
-	return 1
+	return amount
+
+func setAmount(_am:int):
+	if(amount == _am):
+		return
+	if(_am != 1 && !canCombine()):
+		Log.error("TRYING TO setAmount() ON AN ITEM THAT CAN'T BE COMBINED. ID="+id)
+		return
+	amount = _am
+	if(amount <= 0):
+		removeSelf()
+		return
+	internal_updateAmount()
+
+func internal_updateAmount():
+	if(Network.isServer()):
+		var theInv:Inventory = getInventory()
+		if(theInv):
+			theInv.updateAmount(self)
+
+func canCombine() -> bool:
+	return false
+
+# _otherItem is guranteed to have the same ID as us
+func tryCombine(_otherItem:ItemBase) -> bool:
+	if(!canCombine()):
+		return false
+	setAmount(amount + _otherItem.amount)
+	return true
+
+func updateOptionValue(_var:String, _syncMultiplayer:bool = true):
+	if(genericPart):
+		genericPart.updateOptionValue(_var)
+	#Log.error("updateOptionValue() called for an item with no generic part! Var="+_var)
+	# DO THE SYNC HERE
+	onOptionChanged.emit(_var, get(_var))
+
+func setOptionValue(_var:String, _val:Variant, _syncMultiplayer:bool = true):
+	set(_var, _val)
+	updateOptionValue(_var, _syncMultiplayer)
+
+func updateAllDollParts(_syncMultiplayer:bool = false):
+	for theOptionID:String in getOptions():
+		updateOptionValue(theOptionID, _syncMultiplayer)
+
+## Only should be called by the server. Sends an event that will happen on every client.
+func sendGlobalEvent(_eventID:int, _args:Array = [], _sendLocally:bool = true, _sendIfNoInv:bool = true):
+	if(!Network.isServer()):
+		return
+	
+	var theInv:Inventory = getInventory()
+	if(theInv):
+		theInv.sendGlobalEvent(self, _eventID, _args)
+	elif(!_sendIfNoInv):
+		return
+	
+	if(_sendLocally):
+		onGlobalEvent(_eventID, _args)
+
+func onGlobalEvent(_eventID:int, _args:Array):
+	pass
 
 func saveNetworkData() -> Bins:
-	var data := super.saveNetworkData()
-	data.saveContinue([
-		Bins.I32, uniqueID,
+	#var data := super.saveNetworkData()
+	#data.saveContinue([
+	#	Bins.I32, uniqueID,
+	#])
+	#return data.endSave()
+	return Bins.saveStartEnd([
+		Bins.Var, saveData(),
 	])
-	return data.endSave()
 
 func loadNetworkData(_data:Bins):
-	super.loadNetworkData(_data)
 	_data.loadStart()
-	uniqueID = _data.readI32()
+	var theData = _data.readVar()
+	if(theData is Dictionary):
+		loadData(theData)
 	_data.endLoad()
+	#super.loadNetworkData(_data)
+	#_data.loadStart()
+	#uniqueID = _data.readI32()
+	#_data.endLoad()
 
 func saveData() -> Dictionary:
-	var _data:Dictionary = super.saveData()
-
-	_data["uniqueID"] = uniqueID
+	#var _data:Dictionary = super.saveData()
+	#_data["uniqueID"] = uniqueID
 	
-	return _data
+	var theData:Dictionary = {
+		uid = uniqueID,
+	}
+	if(canCombine()):
+		theData["a"] = amount
+	
+	return theData
 
 func loadData(_data:Dictionary):
-	super.loadData(_data)
-	
-	uniqueID = SAVE.loadVar(_data, "uniqueID", -1)
+	#super.loadData(_data)
+	uniqueID = SAVE.loadInt(_data, "uid", -1)
+	if(uniqueID < 0):
+		uniqueID = SAVE.loadInt(_data, "uniqueID", -1) # compatability with old saves
+	if(canCombine()):
+		amount = SAVE.loadInt(_data, "a", 1)

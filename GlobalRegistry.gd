@@ -712,7 +712,7 @@ func getItemRef(id: String) -> ItemBase:
 		return null
 
 
-func createGenericPart(_genericType:int, _partID:String) -> GenericPart:
+func createGenericPart(_genericType:int, _partID:String) -> Variant:
 	if(_genericType == BaseCharacter.GENERIC_BODYPARTS && _partID != ""):
 		return createBodypart(_partID)
 	elif(_genericType == BaseCharacter.GENERIC_CLOTHING && _partID != ""):

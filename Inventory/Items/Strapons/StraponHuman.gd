@@ -3,8 +3,18 @@ extends ItemBase
 var color:Color = Color.WHITE
 #var shifted:bool = false
 
+func saveData() -> Dictionary:
+	var _data:Dictionary = super.saveData()
+	_data["c1"] = color
+	return _data
+
+func loadData(_data:Dictionary):
+	super.loadData(_data)
+	color = SAVE.loadColor(_data, "c1")
+
 func _init():
 	id = "StraponHuman"
+	initClothingPart()
 
 func getName() -> String:
 	return "Strapon (basic)"

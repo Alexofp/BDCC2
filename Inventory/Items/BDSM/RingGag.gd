@@ -1,17 +1,18 @@
 extends ItemBase
 
 func _init():
-	id = "Blindfold"
+	id = "RingGag"
+	initClothingPart()
 
 func getName() -> String:
-	return "Blindfold"
+	return "Ring gag"
 
 func getSlot() -> int:
-	return InventorySlot.Eyes
+	return InventorySlot.Mouth
 
 func getSexHideTags() -> Dictionary:
 	return {
-		SexHideTag.Blindfold: true,
+		SexHideTag.Gag: true,
 	}
 
 func isBondageGear() -> bool:
@@ -19,16 +20,17 @@ func isBondageGear() -> bool:
 
 func prepareBuffs() -> Array[Buff]:
 	return [
-		Buffs.BlindfoldedBuff.new(),
-		Buffs.SuppressionBuff.new(0.2),
+		Buffs.GaggedSpeechBuff.new(),
+		Buffs.BitingBlockedBuff.new(),
+		Buffs.SuppressionBuff.new(0.15),
 	]
 
 func getBuyPrice() -> int:
-	return 3
+	return 5
 
 func getItemValues() -> Array[ItemValue]:
 	return [
-		ItemValue.baseValue(0.1),
+		ItemValue.baseValue(0.3),
 		ItemValue.personalityBased(PersonalityStat.Dominant, 0.5),
 		ItemValue.personalityBased(PersonalityStat.Mean, 0.2),
 		ItemValue.itemValueTagBased(ItemValueTag.BondageGear, 1.0),

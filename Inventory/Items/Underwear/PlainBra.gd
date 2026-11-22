@@ -3,8 +3,20 @@ extends ItemBase
 var color:Color = Color("ff7070")
 var pulledDown:bool = false
 
+func saveData() -> Dictionary:
+	var _data:Dictionary = super.saveData()
+	_data["c1"] = color
+	_data["pd"] = pulledDown
+	return _data
+
+func loadData(_data:Dictionary):
+	super.loadData(_data)
+	color = SAVE.loadColor(_data, "c1", Color("ff7070"))
+	pulledDown = SAVE.loadBool(_data, "pd")
+
 func _init():
 	id = "PlainBra"
+	initClothingPart()
 
 func getName() -> String:
 	return "Plain bra"
@@ -37,10 +49,10 @@ func getActions() -> Array:
 
 func tryDoActionSelf(_id:String, _args:Array):
 	if(_id == "pullDown"):
-		doDelayedDisplaceAction("DisplaceBra", 0.5, _id, _args, "{user.You} {user.youVerb displace} {user.yourHis} bra.")
+		startDelayedDoActionGesture("DisplaceBra", 0.5, _id, _args, "{user.You} {user.youVerb displace} {user.yourHis} bra.")
 		return
 	if(_id == "pullUp"):
-		doDelayedDisplaceAction("DisplaceBraUndo", 0.5, _id, _args, "{user.You} {user.youVerb restore} {user.yourHis} bra.")
+		startDelayedDoActionGesture("DisplaceBraUndo", 0.5, _id, _args, "{user.You} {user.youVerb restore} {user.yourHis} bra.")
 		return
 	
 	doActionFinal(_id, _args)

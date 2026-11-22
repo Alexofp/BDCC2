@@ -43,6 +43,9 @@ func setOptionValue(_optionID:String, _value:Variant):
 	applyOption(_optionID, _value)
 	onOptionChanged.emit(_optionID, getOptionValue(_optionID))
 
+func updateOptionValue(_optionID:String):
+	onOptionChanged.emit(_optionID, getOptionValue(_optionID))
+
 func applyOption(_optionID:String, _value:Variant):
 	set(_optionID, _value)
 

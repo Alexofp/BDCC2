@@ -1,28 +1,22 @@
 extends ItemBase
 
-var ballColor:Color = Color("bf0000")
-
 func _init():
-	id = "BallGag"
+	id = "CuffsAnkle"
+	initClothingPart()
 
 func getName() -> String:
-	return "Ball gag"
+	return "Ankle cuffs"
 
 func getSlot() -> int:
-	return InventorySlot.Mouth
+	return InventorySlot.Ankles
 
-func getOptions() -> Dictionary:
-	return {
-		"ballColor": {
-			name = "Ball Color",
-			type = "color",
-			editors = [EDITOR_INTERACT],
-		},
-	}
+func shouldHobbleLegs() -> bool:
+	return true
 
 func getSexHideTags() -> Dictionary:
 	return {
-		SexHideTag.Gag: true,
+		SexHideTag.LegRestraint: true,
+		SexHideTag.AnkleCuffs: true,
 	}
 
 func isBondageGear() -> bool:
@@ -30,18 +24,16 @@ func isBondageGear() -> bool:
 
 func prepareBuffs() -> Array[Buff]:
 	return [
-		Buffs.GaggedSpeechBuff.new(),
-		Buffs.OralBlockedBuff.new(),
-		Buffs.BitingBlockedBuff.new(),
-		Buffs.SuppressionBuff.new(0.15),
+		Buffs.LegsBoundBuff.new(),
+		Buffs.SuppressionBuff.new(0.25),
 	]
 
 func getBuyPrice() -> int:
-	return 5
+	return 7
 
 func getItemValues() -> Array[ItemValue]:
 	return [
-		ItemValue.baseValue(0.3),
+		ItemValue.baseValue(0.2),
 		ItemValue.personalityBased(PersonalityStat.Dominant, 0.5),
 		ItemValue.personalityBased(PersonalityStat.Mean, 0.2),
 		ItemValue.itemValueTagBased(ItemValueTag.BondageGear, 1.0),

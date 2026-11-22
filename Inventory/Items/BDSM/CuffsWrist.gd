@@ -1,21 +1,19 @@
 extends ItemBase
 
 func _init():
-	id = "CuffsAnkle"
+	id = "CuffsWrist"
+	initClothingPart()
 
 func getName() -> String:
-	return "Ankle cuffs"
+	return "Wrist cuffs"
 
 func getSlot() -> int:
-	return InventorySlot.Ankles
-
-func shouldHobbleLegs() -> bool:
-	return true
+	return InventorySlot.Wrists
 
 func getSexHideTags() -> Dictionary:
 	return {
-		SexHideTag.LegRestraint: true,
-		SexHideTag.AnkleCuffs: true,
+		SexHideTag.ArmRestraint: true,
+		SexHideTag.WristCuffs: true,
 	}
 
 func isBondageGear() -> bool:
@@ -23,8 +21,8 @@ func isBondageGear() -> bool:
 
 func prepareBuffs() -> Array[Buff]:
 	return [
-		Buffs.LegsBoundBuff.new(),
-		Buffs.SuppressionBuff.new(0.25),
+		Buffs.ArmsBoundBuff.new(),
+		Buffs.SuppressionBuff.new(0.2),
 	]
 
 func getBuyPrice() -> int:

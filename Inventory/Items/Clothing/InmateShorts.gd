@@ -5,8 +5,24 @@ var color2:Color = Color("521e00")
 var color3:Color = Color("ff6600")
 var pulledDown:bool = false
 
+func saveData() -> Dictionary:
+	var _data:Dictionary = super.saveData()
+	_data["c1"] = color1
+	_data["c2"] = color2
+	_data["c3"] = color3
+	_data["pd"] = pulledDown
+	return _data
+
+func loadData(_data:Dictionary):
+	super.loadData(_data)
+	color1 = SAVE.loadColor(_data, "c1", Color("262626"))
+	color2 = SAVE.loadColor(_data, "c2", Color("521e00"))
+	color3 = SAVE.loadColor(_data, "c3", Color("ff6600"))
+	pulledDown = SAVE.loadBool(_data, "pd")
+
 func _init():
 	id = "InmateShorts"
+	initClothingPart()
 
 func getName() -> String:
 	return "Inmate shorts"
@@ -56,10 +72,10 @@ func getActions() -> Array:
 
 func tryDoActionSelf(_id:String, _args:Array):
 	if(_id == "pullDown"):
-		doDelayedDisplaceAction("DisplaceShorts", 0.5, _id, _args, "{user.You} {user.youVerb pull} down {user.yourHis} shorts.")
+		startDelayedDoActionGesture("DisplaceShorts", 0.5, _id, _args, "{user.You} {user.youVerb pull} down {user.yourHis} shorts.")
 		return
 	if(_id == "pullUp"):
-		doDelayedDisplaceAction("DisplaceShortsUndo", 0.5, _id, _args, "{user.You} {user.youVerb pull} up {user.yourHis} shorts.")
+		startDelayedDoActionGesture("DisplaceShortsUndo", 0.5, _id, _args, "{user.You} {user.youVerb pull} up {user.yourHis} shorts.")
 		return
 	
 	doActionFinal(_id, _args)

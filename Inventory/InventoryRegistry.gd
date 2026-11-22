@@ -33,7 +33,37 @@ func inventoryOnChange(_invChange:InventoryChange):
 		var theOptionID := _invChange.optionChangedGetOptionID()
 		var theValue = _invChange.optionChangedGetValue()
 		Network.rpcClients(invChangeItemOption_RPC.bind(_invChange.getInvUID(), theItem.uniqueID, theOptionID, theValue))
+	elif(theChangeType == InventoryChange.ITEM_GLOBAL_EVENT):
+		var theItem:ItemBase = _invChange.data[0]
+		Network.rpcClients(invChangeGlobalEvent_RPC.bind(_invChange.getInvUID(), theItem.uniqueID, _invChange.data[1], _invChange.data[2]))
+	elif(theChangeType == InventoryChange.ITEM_UPDATE_AMOUNT):
+		var theItem:ItemBase = _invChange.data[0]
+		Network.rpcClients(invChangeUpdateAmount_RPC.bind(_invChange.getInvUID(), theItem.uniqueID, _invChange.data[1]))
 		
+@rpc("authority", "call_remote", "reliable")
+func invChangeUpdateAmount_RPC(_invUID:int, _itemUID:int, _newAm:int):
+	var theInv := findInventory(_invUID)
+	if(!theInv):
+		Log.Printerr("Couldn't find an inventory with UID: "+str(_invUID))
+		return
+	var newItem:ItemBase = theInv.findItemByUniqueID(_itemUID)
+	if(!newItem):
+		Log.Printerr("Couldn't find an item with unique ID: "+str(_itemUID))
+		return
+	newItem.setAmount(_newAm)
+
+@rpc("authority", "call_remote", "reliable")
+func invChangeGlobalEvent_RPC(_invUID:int, _itemUID:int, _eventID:int, _args:Array):
+	var theInv := findInventory(_invUID)
+	if(!theInv):
+		Log.Printerr("Couldn't find an inventory with UID: "+str(_invUID))
+		return
+	var newItem:ItemBase = theInv.findItemByUniqueID(_itemUID)
+	if(!newItem):
+		Log.Printerr("Couldn't find an item with unique ID: "+str(_itemUID))
+		return
+	newItem.onGlobalEvent(_eventID, _args)
+	
 @rpc("authority", "call_remote", "reliable")
 func invChangeItemOption_RPC(_invUID:int, _itemUID:int, _optionID:String, _value:Variant):
 	var theInv := findInventory(_invUID)
@@ -57,6 +87,7 @@ func invChangeEquipItem_RPC(_invUID:int, _slot:int, _itemID:String, _bytes:Packe
 		Log.Printerr("Couldn't make an item with ID: "+str(_itemID))
 		return
 	newItem.loadNetworkData(Bins.readCompressedSimple(_bytes))
+	#newItem.updateAllDollParts(false)
 	theInv.equipItem(newItem, _slot)
 	
 @rpc("authority", "call_remote", "reliable")
