@@ -8,17 +8,19 @@ var uniqueID:int = -1
 var equipped:Dictionary[int, ItemBase] = {}
 var items:Array[ItemBase] = []
 
+var noSync:bool = false
+
 signal onEquippedItemChange(slot:int, newItem:ItemBase)
 signal onEquippedItemOptionChange(optionID:String, value:Variant, part:ItemBase, slot:int)
 signal onChange(_change:InventoryChange)
 
 func register():
-	if(!GM.inventoryRegistry):
+	if(!GM.inventoryRegistry || noSync):
 		return
 	GM.inventoryRegistry.registerInventory(self)
 
 func unregister():
-	if(!GM.inventoryRegistry):
+	if(!GM.inventoryRegistry || noSync):
 		return
 	GM.inventoryRegistry.unregisterInventory(self)
 
@@ -349,6 +351,71 @@ func getAmountOfItemID(_itemID:String, _includeEquipped:bool = true, _includeSto
 	
 	return result
 
+func getAmountOf(_itemID:String, _stopOnFirst:bool = false) -> int:
+	var result:int = 0
+	for theItem:ItemBase in items:
+		if(theItem.id == _itemID):
+			result += theItem.amount
+			if(_stopOnFirst): # Optimization for items that always stack
+				return result
+	return result
+
+func findFirstOf(_itemID:String) -> ItemBase:
+	for theItem:ItemBase in items:
+		if(theItem.id == _itemID):
+			return theItem
+	return null
+
+func getCredits() -> int:
+	return getAmountOf(ItemID.Credit, true)
+
+func addCredits(_am:int):
+	if(_am == 0):
+		return
+	if(_am < 0):
+		removeCredits(-_am)
+		return
+	var theCreditsItem:ItemBase = findFirstOf(ItemID.Credit)
+	if(theCreditsItem):
+		theCreditsItem.setAmount(theCreditsItem.amount + _am)
+	else:
+		var newCreditItem:ItemBase = GlobalRegistry.createItem(ItemID.Credit)
+		newCreditItem.setAmount(_am)
+		addItem(newCreditItem)
+
+func removeCredits(_am:int):
+	if(_am == 0):
+		return
+	if(_am < 0):
+		addCredits(-_am)
+		return
+	var theCreditsItem:ItemBase = findFirstOf(ItemID.Credit)
+	if(!theCreditsItem):
+		return
+	theCreditsItem.setAmount(theCreditsItem.amount + _am)
+
+func findOrAddStolenItemsBagFor(_otherCharID:String) -> ItemBase:
+	for theItem:ItemBase in items:
+		if(theItem.id != ItemID.BagOfStolenItems):
+			continue
+		if(theItem.ownerID == _otherCharID):
+			return theItem
+	
+	var newBag:ItemBase = GlobalRegistry.createItem(ItemID.BagOfStolenItems)
+	newBag.ownerID = _otherCharID
+	newBag.stolenAt = GM.main.timeManager.getTimeFull()
+	addItem(newBag)
+	return newBag
+
+func findStolenItemBagsOf(_otherCharID:String) -> Array[ItemBase]:
+	var result:Array[ItemBase]
+	for theItem:ItemBase in items:
+		if(theItem.id != ItemID.BagOfStolenItems):
+			continue
+		if(theItem.ownerID == _otherCharID):
+			result.append(theItem)
+	return result
+
 func saveNetworkData() -> Bins:
 	var ar:Array = [
 		Bins.I32, uniqueID,
@@ -376,10 +443,13 @@ func loadNetworkData(_data:Bins):
 		clearSlot(invSlot)
 	equipped.clear()
 	
-	if(uniqueID >= 0):
-		unregister()
-	uniqueID = -1
-	GM.inventoryRegistry.registerNetworkInventory(self, _data.readI32())
+	if(!noSync):
+		if(uniqueID >= 0):
+			unregister()
+		uniqueID = -1
+		GM.inventoryRegistry.registerNetworkInventory(self, _data.readI32())
+	else:
+		_data.readI32()
 	
 	var equipAm:int = _data.readI32()
 	var storedAm:int = _data.readI32()
@@ -439,10 +509,11 @@ func saveData() -> Dictionary:
 	}
 
 func loadData(_data:Dictionary):
-	if(uniqueID >= 0):
-		unregister()
-	uniqueID = -1
-	GM.inventoryRegistry.registerNetworkInventory(self, SAVE.loadVar(_data, "uniqueID", -1))
+	if(!noSync):
+		if(uniqueID >= 0):
+			unregister()
+		uniqueID = -1
+		GM.inventoryRegistry.registerNetworkInventory(self, SAVE.loadVar(_data, "uniqueID", -1))
 	
 	for invSlot in equipped.keys():
 		clearSlot(invSlot)

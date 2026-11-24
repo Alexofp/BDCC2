@@ -6,6 +6,9 @@ func _init():
 func getName() -> String:
 	return "Painkillers"
 
+func getDescription() -> String:
+	return "Helps against pain."
+
 func canCombine() -> bool:
 	return true
 
@@ -26,3 +29,6 @@ func doAction(_id:String, _args:Array):
 		if(theChar):
 			theChar.charState.addPain(-1.0)
 		removeOne()
+
+func getStealChance() -> float:
+	return 0.8

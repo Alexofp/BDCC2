@@ -1112,7 +1112,7 @@ func canDoFakeCombat() -> bool:
 		return false
 	return true
 
-func addStatusEffect(_effectID:String, _seconds:float):
+func addStatusEffect(_effectID:String, _seconds:float = -9999.9):
 	var theChar:BaseCharacter = getCharacter()
 	if(theChar):
 		theChar.addStatusEffect(_effectID, _seconds)
@@ -1773,6 +1773,8 @@ func getInteractEntriesSelf() -> Array[InteractEntryBase]:
 func getInteractEntries(_actor:CharacterPawn) -> Array[InteractEntryBase]:
 	var result:Array[InteractEntryBase] = []
 	
+	var theChar:BaseCharacter = getCharacter()
+	
 	#var theContext := _actor.pawnActionContext
 	#theContext.clearContext()
 	#theContext.target = self
@@ -1785,9 +1787,18 @@ func getInteractEntries(_actor:CharacterPawn) -> Array[InteractEntryBase]:
 	#result.append(InteractEntryDo.create(
 		#"Leash", "leash"
 	#))
-	var theChar := getCharacter()
 	for leashpointID in theChar.getAllLeashingPoints():
 		result.append(InteractEntryDo.create("LeashSpecific", [leashpointID]))
+	
+	var theStatusHolder:StatusEffectsHolder = theChar.effectsHolder
+	if(!theStatusHolder.effects.is_empty()):
+		result.append(InteractEntryText.create(" - Status Effects -") )
+	for theEffectID:String in theStatusHolder.effects:
+		var theEffect:StatusEffectBase = theStatusHolder.effects[theEffectID]
+		var theTimeStr:String = theEffect.getTimeStringForUI()
+		if(!theTimeStr.is_empty()):
+			theTimeStr = " - "+theTimeStr
+		result.append(InteractEntryText.create(theEffect.getName()+theTimeStr) )
 	
 	return result
 
@@ -1970,3 +1981,81 @@ func getLeashedPawns() -> Array[CharacterPawn]:
 	return result
 
 # INTERACTOR STUFF ENDS
+
+
+
+
+func getInventory() -> Inventory:
+	var theChar:BaseCharacter = getCharacter()
+	return theChar.inventory if theChar else null
+
+func addCredits(_am:int):
+	var theInv:Inventory = getInventory()
+	if(theInv):
+		theInv.addCredits(_am)
+
+func removeCredits(_am:int):
+	var theInv:Inventory = getInventory()
+	if(theInv):
+		theInv.removeCredits(_am)
+
+func getCredits() -> int:
+	var theInv:Inventory = getInventory()
+	if(theInv):
+		return theInv.getCredits()
+	return 0
+
+func canBeLootedAtAll() -> bool:
+	if(hasStatusEffect(StatusEffect.RecentlyLooted)):
+		return false
+	return true
+
+func canBeLootedBy(_thief:CharacterPawn) -> bool:
+	if(!canBeLootedAtAll()):
+		return false
+	return true
+
+const LOOTING_STEAL:int = 0
+const LOOTING_SEARCH:int = 1
+
+# returns [ [uniqueItemID, amount], [uniqueItemID, amount], ... ]
+func calcPossibleLoot(_thief:CharacterPawn, _lootType:int = LOOTING_STEAL, _maxEntries:int = 5) -> Array:
+	var theInv:Inventory = getInventory()
+	if(!theInv):
+		return []
+	
+	var possible:Array = []
+	for theItem:ItemBase in theInv.items:
+		var theChance:float = theItem.getLootChance(_lootType)
+		var theCanStealAm:int = Util.rollStealAmount(theItem.amount, theChance)
+		if(theCanStealAm <= 0):
+			continue
+		possible.append([theItem.uniqueID, theCanStealAm])
+	
+	var result:Array = []
+	while(!possible.is_empty() && _maxEntries > 0):
+		result.append(RNG.grab(possible))
+		_maxEntries -= 1
+	return result
+
+func doLootEntry(_thief:CharacterPawn, _entry:Array) -> bool:
+	var theThiefInv:Inventory = _thief.getInventory()
+	var ourInv:Inventory = getInventory()
+	if(!theThiefInv || !ourInv || _entry.size() != 2):
+		return false
+	var theUniqueID:int = _entry[0]
+	var theAmount:int = _entry[1]
+	
+	var theItem:ItemBase = ourInv.findItemByUniqueID(theUniqueID)
+	if(!theItem):
+		return false
+	var theStolenItem:ItemBase = theItem.split(theAmount)
+	if(!theStolenItem):
+		return false
+	
+	var theBag:ItemBase = theThiefInv.findOrAddStolenItemsBagFor(getID())
+	if(!theBag):
+		return false
+	
+	theBag.items.addItem(theStolenItem)
+	return true

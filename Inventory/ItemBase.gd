@@ -206,7 +206,9 @@ func split(_takeAm:int) -> ItemBase:
 	var curNewAm:int = amount - _takeAm
 	
 	var theNewItem:ItemBase = GlobalRegistry.createItem(id)
+	var theNewUniqueID:int = theNewItem.uniqueID
 	theNewItem.loadData(saveData().duplicate(true))
+	theNewItem.uniqueID = theNewUniqueID
 	theNewItem.setAmount(_takeAm)
 	setAmount(curNewAm)
 	return theNewItem
@@ -244,6 +246,11 @@ func tryDoActionSelf(_id:String, _args:Array):
 func doAction(_id:String, _args:Array):
 	pass
 
+func canDropItem() -> bool:
+	if(isEquipped()):
+		return false
+	return true
+
 func getActionsFinal() -> Array:
 	var theActions:Array = []
 	
@@ -257,7 +264,7 @@ func getActionsFinal() -> Array:
 			theActions.append(itemAction("Unequip", "Take the item off", "unequip"))
 			
 	
-	if(!isEquipped()):
+	if(canDropItem()):
 		theActions.append(itemAction("Drop", "Drop the item!", "drop"))
 	
 	theActions.append_array(getActions())
@@ -566,6 +573,19 @@ func sendGlobalEvent(_eventID:int, _args:Array = [], _sendLocally:bool = true, _
 
 func onGlobalEvent(_eventID:int, _args:Array):
 	pass
+
+func getStealChance() -> float:
+	return 0.0
+
+func getSearchTakeChance() -> float:
+	return 0.0
+
+func getLootChance(_lootType:int) -> float:
+	if(_lootType == CharacterPawn.LOOTING_STEAL):
+		return getStealChance()
+	if(_lootType == CharacterPawn.LOOTING_SEARCH):
+		return getSearchTakeChance()
+	return 0.0
 
 func saveNetworkData() -> Bins:
 	#var data := super.saveNetworkData()

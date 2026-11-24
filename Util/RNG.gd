@@ -42,7 +42,7 @@ static func pick(ar):
 	
 	return ar[randi() % ar.size()]
 
-static func grab(ar):	
+static func grab(ar):
 	if(ar is Dictionary):
 		ar = ar.keys()
 		
@@ -50,7 +50,7 @@ static func grab(ar):
 		return null
 	
 	var elementI = randi() % ar.size()
-	var value = ar[randi() % ar.size()]
+	var value = ar[elementI]
 	ar.remove_at(elementI)
 	return value
 

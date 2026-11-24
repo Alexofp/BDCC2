@@ -3,6 +3,7 @@ extends StatusEffectBase
 func _init() -> void:
 	id = StatusEffect.SocialLusty
 	timed = true
+	defaultTime = 30.0
 	#alwaysChecked = true
 
 func getName() -> String:

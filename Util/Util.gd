@@ -559,3 +559,29 @@ static func getIPAndPort(_str:String, _defaultPort:int = 12345, _defaultIP:Strin
 
 static func getGlobalTimeSeconds() -> int:
 	return int(Time.get_unix_time_from_system())
+
+# Math, I dunno.
+# Takes an amount of items and the chance to steal a single item, returns the amount that got stolen.
+# Should be faster than doing a loop.
+static func rollStealAmount(_amount: int, _chance: float) -> int:
+	if(_chance <= 0.0 || _amount <= 0):
+		return 0
+	if(_chance >= 1.0):
+		return _amount
+	if(_amount == 1): # The fastest path if there is only 1 item
+		return randf() <= _chance
+	
+	var mean:float = _amount * _chance
+	if(mean >= 10.0): # Fast path, accurate enough maybe
+		var std:float = sqrt(mean * (1.0 - _chance))
+		return clampi(roundi(randfn(mean, std)), 0, _amount)
+	
+	var stolen:int = 0
+	var trials:int = 0
+	var log_q:float = log(1.0 - _chance)
+	while true:
+		trials += floori(log(randf()) / log_q) + 1
+		if trials > _amount:
+			return stolen
+		stolen += 1
+	return stolen

@@ -887,6 +887,15 @@ func setCharTypeID(_type:int):
 	if(!charType): # Fallback
 		charType = CharacterTypeBase.new()
 
+func addCredits(_am:int):
+	inventory.addCredits(_am)
+
+func removeCredits(_am:int):
+	inventory.removeCredits(_am)
+
+func getCredits() -> int:
+	return inventory.getCredits()
+
 func saveNetworkData() -> Bins:
 	var ar:Array = [
 		Bins.I8, bodyparts.size(),

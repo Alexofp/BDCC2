@@ -66,9 +66,9 @@ func isTimed() -> bool:
 func getTimeString() -> String:
 	return Util.getTimeStringShortF(time)
 
-func getTimeStringForUI() -> String:
+func getTimeStringForUI(_infText:String = "") -> String:
 	if(!timed):
-		return ""
+		return _infText
 	return getTimeString()
 
 func getIconPath() -> String:

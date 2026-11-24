@@ -1,0 +1,11 @@
+def LootStart
+fill LootStart simple
+<
+Let's see what you have.
+>
+
+def LootFoundNothing
+fill LootFoundNothing simple
+<
+I found nothing.
+>

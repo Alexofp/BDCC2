@@ -2,6 +2,7 @@ extends InteractionBase
 
 var didSomething:bool = false
 var socialContext:SocialInteractionContext = SocialInteractionContext.new()
+var hasBagsToSteal:bool = false
 
 func saveData() -> Dictionary:
 	var _data:Dictionary = super.saveData()
@@ -30,6 +31,10 @@ func start(_roles:Dictionary, _args:Array):
 	#pushDelay(1.0)
 	#pushLookAt(ROLE_TARGET, ROLE_MAIN)
 
+	var theTargetInv:Inventory = getPawn(ROLE_TARGET).getInventory()
+	var theMainStolenBags:Array[ItemBase] = theTargetInv.findStolenItemBagsOf(getPawn(ROLE_MAIN).getID())
+	hasBagsToSteal = !theMainStolenBags.is_empty()
+
 func processRareAlways(_dt:float):
 	if(checkTooFarAutoStop()):
 		return
@@ -48,12 +53,19 @@ func _actions(_role:int):
 		#		theAction.args = [theInteraction, theAction.args]
 		#		
 		
-		if(getPawn(ROLE_TARGET).canBeHelpedToRecoverFromDefeat(getPawn(ROLE_MAIN))):
+		var theTarget:CharacterPawn = getPawn(ROLE_TARGET)
+		var theMain:CharacterPawn = getPawn(ROLE_MAIN)
+		
+		if(theTarget.canBeHelpedToRecoverFromDefeat(theMain)):
 			addAction(action("offerhelp", "Help to get up"))
-		# if main can loot target
-		# addAction(action("loot", "Steal something"))
-		if(getPawn(ROLE_TARGET).submission.canBeEasilyDominatedBy(getPawn(ROLE_MAIN))):
+		if(theTarget.canBeLootedBy(theMain)):
+			addAction(action("loot", "Steal something"))
+		if(theTarget.submission.canBeEasilyDominatedBy(theMain)):
 			addAction(action("dominate", "Dominate"))
+		
+		if(hasBagsToSteal):
+			addAction(action("returnStolen", "Return stolen items!", 2.0))
+		
 		addAction(action("stop", "Never mind", 0.0).setFallback())
 		
 
@@ -68,10 +80,24 @@ func _do(_role:int, _action:InteractionAction):
 		didSomething = true
 		startSubInteraction("DominateDefeated", "DominateDefeated", {main=getPawn(ROLE_MAIN),target=getPawn(ROLE_TARGET)})
 		return
+	if(_action.id == "loot"):
+		didSomething = true
+		startSubInteraction("Loot", "Loot", {main=getPawn(ROLE_MAIN),target=getPawn(ROLE_TARGET)})
+		return
 	if(_action.id == "offerhelp"):
 		say(ROLE_MAIN, "ApproachDefeatedOfferHelp", ROLE_TARGET)
 		pushDelay()
 		pushSetState("offerhelp")
+		return
+	if(_action.id == "returnStolen"):
+		getPawn(ROLE_MAIN).emote("returns stolen items.")
+		
+		var theTargetInv:Inventory = getPawn(ROLE_TARGET).getInventory()
+		var theMainStolenBags:Array[ItemBase] = theTargetInv.findStolenItemBagsOf(getPawn(ROLE_MAIN).getID())
+		for theBag:ItemBase in theMainStolenBags:
+			theBag.doOpenForPawn(getPawn(ROLE_MAIN))
+		
+		hasBagsToSteal = false
 		return
 	
 	if(_action.id == "stop"):
