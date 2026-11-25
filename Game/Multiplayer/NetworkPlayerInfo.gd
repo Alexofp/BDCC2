@@ -61,5 +61,5 @@ func isUs() -> bool:
 func getName() -> String:
 	return nickname if !profile else profile.nickname
 
-func sendToChat(_text:String):
-	Network.sentToChat(id, _text)
+func sendToChat(_text:String, _color:Color = Color.WHITE):
+	Network.sendToChat(id, _text, _color)

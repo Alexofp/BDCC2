@@ -208,8 +208,8 @@ func setTag(_tag:String) -> AIAction2Base:
 
 # Helper funcs below
 
-func goTowards(_pos:Vector3, _run:bool = false):
-	pawn.ai.goTowards(_pos, _run)
+func goTowards(_pos:Vector3, _run:bool = false, _stopDistance:float = 1.0):
+	pawn.ai.goTowards(_pos, _run, 5.0, _stopDistance)
 
 func stopWalking():
 	pawn.ai.stopWalking()

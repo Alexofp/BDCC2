@@ -566,15 +566,15 @@ func rpcClientsArgs(callable:Callable, args:Array = [], skipUs:bool = true):
 			continue
 		theCallable.rpc_id(playerID)
 
-func sentToChat(_id:int, _text:String):
+func sendToChat(_id:int, _text:String, _color:Color = Color.WHITE):
 	if(_id == getMultiplayerID()):
-		sendToChat_RPC(_id, _text)
+		sendToChat_RPC(_id, _text, _color)
 	elif(isServer()):
-		sendToChat_RPC.rpc_id(_id, _id, _text)
+		sendToChat_RPC.rpc_id(_id, _id, _text, _color)
 
 @rpc("authority", "call_remote", "reliable")
-func sendToChat_RPC(_id:int, _text:String):
-	GameChat.addChat(_text)
+func sendToChat_RPC(_id:int, _text:String, _color:Color):
+	GameChat.addChat(_text, _color)
 
 func getConnectionState() -> int:
 	if(!multiplayer.multiplayer_peer):

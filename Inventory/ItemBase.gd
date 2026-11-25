@@ -12,6 +12,9 @@ var amount:int = 1
 var staticBuffs:Array[Buff]
 var buffsNeedUpdate:bool = true
 
+const FLAG_AI_DO_ACTIONS:int = 1
+var flags:int = 0
+
 const CACHEDFLAG_NOGIFTING:int = 1
 var cachedFlags:int = 0
 
@@ -229,14 +232,32 @@ func equipSelf() -> bool:
 		return false
 	return getInventory().equipItemFreeSlot(self)
 
-func itemAction(_name:String, _desc:String, _actionID:String, _args:Array = []) -> Array:
-	return [true, _name, _desc, _actionID, _args]
+const ACTIONFLAG_ALLOW_WHEN_DEFEATED:int = 1
+func itemAction(_name:String, _desc:String, _actionID:String, _args:Array = [], _aiScore:float = 0.0, _flags:int = 0) -> Array:
+	return [true, _name, _desc, _actionID, _args, _aiScore, _flags]
 
 func itemActionDisabled(_name:String, _desc:String) -> Array:
 	return [false, _name, _desc]
 
 func getActions() -> Array:
 	return []
+
+func getActionAIScore(_user:CharacterPawn, _target:Node, _id:String, _args:Array, _actionScore:float) -> float:
+	return _actionScore
+
+func canDoItemActionOrGetReason(_user:CharacterPawn, _target:Node, _action:Array) -> String:
+	if(!_action[0]):
+		return _action[2]
+	var theFlags:int = _action[6] if _action.size() > 6 else 0
+	if(_user && !(theFlags & ACTIONFLAG_ALLOW_WHEN_DEFEATED) && (_user.isDefeated() || _user.isCollapsed())):
+		return "Can't do this while defeated."
+	
+	return ""
+
+func canDoItemAction(_user:CharacterPawn, _target:Node, _action:Array) -> bool:
+	if(!_action[0]):
+		return false
+	return canDoItemActionOrGetReason(_user, _target, _action).is_empty()
 
 #Runs on server
 func tryDoActionSelf(_id:String, _args:Array):
@@ -250,6 +271,29 @@ func canDropItem() -> bool:
 	if(isEquipped()):
 		return false
 	return true
+
+# Does some extra checks
+func doActionByActionIDAndArgs(_user:CharacterPawn, _target:Node, _id:String, _args:Array) -> bool:
+	var theEntry:Array = findActionEntryByActionIDAndArgs(_id, _args)
+	if(theEntry.is_empty()):
+		return false
+	if(!canDoItemAction(_user, _target, theEntry)):
+		return false
+	tryDoActionSelf(theEntry[3], theEntry[4])
+	return true
+
+func doActionByActionIDAndArgsOnSelf(_id:String, _args:Array) -> bool:
+	var thePawn:CharacterPawn = getPawn()
+	if(!thePawn):
+		return false
+	return doActionByActionIDAndArgs(thePawn, thePawn, _id, _args)
+
+func findActionEntryByActionIDAndArgs(_id:String, _args:Array) -> Array:
+	var theActions :Array = getActionsFinal()
+	for theEntry:Array in theActions:
+		if(theEntry[3] == _id && theEntry[4] == _args):
+			return theEntry
+	return []
 
 func getActionsFinal() -> Array:
 	var theActions:Array = []
@@ -504,7 +548,7 @@ func calculateItemValue(_ctx:ItemValueContext) -> float:
 func canGiftItemAtAll() -> bool:
 	if(cachedFlags & CACHEDFLAG_NOGIFTING):
 		return false
-	return true
+	return canDropItem()
 
 # GiveGift stuff end
 
@@ -586,6 +630,9 @@ func getLootChance(_lootType:int) -> float:
 	if(_lootType == CharacterPawn.LOOTING_SEARCH):
 		return getSearchTakeChance()
 	return 0.0
+
+func shouldAIDoActions() -> bool:
+	return flags & FLAG_AI_DO_ACTIONS
 
 func saveNetworkData() -> Bins:
 	#var data := super.saveNetworkData()

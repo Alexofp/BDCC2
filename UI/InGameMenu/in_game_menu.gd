@@ -2,6 +2,7 @@ extends Control
 
 signal onCharCreatorButton
 signal onExitButton
+signal onExitNoSaveButton
 signal onSandboxMenuButton
 
 @onready var char_creator_button: Button = %CharCreatorButton
@@ -15,6 +16,7 @@ signal onSandboxMenuButton
 @onready var admin_panel_holder: PanelContainer = %AdminPanelHolder
 @onready var exit_button: Button = %ExitButton
 @onready var last_save_label: Label = %LastSaveLabel
+@onready var exit_no_save_button: Button = %ExitNoSaveButton
 
 var settingsScene = preload("res://UI/Settings/in_game_settings.tscn")
 
@@ -79,6 +81,7 @@ func _on_copy_room_id_button_pressed() -> void:
 func updateInGameMenu():
 	save_button.visible = GM.main.canSaveGame()
 	exit_button.text = "Exit" if !GM.main.canSaveGame() else "Save and Exit"
+	exit_no_save_button.visible = (OS.is_debug_build() && save_button.visible)
 	updateLastSaveLabel()
 	
 func updateLastSaveLabel():
@@ -113,3 +116,6 @@ func _on_admin_panel_on_close_pressed() -> void:
 
 func _on_multiplayer_info_list_on_admin_panel_open() -> void:
 	admin_panel_holder.visible = true
+
+func _on_exit_no_save_button_pressed() -> void:
+	onExitNoSaveButton.emit()

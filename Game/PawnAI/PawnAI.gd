@@ -77,7 +77,7 @@ func goTowardsRaw(_pos:Vector3, _dt:float, shouldRun:bool=false):
 		return
 	pawn.goTowardsRaw(_pos, _dt, shouldRun)
 
-func goTowards(_pos:Vector3, shouldRun:bool=false, _shouldRunDist:float = 5.0):
+func goTowards(_pos:Vector3, shouldRun:bool=false, _shouldRunDist:float = 5.0, _stopDistance:float = 1.0):
 	shouldRunToTarget = shouldRun
 	shouldRunDistance = _shouldRunDist
 	
@@ -88,6 +88,7 @@ func goTowards(_pos:Vector3, shouldRun:bool=false, _shouldRunDist:float = 5.0):
 	
 	goingToMoveTarget = true
 	currentMoveTarget = _pos
+	pawn.getNavAgent().target_desired_distance = _stopDistance
 	pawn.getNavAgent().target_position = currentMoveTarget
 
 func lookTowardsRaw(_pos:Vector3):
@@ -169,6 +170,7 @@ func processRare(_dt:float):
 		return
 	goalHandler.processRare(_dt)
 	actionHandler.processRare(_dt)
+	processUseItems(_dt)
 
 func isControlledByUs():
 	return pawn.isControlledByUs()
@@ -272,3 +274,37 @@ func onAction(_action:PawnActionBase, _context:PawnActionContext):
 	if(!Network.isServer()):
 		return
 	goalHandler.onAction(_action, _context)
+
+func processUseItems(_dt:float):
+	var theInv:Inventory = pawn.getInventory()
+	if(!theInv || theInv.aiCheckedItems.is_empty() || pawn.isDoingSomething()):
+		return
+	
+	var totalScore:float = 0.0
+	var possibleActions:Array = []
+	var possibleScores:Array[float] = []
+	
+	for theItem:ItemBase in theInv.aiCheckedItems:
+		var theActions:Array = theItem.getActionsFinal()
+		
+		for theActionEntry:Array in theActions:
+			if(!theActionEntry[0]):
+				continue
+			var theScore:float = theActionEntry[5] if theActionEntry.size() > 5 else 0.0
+			theScore = theItem.getActionAIScore(pawn, pawn, theActionEntry[3], theActionEntry[4], theScore)
+			if(theScore <= 0.0 || !theItem.canDoItemAction(pawn, pawn, theActionEntry)):
+				continue
+			totalScore += theScore
+			
+			possibleActions.append([theItem, theActionEntry])
+			possibleScores.append(theScore)
+	
+	if(possibleActions.is_empty()):
+		return
+	if(totalScore < 1.0 && !RNG.chance(totalScore*100.0)):
+		return
+	var thePickedActionAndItemEntry:Array = RNG.pickWeighted(possibleActions, possibleScores)
+	var theItem:ItemBase = thePickedActionAndItemEntry[0]
+	var thePickedActionEntry:Array = thePickedActionAndItemEntry[1]
+	
+	theItem.tryDoActionSelf(thePickedActionEntry[3], thePickedActionEntry[4])

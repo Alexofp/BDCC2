@@ -144,4 +144,5 @@ script = ExtResource("28_3pgyt")
 [connection signal="onClosePressed" from="MainUILayer/SandboxMenu" to="." method="_on_sandbox_menu_on_close_pressed"]
 [connection signal="onCharCreatorButton" from="MainUILayer/InGameMenu" to="." method="_on_in_game_menu_on_char_creator_button"]
 [connection signal="onExitButton" from="MainUILayer/InGameMenu" to="." method="_on_in_game_menu_on_exit_button"]
+[connection signal="onExitNoSaveButton" from="MainUILayer/InGameMenu" to="." method="_on_in_game_menu_on_exit_no_save_button"]
 [connection signal="onSandboxMenuButton" from="MainUILayer/InGameMenu" to="." method="_on_in_game_menu_on_sandbox_menu_button"]

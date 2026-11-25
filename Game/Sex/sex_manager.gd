@@ -151,6 +151,8 @@ func canStartMasturbation(_pawn:CharacterPawn) -> bool:
 		return false
 	if(_pawn.isDominatedByAnyone()): # Maybe the dom should be able to order the sub to masturbate
 		return false
+	if(_pawn.isInCombat()):
+		return false
 	
 	return true
 

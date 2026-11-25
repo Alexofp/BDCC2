@@ -659,6 +659,8 @@ func addSmallText(_text:String, _color:Color = Color.WHITE):
 func processHoverText(_dt:float):
 	var finalText:String = ""
 	
+	var shouldPositionHoverText:bool = false
+	
 	var hoverAm:int = hoverTexts.size()
 	for _i in range(hoverAm):
 		var _ii:int = (hoverAm - _i - 1)
@@ -692,12 +694,11 @@ func processHoverText(_dt:float):
 				if(!theLines.is_empty()):
 					finalText += Util.join(theLines, "\n")+"\n"
 	
-	var _hasSmallText:bool = false
 	if(thePawn && !isControlledByUs()):
 		var theSmallText:String = thePawn.submission.getHoverText()
 		
 		if(!theSmallText.is_empty()):
-			_hasSmallText = true
+			shouldPositionHoverText = true
 		hover_text.setSmallHoverText(theSmallText)
 	else:
 		hover_text.setSmallHoverText("")
@@ -706,19 +707,25 @@ func processHoverText(_dt:float):
 	if(!theExtraPawnHoverText.is_empty()):
 		finalText += theExtraPawnHoverText + "\n"
 	
-	if(!finalText.is_empty() || _hasSmallText):
+	
+	if(!finalText.is_empty()):
+		shouldPositionHoverText = true
+
+	hover_text.setHoverText(finalText)
+	
+	#hover_text.setProgressInfos(["Doing something", "asd"], [0.3, 0.5])
+	if(thePawn):
+		shouldPositionHoverText = true
+		hover_text.setProgressInfos(thePawn.progressBarsTextsCached, thePawn.progressBarsValuesCached)
+	else:
+		hover_text.setProgressInfos([], [])
+
+	if(shouldPositionHoverText):
 		var theSpot:PoseSpot = getPoseSpot()
 		if(theSpot):
 			hover_text.position.z = theSpot.hoverTextForward
 		else:
 			hover_text.position.z = 0.1
-	hover_text.setHoverText(finalText)
-	
-	#hover_text.setProgressInfos(["Doing something", "asd"], [0.3, 0.5])
-	if(thePawn):
-		hover_text.setProgressInfos(thePawn.progressBarsTextsCached, thePawn.progressBarsValuesCached)
-	else:
-		hover_text.setProgressInfos([], [])
 
 func pushTypingStatus(_status:int):
 	typingStatus = _status

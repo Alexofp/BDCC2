@@ -1,5 +1,7 @@
 extends InteractionBase
 
+# Events: noLoot, looted
+
 var lootEntries:Array = []
 
 func saveData() -> Dictionary:
@@ -36,6 +38,7 @@ func start(_roles:Dictionary, _args:Array):
 	
 	lootEntries = getPawn(ROLE_TARGET).calcPossibleLoot(getPawn(ROLE_MAIN))
 	if(lootEntries.is_empty()):
+		sendAIGoalEvent(ROLE_MAIN, "noLoot")
 		getPawn(ROLE_TARGET).addStatusEffect(StatusEffect.RecentlyLooted)
 		pushSay(ROLE_MAIN, "LootFoundNothing", ROLE_TARGET)
 		pushStopInteraction()
@@ -59,6 +62,7 @@ func getActions(_role:int):
 
 func doAction(_role:int, _action:InteractionAction):
 	if(_action.id == "enough"):
+		sendAIGoalEvent(ROLE_MAIN, "looted")
 		stopInteraction()
 		return
 	if(_action.id == "steal"):

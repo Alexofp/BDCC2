@@ -64,9 +64,9 @@ func _actions(_role:int):
 			addAction(action("dominate", "Dominate"))
 		
 		if(hasBagsToSteal):
-			addAction(action("returnStolen", "Return stolen items!", 2.0))
+			addAction(action("returnStolen", "Return stolen items!", 12.0))
 		
-		addAction(action("stop", "Never mind", 0.0).setFallback())
+		addAction(action("stop", "Never mind", 0.0).setFallback(1.0))
 		
 
 func _do(_role:int, _action:InteractionAction):
@@ -102,7 +102,10 @@ func _do(_role:int, _action:InteractionAction):
 	
 	if(_action.id == "stop"):
 		#sayText(ROLE_MAIN, "Never mind.")
-		say(ROLE_MAIN, "NeverMind", ROLE_TARGET)
+		if(didSomething):
+			say(ROLE_MAIN, "ApproachDefeatedGoAway", ROLE_TARGET)
+		else:
+			say(ROLE_MAIN, "ApproachDefeatedNeverMind", ROLE_TARGET)
 		stopLookAt(ROLE_MAIN)
 		stopLookAt(ROLE_TARGET)
 		stopInteraction()
@@ -173,6 +176,8 @@ func isHandlingCombat(_role:int) -> bool:
 	return true
 
 func onSubInteractionEnd(_interaction:InteractionBase):
+	if(_interaction.interactionTag == "Loot"):
+		return
 	stopInteraction()
 
 func isRoleAllowedToRecoverFromDefeat(_role:int) -> bool:

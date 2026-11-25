@@ -189,7 +189,8 @@ func checkInventoryRefs():
 
 func askDoActionOnItem(_item:ItemBase, _id:String, _args:Array = []):
 	if(Network.isServer()):
-		_item.tryDoActionSelf(_id, _args)
+		#_item.tryDoActionSelf(_id, _args)
+		_item.doActionByActionIDAndArgsOnSelf(_id, _args)
 	else:
 		askDoActionOnItem_SERVERRPC.rpc_id(1, _item.getInventory().uniqueID, _item.uniqueID, _id, _args)
 
@@ -198,14 +199,12 @@ func askDoActionOnItem_SERVERRPC(_invUID:int, _itemUID:int, _id:String, _args:Ar
 	var theInv := findInventory(_invUID)
 	if(!theInv):
 		return
+	#Multiplayer: Check on server (here) if this inventory belongs to the client
+	
 	var theItem := theInv.findItemByUniqueID(_itemUID)
 	if(!theItem):
 		return
-	var theActions := theItem.getActionsFinal()
-	for theEntry in theActions:
-		if(theEntry[3] == _id && theEntry[4] == _args):
-			theItem.tryDoActionSelf(theEntry[3], theEntry[4])
-			return
+	theItem.doActionByActionIDAndArgsOnSelf(_id, _args)
 
 func askTest(_inventory:Inventory):
 	if(Network.isServer()):

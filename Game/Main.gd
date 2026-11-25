@@ -522,3 +522,6 @@ func doesPawnHavePlayerDataAndPlayerIsGone(_pawn:CharacterPawn) -> bool:
 	if(theData && !theData.isPlayerConnected()):
 		return true
 	return false
+
+func _on_in_game_menu_on_exit_no_save_button() -> void:
+	GM.startMainMenu()

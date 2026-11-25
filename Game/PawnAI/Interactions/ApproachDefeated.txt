@@ -1,0 +1,33 @@
+def ApproachDefeatedNeverMind
+fill ApproachDefeatedNeverMind simple
+<
+Never mind.
+Don't mind me.
+>
+
+def ApproachDefeatedGoAway
+fill ApproachDefeatedGoAway simple
+<
+Go away now.
+>
+
+def ApproachDefeatedOfferHelp
+fill ApproachDefeatedOfferHelp simple
+<
+Hey, need any help?
+Want me to help you?
+Should I help you?
+>
+
+def ApproachDefeatedAllowGettingHelp
+fill ApproachDefeatedAllowGettingHelp simple
+<
+Yeah, I do.
+Yeah, please help.
+>
+
+def ApproachDefeatedDenyGettingHelp
+fill ApproachDefeatedDenyGettingHelp simple
+<
+I don't need any help.
+>

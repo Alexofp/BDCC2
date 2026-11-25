@@ -80,16 +80,21 @@ func updateInventoryListSelected():
 		var _isSelected:bool = theEntry.itemUID == selectedUID
 		theEntry.setSelected(_isSelected)
 	
+	var theChar:BaseCharacter = inventory.getCharacter()
+	var thePawn:CharacterPawn = theChar.getPawn() if theChar else null
+	
 	smart_button_grid.clearButtons()
 	if(selectedUID >= 0):
 		#var theItem:ItemBase = inventory.findItemByUniqueID(selectedUID)
 		if(!theItem):
 			return
-		var theActions := theItem.getActionsFinal()
-		for theActionEntry in theActions:
-			if(theActionEntry[0]):
+		var theActions:Array = theItem.getActionsFinal()
+		for theActionEntry:Array in theActions:
+			var theReasonCant:String = theItem.canDoItemActionOrGetReason(thePawn, thePawn, theActionEntry)
+			if(theReasonCant.is_empty()):
 				smart_button_grid.addButton(SmartGridButtonEntry.make(theActionEntry[1], theActionEntry[3], theActionEntry[4]))
 			else:
+				# Show the description?
 				smart_button_grid.addButton(SmartGridButtonEntry.makeDisabled(theActionEntry[1]))
 	
 func setCharacter(_char:BaseCharacter):

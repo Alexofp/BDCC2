@@ -4,7 +4,7 @@ func _init() -> void:
 	id = "PunishIfDefeated"
 	importantGoal = true
 	goalTimeout = 120.0
-	handlingInteractions = ["DominateDefeated", "ApproachDefeated"]
+	handlingInteractions = ["DominateDefeated", "ApproachDefeated", "Loot"]
 
 func isImpossible() -> bool:
 	var thePawn := getTarget()
@@ -36,18 +36,12 @@ func getInteractionActionScoreOverride(_interaction:InteractionBase, _action:Int
 	if(_interaction.id == "ApproachDefeated"):
 		if(_action.id == "dominate"):
 			return 1.0
+		if(_action.id == "loot"):
+			return 1.0
 		if(_action.id == "offerhelp"):
 			return 0.0
 	return _score
 
-#func onAction(_action:PawnActionBase, _context:PawnActionContext):
-#	if(_action.id == "DefeatedStartPunish" && _context.target == getTarget()):
-#		satisfyGoal()
-#
-#func onDelayedAction(_action:ActionSystemEntry, _success:bool):
-#	pass
-
-# Currently useless really
 func handleInteractionAction(_pawn:CharacterPawn, _interaction:InteractionBase, _action:InteractionAction) -> bool:
 	var _isUs:bool = (_pawn == pawn)
 	if(_isUs && _interaction.id == "DominateDefeated"):
@@ -57,6 +51,13 @@ func handleInteractionAction(_pawn:CharacterPawn, _interaction:InteractionBase, 
 	return false
 
 func handleInteractionEvent(_interaction:InteractionBase, _eventID:String, _args:Array) -> bool:
+	if(_interaction.id == "Loot"):
+		if(_eventID == "looted"):
+			satisfyGoal()
+			return true
+		if(_eventID == "noLoot"):
+			cancelGoal()
+			return true
 	if(_interaction.id == "DominateDefeated"):
 		if(_eventID == "complete"):
 			satisfyGoal()

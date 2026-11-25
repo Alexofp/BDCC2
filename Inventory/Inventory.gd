@@ -8,6 +8,8 @@ var uniqueID:int = -1
 var equipped:Dictionary[int, ItemBase] = {}
 var items:Array[ItemBase] = []
 
+var aiCheckedItems:Array[ItemBase] # A cached list of items that the ai might try to use
+
 var noSync:bool = false
 
 signal onEquippedItemChange(slot:int, newItem:ItemBase)
@@ -23,6 +25,13 @@ func unregister():
 	if(!GM.inventoryRegistry || noSync):
 		return
 	GM.inventoryRegistry.unregisterInventory(self)
+
+func addToCacheLists(_item:ItemBase):
+	if(_item.shouldAIDoActions()):
+		aiCheckedItems.append(_item)
+
+func removeFromCacheLists(_item:ItemBase):
+	aiCheckedItems.erase(_item)
 
 func getEquippedItems() -> Dictionary[int, ItemBase]:
 	return equipped
@@ -105,6 +114,7 @@ func removeItem(theItem:ItemBase) -> bool:
 	theItem.setInventory(null)
 	theItem.currentSlot = -1
 	items.erase(theItem)
+	removeFromCacheLists(theItem)
 	onChange.emit(InventoryChange.makeItemRemoved(self, theItem))
 	return true
 
@@ -124,6 +134,7 @@ func internal_addItem(_item:ItemBase) -> bool:
 		return false
 	assert(!_item.getInventory(), "Item already has an inventory attached to it!")
 	items.append(_item)
+	addToCacheLists(_item)
 	_item.currentSlot = -1
 	_item.setInventory(self)
 	return true
@@ -140,6 +151,7 @@ func clearSlot(_slot:int) -> ItemBase:
 	theItem.onOptionChanged.disconnect(onItemOptionChangeCallback.bind(theItem, _slot))
 	theItem.currentSlot = -1
 	equipped.erase(_slot)
+	removeFromCacheLists(theItem)
 	onEquippedItemChange.emit(_slot, null)
 	onChange.emit(InventoryChange.makeUnequipped(self, _slot))
 	return theItem
@@ -177,6 +189,7 @@ func setEquippedItem(_slot:int, _item:ItemBase):
 		assert(false, "Item already has an inventory attached to it!")
 		return
 	equipped[_slot] = _item
+	addToCacheLists(_item)
 	_item.setInventory(self)
 	_item.currentSlot = _slot
 	_item.onOptionChanged.connect(onItemOptionChangeCallback.bind(_item, _slot))

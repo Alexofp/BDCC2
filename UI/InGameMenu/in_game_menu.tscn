@@ -69,6 +69,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Exit"
 
+[node name="ExitNoSaveButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=2044272552]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Exit (no save)"
+
 [node name="RoomIDPanel" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1605787216]
 unique_name_in_owner = true
 layout_mode = 2
@@ -158,6 +163,7 @@ layout_mode = 2
 [connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/ExitNoSaveButton" to="." method="_on_exit_no_save_button_pressed"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/RoomIDPanel/VBoxContainer/HBoxContainer/CopyRoomIDButton" to="." method="_on_copy_room_id_button_pressed"]
 [connection signal="onAdminPanelOpen" from="MultiplayerInfoList" to="." method="_on_multiplayer_info_list_on_admin_panel_open"]
 [connection signal="onClosePressed" from="AdminPanelHolder/AdminPanel" to="." method="_on_admin_panel_on_close_pressed"]

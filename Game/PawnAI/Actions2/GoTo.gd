@@ -51,9 +51,12 @@ func onStopBeingActive():
 	stopWalking()
 
 func processAction(_dt:float):
+	if(pawn.isDefeated() || pawn.isCollapsed()):
+		return
 	#getDistSquaredTo(target) < 10.0 && 
 	var theNavAgent := pawn.ai.getNavAgent()
-	if((theNavAgent.is_navigation_finished() && theNavAgent.target_position.distance_squared_to(target) <= (completeDistance*completeDistance)*0.5) || pawn.global_position.distance_squared_to(target) <= (completeDistance*completeDistance)):
+	#if((theNavAgent.is_navigation_finished() && theNavAgent.target_position.distance_squared_to(target) <= (completeDistance*completeDistance)*0.5) || pawn.global_position.distance_squared_to(target) <= (completeDistance*completeDistance)):
+	if(theNavAgent.is_navigation_finished()):
 		stopWalking()
 		completeAction()
 
@@ -93,7 +96,7 @@ func think():
 			), pawn)
 		return
 		
-	goTowards(target, run)
+	goTowards(target, run, completeDistance)
 	
 	if(checkReachable && !pawn.ai.isMoveTargetReachable()):
 		impossibleAction()

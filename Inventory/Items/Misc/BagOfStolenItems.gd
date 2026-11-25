@@ -63,7 +63,7 @@ func canDropItem() -> bool:
 func getActions() -> Array:
 	var theActions:Array = []
 	if(canDropItem()):
-		theActions.append(itemAction("Open bag", "Get the items", "open"))
+		theActions.append(itemAction("Open bag", "Get the items", "open", [], 0.01))
 	return theActions
 
 func doAction(_id:String, _args:Array):
@@ -71,6 +71,8 @@ func doAction(_id:String, _args:Array):
 		doOpenForPawn(getPawn())
 
 func doOpenForPawn(_pawn:CharacterPawn):
+	var theOwnerPawn:CharacterPawn = GM.main.pawn_registry.getPawn(ownerID)
+	
 	var theInv:Inventory = _pawn.getInventory()
 	if(!theInv):
 		return
@@ -79,3 +81,8 @@ func doOpenForPawn(_pawn:CharacterPawn):
 		items.removeItem(theItem)
 		theInv.addItem(theItem)
 	removeSelf()
+	if(theOwnerPawn):
+		theOwnerPawn.sendToChat("Rumors spread fast. "+_pawn.getFullName()+" has just opened the stolen bag of items, you can no longer retrieve it.", Color(0.87, 0.76, 0.4, 1.0))
+
+func canGiftItemAtAll() -> bool:
+	return false

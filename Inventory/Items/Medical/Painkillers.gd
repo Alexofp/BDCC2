@@ -2,6 +2,7 @@ extends ItemBase
 
 func _init():
 	id = "Painkillers"
+	flags = FLAG_AI_DO_ACTIONS
 
 func getName() -> String:
 	return "Painkillers"
@@ -14,12 +15,20 @@ func canCombine() -> bool:
 
 func getActions() -> Array:
 	var theActions:Array = []
-	theActions.append(itemAction("Use", "Use the painkillers", "use"))
+	theActions.append(itemAction("Use", "Use the painkillers", "use", [], 1.0))
 	return theActions
+
+func getActionAIScore(_user:CharacterPawn, _target:Node, _id:String, _args:Array, _actionScore:float) -> float:
+	if(_id == "use"):
+		var thePainLevel:float = _user.getCharacter().getPainLevel()
+		if(thePainLevel > (0.5 - minf(amount*0.1, 0.3))):
+			return thePainLevel*0.1
+		return 0.0
+	return _actionScore
 
 func tryDoActionSelf(_id:String, _args:Array):
 	if(_id == "use"):
-		startDelayedDoActionGesture(DollGesture.HeadNodHard, 0.5, _id, _args, "{user.You} {user.youVerb use} painkillers.")
+		startDelayedDoActionGesture(DollGesture.HeadNodHard, 2.5, _id, _args, "{user.You} {user.youVerb use} painkillers.")
 		return
 	doActionFinal(_id, _args)
 

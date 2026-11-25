@@ -667,7 +667,17 @@ func hearAdvanced(otherPawn:CharacterPawn, stuff:Array, _sayDist:float = -1.0):
 		var theText:String = sayArrayToText(stuff)
 		#otherPawn.addHoverText(theText)
 		otherPawn.sayHoverText(theText)
-		
+
+func sendToChat(rawText:String, _color:Color = Color.WHITE):
+	if(isControlledByUs()):
+		GameChat.addChat(rawText, _color)
+	if(!Network.isServer() || !isControlledByAnyPlayer()):
+		return
+	var thePlayer:NetworkPlayerInfo = Network.getPlayerInfoControllingCharID(getID())
+	if(!thePlayer):
+		return
+	thePlayer.sendToChat(rawText, _color)
+
 func sendToChatLocal(rawText:String, _color:Color = Color.WHITE):
 	if(isControlledByUs()):
 		GameChat.addChat(rawText, _color)

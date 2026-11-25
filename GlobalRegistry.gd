@@ -1278,6 +1278,7 @@ func reloadReactionBanks():
 	mainReactionBank.reset()# = ReactionBank.new()
 	loadMainReactionBankFolder("res://Reactions/Main/")
 	loadMainReactionBankFolder("res://Game/PawnAI/SubInteractions/")
+	loadMainReactionBankFolder("res://Game/PawnAI/Interactions/")
 
 func reloadInteractions():
 	reloadReactionBanks()
