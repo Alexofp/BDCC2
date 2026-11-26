@@ -122,6 +122,9 @@ func cancelGoal():
 	goalOutcome = STATUS_CANCELLED
 	stopMe()
 
+func processVeryRare(_dt:float):
+	pass
+	
 func processRareFinal(_dt:float):
 	processRare(_dt)
 

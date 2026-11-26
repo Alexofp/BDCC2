@@ -88,14 +88,29 @@ func updateInventoryListSelected():
 		#var theItem:ItemBase = inventory.findItemByUniqueID(selectedUID)
 		if(!theItem):
 			return
-		var theActions:Array = theItem.getActionsFinal()
-		for theActionEntry:Array in theActions:
-			var theReasonCant:String = theItem.canDoItemActionOrGetReason(thePawn, thePawn, theActionEntry)
-			if(theReasonCant.is_empty()):
-				smart_button_grid.addButton(SmartGridButtonEntry.make(theActionEntry[1], theActionEntry[3], theActionEntry[4]))
+		#var theActions:Array = theItem.getActionsFinal()
+		#for theActionEntry:Array in theActions:
+		#	var theReasonCant:String = theItem.canDoItemActionOrGetReason(thePawn, thePawn, theActionEntry)
+		#	if(theReasonCant.is_empty()):
+		#		smart_button_grid.addButton(SmartGridButtonEntry.make(theActionEntry[1], theActionEntry[3], theActionEntry[4]))
+		#	else:
+		#		# Show the description?
+		#		smart_button_grid.addButton(SmartGridButtonEntry.makeDisabled(theActionEntry[1]))
+		var theContext:ItemUseContext = ItemUseContext.makeSelf(thePawn)
+		var theActions:Array[Dictionary] = theItem.getItemActionsFinal(theContext)
+		var _i:int = -1
+		for theActionEntry:Dictionary in theActions:
+			_i += 1
+			var _canSee:bool = theItem.canSeeItemAction(theContext, theActionEntry)
+			if(!_canSee):
+				continue
+			var _canDo:bool = (theItem.canDoItemActionReason(theContext, theActionEntry) == theItem.ITEM_USE_OK)
+			
+			if(_canDo):
+				smart_button_grid.addButton(SmartGridButtonEntry.make(theActionEntry.get(theItem.A_NAME, "Unknown"), "do", [_i, theActionEntry.get(theItem.A_ACTION, "")]))
 			else:
+				smart_button_grid.addButton(SmartGridButtonEntry.makeDisabled(theActionEntry.get(theItem.A_NAME, "Unknown")))
 				# Show the description?
-				smart_button_grid.addButton(SmartGridButtonEntry.makeDisabled(theActionEntry[1]))
 	
 func setCharacter(_char:BaseCharacter):
 	setInventory(_char.getInventory() if _char else null)
@@ -147,4 +162,8 @@ func _on_smart_button_grid_on_button_pressed(_buttonEntry: SmartGridButtonEntry)
 	var theItem := inventory.findItemByUniqueID(selectedUID)
 	if(!theItem):
 		return
-	GM.inventoryRegistry.askDoActionOnItem(theItem, _buttonEntry.actionID, _buttonEntry.actionArgs)
+	if(_buttonEntry.actionID == "do"):
+		GM.inventoryRegistry.askDoItemActionByIndex(ItemUseContext.makeSelf(inventory.getCharacter().getPawn()), theItem, _buttonEntry.actionArgs[0], _buttonEntry.actionArgs[1])
+	else:
+		Log.error("Unknown inv action: "+str(_buttonEntry.actionID))
+	#GM.inventoryRegistry.askDoActionOnItem(theItem, _buttonEntry.actionID, _buttonEntry.actionArgs)

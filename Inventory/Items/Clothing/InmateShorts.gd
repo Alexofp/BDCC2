@@ -70,6 +70,38 @@ func getActions() -> Array:
 			theActions.append(itemAction("Pull up", "Pull the shorts up!", "pullUp"))
 	return theActions
 
+func getItemActions(_context:ItemUseContext) -> Array[Dictionary]:
+	return [
+		{
+			A_CAN_DO: isEquipped() && !pulledDown,
+			A_NAME: "Pull down",
+			A_DESC: "Pull the shorts down!",
+			A_ACTION: "pullDown",
+			A_DELAY: 0.5,
+			A_DELAY_MESSAGE: "{user.You} {user.youVerb pull} down {user.yourHis} shorts.",
+			A_DELAY_GESTURE: "DisplaceShorts",
+		},
+		{
+			A_CAN_DO: isEquipped() && pulledDown,
+			A_NAME: "Pull up",
+			A_DESC: "Pull the shorts up!",
+			A_ACTION: "pullUp",
+			A_DELAY: 0.5,
+			A_DELAY_MESSAGE: "{user.You} {user.youVerb pull} up {user.yourHis} shorts.",
+			A_DELAY_GESTURE: "DisplaceShortsUndo",
+		},
+	]
+
+func doItemAction(_context:ItemUseContext, _id:String, _action:Dictionary) -> int:
+	if(_id == "pullDown"):
+		setOptionValue("pulledDown", true)
+		return ITEM_USE_OK
+	if(_id == "pullUp"):
+		setOptionValue("pulledDown", false)
+		return ITEM_USE_OK
+	
+	return ITEM_USE_UNHANDLED
+
 func tryDoActionSelf(_id:String, _args:Array):
 	if(_id == "pullDown"):
 		startDelayedDoActionGesture("DisplaceShorts", 0.5, _id, _args, "{user.You} {user.youVerb pull} down {user.yourHis} shorts.")
@@ -96,6 +128,20 @@ func getDisplaceActions(_context:Dictionary) -> Array[Dictionary]:
 			args = [],
 			score = 1.0,
 			message = "{user.You} {user.youVerb pull} down {target.your} shorts!",
+			delay = 0.5,
+		})
+	return result
+
+func getUnDisplaceActions(_context:Dictionary) -> Array[Dictionary]:
+	var result:Array[Dictionary]= []
+	if(!pulledDown):
+		result.append({
+			name = "Pull up",
+			desc = "Pull the shorts up.",
+			action = "pullUp",
+			args = [],
+			score = 1.0,
+			message = "{user.You} {user.youVerb pull} up {target.your} shorts!",
 			delay = 0.5,
 		})
 	return result

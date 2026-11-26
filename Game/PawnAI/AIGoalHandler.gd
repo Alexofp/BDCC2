@@ -175,6 +175,17 @@ func isBusy() -> bool:
 	var _pawn:CharacterPawn = ai.pawn
 	return _pawn.isDoingSomething() || _pawn.isDefeated() || _pawn.hasInteraction() || _pawn.isInCombat() || _pawn.isDoingSex()
 
+# Called every 10 seconds or so
+func processVeryRare(_dt:float):
+	if(isControlledByAnyPlayer()):
+		return
+	for theGoal in goals:
+		if(theGoal.isImpossible()):
+			theGoal.stopMe()
+			continue
+		theGoal.processVeryRare(_dt)
+	cleanDeletedGoals()
+
 func processRare(_dt:float):
 	if(isControlledByAnyPlayer()):
 		setCurrentGoal(null)

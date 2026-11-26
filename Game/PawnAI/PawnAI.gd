@@ -172,6 +172,10 @@ func processRare(_dt:float):
 	actionHandler.processRare(_dt)
 	processUseItems(_dt)
 
+# Called every 10 seconds or so
+func processVeryRare(_dt:float):
+	goalHandler.processVeryRare(_dt)
+
 func isControlledByUs():
 	return pawn.isControlledByUs()
 
@@ -280,7 +284,8 @@ func processUseItems(_dt:float):
 	if(!theInv || theInv.aiCheckedItems.is_empty() || pawn.isDoingSomething()):
 		return
 	
-	var totalScore:float = 0.0
+	#var totalScore:float = 0.0
+	var maxScore:float = 0.0
 	var possibleActions:Array = []
 	var possibleScores:Array[float] = []
 	
@@ -294,14 +299,16 @@ func processUseItems(_dt:float):
 			theScore = theItem.getActionAIScore(pawn, pawn, theActionEntry[3], theActionEntry[4], theScore)
 			if(theScore <= 0.0 || !theItem.canDoItemAction(pawn, pawn, theActionEntry)):
 				continue
-			totalScore += theScore
+			#totalScore += theScore
+			maxScore = maxf(theScore, maxScore)
 			
 			possibleActions.append([theItem, theActionEntry])
 			possibleScores.append(theScore)
 	
 	if(possibleActions.is_empty()):
 		return
-	if(totalScore < 1.0 && !RNG.chance(totalScore*100.0)):
+	#if(totalScore < 1.0 && !RNG.chance(totalScore*100.0)):
+	if(maxScore < 1.0 && !RNG.chance(maxScore*100.0)):
 		return
 	var thePickedActionAndItemEntry:Array = RNG.pickWeighted(possibleActions, possibleScores)
 	var theItem:ItemBase = thePickedActionAndItemEntry[0]

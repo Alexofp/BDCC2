@@ -74,6 +74,8 @@ var veryRareUpdateTimer:float = 0.0
 var combatTimer:float = 0.0
 var howLongOut:float = 0.0 # How long is the pawn out there
 
+var itemUseContextSelf:ItemUseContext
+
 func _ready() -> void:
 	registerSpread()
 	combatMovePlayer.setPawn(self)
@@ -235,6 +237,8 @@ func processRare(_dt:float):
 func processVeryRare(_dt:float):
 	mood.processRare(_dt)
 	howLongOut += _dt
+	if(Network.isServer()):
+		ai.processVeryRare(_dt)
 
 func processPoseSpot():
 	var thePoseSpot:PoseSpot = getPoseSpot()

@@ -242,6 +242,121 @@ func itemActionDisabled(_name:String, _desc:String) -> Array:
 func getActions() -> Array:
 	return []
 
+
+
+
+const A_NAME:int = 0 # string
+const A_DESC:int = 1 # string
+const A_ACTION:int = 2 # string
+const A_ARGS:int = 3 # array
+const A_DELAY:int = 4 # float
+const A_DELAY_MESSAGE:int = 5 # string
+const A_DELAY_GESTURE:int = 6 # string
+const A_CAN_DO:int = 7 # bool
+const A_DISABLED:int = 8 # bool
+
+const A_AI_SCORE:int = 10 # float
+const A_AI_DRESS_UP:int = 11 # bool
+
+const A_SEX_IS_DISPLACE:int = 20 # bool
+const A_SEX_DELAY:int = 21 # float
+const A_SEX_MESSAGE:int = 21 # string
+func getItemActions(_context:ItemUseContext) -> Array[Dictionary]:
+	return [
+		
+	]
+
+func getItemActionsFinal(_context:ItemUseContext) -> Array[Dictionary]:
+	var theActions:Array[Dictionary] = getItemActions(_context)
+	if(isEquipable()):
+		theActions.append_array([
+			{
+				A_CAN_DO: !isEquipped(),
+				A_DISABLED: !canBeEquippedToAnySlot(), #"You already have something equipped in this slot"
+				A_NAME: "Equip",
+				A_DESC: "Put the item on",
+				A_ACTION: "BASE_equip",
+			},
+			{
+				A_CAN_DO: isEquipped(),
+				A_NAME: "Unequip",
+				A_DESC: "Take the item off",
+				A_ACTION: "BASE_unequip",
+			},
+		])
+	theActions.append({
+			A_CAN_DO: canDropItem(),
+			A_NAME: "Drop",
+			A_DESC: "Drop the item!",
+			A_ACTION: "BASE_drop",
+		})
+	return theActions
+
+# new
+func tryDoitemActionByIndex(_context:ItemUseContext, _actionIndex:int, _actionID:String = "") -> int:
+	var theActions:Array[Dictionary] = getItemActionsFinal(_context)
+	if(_actionIndex < 0 || _actionIndex >= theActions.size()):
+		return ITEM_BAD_ACTION
+	var theAction:Dictionary = theActions[_actionIndex]
+	if(!_actionID.is_empty() && _actionID != theAction.get(A_ACTION, "")):
+		return ITEM_BAD_ACTION
+	return tryDoItemAction(_context, theAction)
+
+func canSeeItemAction(_context:ItemUseContext, _action:Dictionary) -> bool:
+	var _canDo:bool = _action.get(A_CAN_DO, true)
+	return _canDo
+	
+func canDoItemActionReason(_context:ItemUseContext, _action:Dictionary) -> int:
+	var _canDo:bool = _action.get(A_CAN_DO, true)
+	var _isDisabled:bool = _action.get(A_DISABLED, false)
+	
+	if(!_canDo || _isDisabled):
+		return ITEM_USE_IMPOSSIBLE
+	return ITEM_USE_OK
+
+func tryDoItemAction(_context:ItemUseContext, _action:Dictionary) -> int:
+	var _canStatus:int = canDoItemActionReason(_context, _action)
+	if(_canStatus != ITEM_USE_OK):
+		return _canStatus
+
+	# Check for the delayed stuff here. Play gesture, etc
+	return doItemActionFinal(_context, _action.get(A_ACTION, ""), _action)
+	
+func doItemActionFinal(_context:ItemUseContext, _id:String, _action:Dictionary) -> int:
+	if(_id == "BASE_equip"):
+		equipSelf()
+		return ITEM_USE_OK
+	elif(_id == "BASE_unequip"):
+		unequipSelf()
+		return ITEM_USE_OK
+	elif(_id == "BASE_drop"):
+		if(!getInventory()):
+			removeSelf()
+			return ITEM_USE_IMPOSSIBLE
+		var theChar := getInventory().getChar()
+		removeSelf()
+		if(theChar):
+			var theCharID:String = theChar.getID()
+			var thePawn:CharacterPawn = GM.pawnRegistry.getPawn(theCharID)
+			if(thePawn):
+				GM.inventoryRegistry.spawnItem(thePawn.global_position, self)
+		return ITEM_USE_OK
+
+	return doItemAction(_context, _id, _action)
+	
+func doItemAction(_context:ItemUseContext, _id:String, _action:Dictionary) -> int:
+	return ITEM_USE_UNHANDLED
+
+const ITEM_USE_OK:int = 0
+const ITEM_USE_FAILED:int = 1
+const ITEM_USE_IMPOSSIBLE:int = 2
+const ITEM_USE_UNHANDLED:int = 3
+const ITEM_USE_CANT_WHILE_DEFEATED:int = 4
+const ITEM_BAD_ACTION:int = 5
+
+
+
+
 func getActionAIScore(_user:CharacterPawn, _target:Node, _id:String, _args:Array, _actionScore:float) -> float:
 	return _actionScore
 
@@ -338,6 +453,10 @@ func doActionFinal(_id:String, _args:Array):
 func getDisplaceActions(_context:Dictionary) -> Array[Dictionary]:
 	return []
 
+func getUnDisplaceActions(_context:Dictionary) -> Array[Dictionary]:
+	return []
+
+# Used in sex engine
 func doDisplaceAction(_id:String, _args:Array, _context:Dictionary):
 	doActionFinal(_id, _args)
 

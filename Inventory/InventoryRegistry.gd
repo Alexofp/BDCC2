@@ -187,6 +187,28 @@ func checkInventoryRefs():
 #func askUnequipSlot(_character:BaseCharacter, _slot:int):
 	#pass
 
+func askDoItemActionByIndex(_context:ItemUseContext, _item:ItemBase, _index:int, _actionID:String = ""):
+	if(Network.isServer()):
+		_item.tryDoitemActionByIndex(_context, _index, _actionID)
+	else:
+		askDoItemActionByIndex_SERVERRPC.rpc_id(1, _item.getInventory().uniqueID, _item.uniqueID, _index, _actionID, _context.toNetwork())
+
+@rpc("any_peer", "call_remote", "reliable")
+func askDoItemActionByIndex_SERVERRPC(_invUID:int, _itemUID:int, _actionIndex:int, _actionID:String, _contextAr:Array):
+	var theInv := findInventory(_invUID)
+	if(!theInv):
+		return
+	#Multiplayer: Check on server (here) if this inventory belongs to the client
+	
+	var theItem := theInv.findItemByUniqueID(_itemUID)
+	if(!theItem):
+		return
+	var theContext:ItemUseContext = ItemUseContext.fromNetwork(_contextAr)
+	if(!theContext):
+		return
+	theItem.tryDoitemActionByIndex(theContext, _actionIndex, _actionID)
+	
+# Remove when can
 func askDoActionOnItem(_item:ItemBase, _id:String, _args:Array = []):
 	if(Network.isServer()):
 		#_item.tryDoActionSelf(_id, _args)
