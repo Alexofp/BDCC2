@@ -38,6 +38,42 @@ func getOptions() -> Dictionary:
 		},
 	}
 
+func getItemActions(_context:ItemUseContext) -> Array[Dictionary]:
+	return [
+		{
+			A_CAN_DO: isEquipped() && !pulledDown,
+			A_NAME: "Pull down",
+			A_DESC: "Pull the bra down!",
+			A_ACTION: "pullDown",
+			A_DELAY: 0.5,
+			A_DELAY_MESSAGE: "{user.You} {user.youVerb displace} {user.yourHis} bra.",
+			A_DELAY_GESTURE: "DisplaceBra",
+			
+			A_SEX_IS_DISPLACE: true,
+			A_SEX_MESSAGE: "{user.You} {user.youVerb pull} down {target.your} bra!",
+			A_SEX_DELAY: 0.3,
+		},
+		{
+			A_CAN_DO: isEquipped() && pulledDown,
+			A_NAME: "Pull up",
+			A_DESC: "Pull the bra up!",
+			A_ACTION: "pullUp",
+			A_DELAY: 0.5,
+			A_DELAY_MESSAGE: "{user.You} {user.youVerb restore} {user.yourHis} bra.",
+			A_DELAY_GESTURE: "DisplaceBraUndo",
+		},
+	]
+
+func doItemAction(_context:ItemUseContext, _id:String, _action:Dictionary) -> int:
+	if(_id == "pullDown"):
+		setOptionValue("pulledDown", true)
+		return ITEM_USE_OK
+	if(_id == "pullUp"):
+		setOptionValue("pulledDown", false)
+		return ITEM_USE_OK
+	
+	return ITEM_USE_UNHANDLED
+
 func getActions() -> Array:
 	var theActions:Array = []
 	if(isEquipped()):

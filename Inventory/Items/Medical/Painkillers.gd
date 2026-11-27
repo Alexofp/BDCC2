@@ -13,6 +13,28 @@ func getDescription() -> String:
 func canCombine() -> bool:
 	return true
 
+func getItemActions(_context:ItemUseContext) -> Array[Dictionary]:
+	return [
+		{
+			A_NAME: "Use",
+			A_DESC: "Use the painkillers",
+			A_ACTION: "use",
+			A_DELAY: 2.5,
+			A_DELAY_MESSAGE: "{user.You} {user.youVerb use} painkillers.",
+			A_DELAY_GESTURE: DollGesture.HeadNodHard,
+		},
+	]
+
+func doItemAction(_context:ItemUseContext, _id:String, _action:Dictionary) -> int:
+	if(_id == "use"):
+		var theChar:BaseCharacter = getCharacter()
+		if(theChar):
+			theChar.charState.addPain(-1.0)
+		removeOne()
+		return ITEM_USE_OK
+	
+	return ITEM_USE_UNHANDLED
+
 func getActions() -> Array:
 	var theActions:Array = []
 	theActions.append(itemAction("Use", "Use the painkillers", "use", [], 1.0))

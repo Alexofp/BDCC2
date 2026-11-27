@@ -60,6 +60,24 @@ func canDropItem() -> bool:
 	
 	return super.canDropItem()
 
+func getItemActions(_context:ItemUseContext) -> Array[Dictionary]:
+	return [
+		{
+			A_CAN_DO: canDropItem(),
+			A_NAME: "Open bag",
+			A_DESC: "Get the items",
+			A_ACTION: "open",
+			A_AI_SCORE: 0.01,
+		},
+	]
+
+func doItemAction(_context:ItemUseContext, _id:String, _action:Dictionary) -> int:
+	if(_id == "open"):
+		doOpenForPawn(getPawn())
+		return ITEM_USE_OK
+	
+	return ITEM_USE_UNHANDLED
+
 func getActions() -> Array:
 	var theActions:Array = []
 	if(canDropItem()):

@@ -18,5 +18,9 @@ func doDelayedAction(_context:PawnActionContext) -> bool:
 	var theItem:ItemBase = theInv.findItemByUniqueID(_context.args[0])
 	if(!theItem):
 		return false
-	theItem.doActionFinal(_context.args[1], _context.args[2])
-	return true
+	#theItem.doActionFinal(_context.args[1], _context.args[2])
+	var theActionID:String = _context.args[1]
+	var theStuff:Array = _context.args[2]
+	var theAction:Dictionary = theStuff[0]
+	var theUseContext:ItemUseContext = ItemUseContext.fromNetwork(theStuff[1])
+	return theItem.doItemActionFinal(theUseContext, theActionID, theAction) == theItem.ITEM_USE_OK

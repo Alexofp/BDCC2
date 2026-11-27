@@ -22,6 +22,7 @@ func applyOption(_optionID:String, _value:Variant):
 		plain_bra.visible = !_value
 		plain_bra_pulled_down.visible = _value
 		triggerDollPartFlagsUpdate()
+		triggerAlphaMaskUpdate()
 			
 func applyCharOption(_optionID:String, _value:Variant):
 	updateThicknessBody(_optionID)

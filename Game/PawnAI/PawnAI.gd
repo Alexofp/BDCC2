@@ -289,15 +289,17 @@ func processUseItems(_dt:float):
 	var possibleActions:Array = []
 	var possibleScores:Array[float] = []
 	
+	var theContext:ItemUseContext = ItemUseContext.makeSelf(getPawn())
+	
 	for theItem:ItemBase in theInv.aiCheckedItems:
-		var theActions:Array = theItem.getActionsFinal()
+		var theActions:Array[Dictionary] = theItem.getItemActionsFinal(theContext)
 		
-		for theActionEntry:Array in theActions:
-			if(!theActionEntry[0]):
+		for theActionEntry:Dictionary in theActions:
+			if(theItem.canDoItemActionReason(theContext, theActionEntry) != ItemBase.ITEM_USE_OK):
 				continue
-			var theScore:float = theActionEntry[5] if theActionEntry.size() > 5 else 0.0
-			theScore = theItem.getActionAIScore(pawn, pawn, theActionEntry[3], theActionEntry[4], theScore)
-			if(theScore <= 0.0 || !theItem.canDoItemAction(pawn, pawn, theActionEntry)):
+			var theScore:float = theActionEntry.get(ItemBase.A_AI_SCORE, 0.0)
+			theScore = theItem.getItemActionAIScore(theContext, theActionEntry.get(ItemBase.A_ACTION, ""), theScore, theActionEntry)
+			if(theScore <= 0.0):
 				continue
 			#totalScore += theScore
 			maxScore = maxf(theScore, maxScore)
@@ -312,6 +314,6 @@ func processUseItems(_dt:float):
 		return
 	var thePickedActionAndItemEntry:Array = RNG.pickWeighted(possibleActions, possibleScores)
 	var theItem:ItemBase = thePickedActionAndItemEntry[0]
-	var thePickedActionEntry:Array = thePickedActionAndItemEntry[1]
+	var thePickedActionEntry:Dictionary = thePickedActionAndItemEntry[1]
 	
-	theItem.tryDoActionSelf(thePickedActionEntry[3], thePickedActionEntry[4])
+	theItem.tryDoItemAction(theContext, thePickedActionEntry)

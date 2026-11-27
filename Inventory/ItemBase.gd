@@ -260,7 +260,7 @@ const A_AI_DRESS_UP:int = 11 # bool
 
 const A_SEX_IS_DISPLACE:int = 20 # bool
 const A_SEX_DELAY:int = 21 # float
-const A_SEX_MESSAGE:int = 21 # string
+const A_SEX_MESSAGE:int = 22 # string
 func getItemActions(_context:ItemUseContext) -> Array[Dictionary]:
 	return [
 		
@@ -320,6 +320,20 @@ func tryDoItemAction(_context:ItemUseContext, _action:Dictionary) -> int:
 		return _canStatus
 
 	# Check for the delayed stuff here. Play gesture, etc
+	var theDelay:float = _action.get(A_DELAY, 0.0)
+	if(theDelay > 0.0):
+		var thePawn:CharacterPawn = getPawn()
+		if(!thePawn):
+			return ITEM_USE_IMPOSSIBLE
+		if(thePawn.isDoingSomething() || thePawn.isDoingSex()):
+			return ITEM_USE_BUSY
+		if(!startDelayedDoAction(null, _action.get(A_DELAY_MESSAGE, ""), theDelay, _action.get(A_ACTION, ""), [_action, _context.toNetwork()])):
+			return ITEM_USE_IMPOSSIBLE
+		var theGesture:String = _action.get(A_DELAY_GESTURE, "")
+		if(!theGesture.is_empty()):
+			playGesture(theGesture)
+		return ITEM_USE_OK
+	
 	return doItemActionFinal(_context, _action.get(A_ACTION, ""), _action)
 	
 func doItemActionFinal(_context:ItemUseContext, _id:String, _action:Dictionary) -> int:
@@ -353,6 +367,10 @@ const ITEM_USE_IMPOSSIBLE:int = 2
 const ITEM_USE_UNHANDLED:int = 3
 const ITEM_USE_CANT_WHILE_DEFEATED:int = 4
 const ITEM_BAD_ACTION:int = 5
+const ITEM_USE_BUSY:int = 6
+
+func getItemActionAIScore(_context:ItemUseContext, _actionID:String, _actionScore:float, _action:Dictionary) -> float:
+	return _actionScore
 
 
 
@@ -450,6 +468,16 @@ func doActionFinal(_id:String, _args:Array):
 	else:
 		doAction(_id, _args)
 
+func getDisplaceItemActionsForSex(_context:ItemUseContext) -> Array[Dictionary]:
+	var theActions:Array[Dictionary] = getItemActionsFinal(_context)
+	var result:Array[Dictionary]
+	for theAction:Dictionary in theActions:
+		if(canDoItemActionReason(_context, theAction) != ITEM_USE_OK):
+			continue
+		if(theAction.get(A_SEX_IS_DISPLACE, false)):
+			result.append(theAction)
+	return result
+	
 func getDisplaceActions(_context:Dictionary) -> Array[Dictionary]:
 	return []
 

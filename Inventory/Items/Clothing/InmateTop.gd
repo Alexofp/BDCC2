@@ -63,6 +63,41 @@ func getSexHideTags() -> Dictionary:
 		SexHideTag.CoversBreasts: !pulledUp,
 	}
 
+func getItemActions(_context:ItemUseContext) -> Array[Dictionary]:
+	return [
+		{
+			A_CAN_DO: isEquipped() && !pulledUp,
+			A_NAME: "Pull up",
+			A_DESC: "Pull the top up!",
+			A_ACTION: "pullUp",
+			A_DELAY: 0.5,
+			A_DELAY_MESSAGE: "{user.You} {user.youVerb pull} {user.yourHis} top up.",
+			A_DELAY_GESTURE: "DisplaceTop",
+			
+			A_SEX_IS_DISPLACE: true,
+			A_SEX_MESSAGE: "{user.You} {user.youVerb pull} up {target.your} top!",
+			A_SEX_DELAY: 0.3,
+		},
+		{
+			A_CAN_DO: isEquipped() && pulledUp,
+			A_NAME: "Pull down",
+			A_DESC: "Pull the top down!",
+			A_ACTION: "pullDown",
+			A_DELAY: 0.5,
+			A_DELAY_MESSAGE: "{user.You} {user.youVerb pull} {user.yourHis} top down.",
+			A_DELAY_GESTURE: "DisplaceTopUndo",
+		},
+	]
+
+func doItemAction(_context:ItemUseContext, _id:String, _action:Dictionary) -> int:
+	if(_id == "pullDown"):
+		setOptionValue("pulledUp", false)
+		return ITEM_USE_OK
+	if(_id == "pullUp"):
+		setOptionValue("pulledUp", true)
+		return ITEM_USE_OK
+	return ITEM_USE_UNHANDLED
+
 func getActions() -> Array:
 	var theActions:Array = []
 	if(isEquipped()):

@@ -40,6 +40,19 @@ static func makeSelf(_user:CharacterPawn) -> ItemUseContext:
 	_user.itemUseContextSelf = theNewCotext
 	return theNewCotext
 
+static func makeSex(_sexEngine:SexEngine, _user:SexParticipantInfo, _target:SexParticipantInfo):
+	var theNewCotext:ItemUseContext
+	if(!_sexEngine.cachedItemUseContext):
+		theNewCotext = ItemUseContext.new()
+		theNewCotext.sexEngine = _sexEngine
+		theNewCotext.type = TYPE_SEX_ENGINE
+		_sexEngine.cachedItemUseContext = theNewCotext
+	else:
+		theNewCotext = _sexEngine.cachedItemUseContext
+	theNewCotext.user = _user.getPawn()
+	theNewCotext.target = _target.getPawn()
+	return theNewCotext
+
 func getTargetPawn() -> CharacterPawn:
 	if(!target || !(target is CharacterPawn)):
 		return null

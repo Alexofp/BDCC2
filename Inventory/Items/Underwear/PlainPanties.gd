@@ -38,6 +38,41 @@ func getOptions() -> Dictionary:
 		},
 	}
 
+func getItemActions(_context:ItemUseContext) -> Array[Dictionary]:
+	return [
+		{
+			A_CAN_DO: isEquipped() && !shifted,
+			A_NAME: "Shift aside",
+			A_DESC: "Shift the panties aside!",
+			A_ACTION: "shiftAside",
+			A_DELAY: 0.5,
+			A_DELAY_MESSAGE: "{user.You} {user.youVerb shift} {user.yourHis} panties to the side.",
+			A_DELAY_GESTURE: "DisplacePanties",
+			
+			A_SEX_IS_DISPLACE: true,
+			A_SEX_MESSAGE: "{user.You} {user.youVerb shift} aside {target.your} panties!",
+			A_SEX_DELAY: 0.3,
+		},
+		{
+			A_CAN_DO: isEquipped() && shifted,
+			A_NAME: "Shift back",
+			A_DESC: "Shift the panties back!",
+			A_ACTION: "shiftBack",
+			A_DELAY: 0.5,
+			A_DELAY_MESSAGE: "{user.You} {user.youVerb restore} {user.yourHis} panties.",
+			A_DELAY_GESTURE: "DisplacePantiesUndo",
+		},
+	]
+
+func doItemAction(_context:ItemUseContext, _id:String, _action:Dictionary) -> int:
+	if(_id == "shiftAside"):
+		setOptionValue("shifted", true)
+		return ITEM_USE_OK
+	if(_id == "shiftBack"):
+		setOptionValue("shifted", false)
+		return ITEM_USE_OK
+	return ITEM_USE_UNHANDLED
+
 func getActions() -> Array:
 	var theActions:Array = []
 	if(isEquipped()):

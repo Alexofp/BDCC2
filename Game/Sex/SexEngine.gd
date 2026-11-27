@@ -112,6 +112,8 @@ const JUST_SKIP_QUEUE_TYPES = [
 
 var autoEquipAfterEndItems:Dictionary[String, Array] = {} #charID = [slot, unique item id]
 
+var cachedItemUseContext:ItemUseContext
+
 #TODO: Finish this
 func saveData() -> Dictionary:
 	var sexActivityData = null

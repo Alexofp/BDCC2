@@ -80,6 +80,10 @@ func getItemActions(_context:ItemUseContext) -> Array[Dictionary]:
 			A_DELAY: 0.5,
 			A_DELAY_MESSAGE: "{user.You} {user.youVerb pull} down {user.yourHis} shorts.",
 			A_DELAY_GESTURE: "DisplaceShorts",
+			
+			A_SEX_IS_DISPLACE: true,
+			A_SEX_MESSAGE: "{user.You} {user.youVerb pull} down {target.your} shorts!",
+			A_SEX_DELAY: 0.3,
 		},
 		{
 			A_CAN_DO: isEquipped() && pulledDown,
