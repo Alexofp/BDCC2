@@ -85,17 +85,8 @@ func updateInventoryListSelected():
 	
 	smart_button_grid.clearButtons()
 	if(selectedUID >= 0):
-		#var theItem:ItemBase = inventory.findItemByUniqueID(selectedUID)
 		if(!theItem):
 			return
-		#var theActions:Array = theItem.getActionsFinal()
-		#for theActionEntry:Array in theActions:
-		#	var theReasonCant:String = theItem.canDoItemActionOrGetReason(thePawn, thePawn, theActionEntry)
-		#	if(theReasonCant.is_empty()):
-		#		smart_button_grid.addButton(SmartGridButtonEntry.make(theActionEntry[1], theActionEntry[3], theActionEntry[4]))
-		#	else:
-		#		# Show the description?
-		#		smart_button_grid.addButton(SmartGridButtonEntry.makeDisabled(theActionEntry[1]))
 		var theContext:ItemUseContext = ItemUseContext.makeSelf(thePawn)
 		var theActions:Array[Dictionary] = theItem.getItemActionsFinal(theContext)
 		var _i:int = -1
@@ -166,4 +157,3 @@ func _on_smart_button_grid_on_button_pressed(_buttonEntry: SmartGridButtonEntry)
 		GM.inventoryRegistry.askDoItemActionByIndex(ItemUseContext.makeSelf(inventory.getCharacter().getPawn()), theItem, _buttonEntry.actionArgs[0], _buttonEntry.actionArgs[1])
 	else:
 		Log.error("Unknown inv action: "+str(_buttonEntry.actionID))
-	#GM.inventoryRegistry.askDoActionOnItem(theItem, _buttonEntry.actionID, _buttonEntry.actionArgs)

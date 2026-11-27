@@ -61,15 +61,6 @@ func getSexHideTags() -> Dictionary:
 		SexHideTag.CoversAnus: !pulledDown,
 	}
 
-func getActions() -> Array:
-	var theActions:Array = []
-	if(isEquipped()):
-		if(!pulledDown):
-			theActions.append(itemAction("Pull down", "Pull the shorts down!", "pullDown"))
-		else:
-			theActions.append(itemAction("Pull up", "Pull the shorts up!", "pullUp"))
-	return theActions
-
 func getItemActions(_context:ItemUseContext) -> Array[Dictionary]:
 	return [
 		{
@@ -105,50 +96,6 @@ func doItemAction(_context:ItemUseContext, _id:String, _action:Dictionary) -> in
 		return ITEM_USE_OK
 	
 	return ITEM_USE_UNHANDLED
-
-func tryDoActionSelf(_id:String, _args:Array):
-	if(_id == "pullDown"):
-		startDelayedDoActionGesture("DisplaceShorts", 0.5, _id, _args, "{user.You} {user.youVerb pull} down {user.yourHis} shorts.")
-		return
-	if(_id == "pullUp"):
-		startDelayedDoActionGesture("DisplaceShortsUndo", 0.5, _id, _args, "{user.You} {user.youVerb pull} up {user.yourHis} shorts.")
-		return
-	
-	doActionFinal(_id, _args)
-
-func doAction(_id:String, _args:Array):
-	if(_id == "pullDown"):
-		setOptionValue("pulledDown", true)
-	if(_id == "pullUp"):
-		setOptionValue("pulledDown", false)
-
-func getDisplaceActions(_context:Dictionary) -> Array[Dictionary]:
-	var result:Array[Dictionary]= []
-	if(!pulledDown):
-		result.append({
-			name = "Pull down",
-			desc = "Pull the shorts down.",
-			action = "pullDown",
-			args = [],
-			score = 1.0,
-			message = "{user.You} {user.youVerb pull} down {target.your} shorts!",
-			delay = 0.5,
-		})
-	return result
-
-func getUnDisplaceActions(_context:Dictionary) -> Array[Dictionary]:
-	var result:Array[Dictionary]= []
-	if(!pulledDown):
-		result.append({
-			name = "Pull up",
-			desc = "Pull the shorts up.",
-			action = "pullUp",
-			args = [],
-			score = 1.0,
-			message = "{user.You} {user.youVerb pull} up {target.your} shorts!",
-			delay = 0.5,
-		})
-	return result
 
 func resetEquippedState():
 	if(pulledDown):

@@ -73,45 +73,6 @@ func doItemAction(_context:ItemUseContext, _id:String, _action:Dictionary) -> in
 		return ITEM_USE_OK
 	return ITEM_USE_UNHANDLED
 
-func getActions() -> Array:
-	var theActions:Array = []
-	if(isEquipped()):
-		if(!shifted):
-			theActions.append(itemAction("Shift aside", "Shift the panties aside!", "shiftAside"))
-		else:
-			theActions.append(itemAction("Shift back", "Shift the panties back!", "shiftBack"))
-	return theActions
-
-func tryDoActionSelf(_id:String, _args:Array):
-	if(_id == "shiftAside"):
-		startDelayedDoActionGesture("DisplacePanties", 0.5, _id, _args, "{user.You} {user.youVerb shift} {user.yourHis} panties to the side.")
-		return
-	if(_id == "shiftBack"):
-		startDelayedDoActionGesture("DisplacePantiesUndo", 0.5, _id, _args, "{user.You} {user.youVerb restore} {user.yourHis} panties.")
-		return
-	
-	doActionFinal(_id, _args)
-
-func doAction(_id:String, _args:Array):
-	if(_id == "shiftAside"):
-		setOptionValue("shifted", true)
-	if(_id == "shiftBack"):
-		setOptionValue("shifted", false)
-
-func getDisplaceActions(_context:Dictionary) -> Array[Dictionary]:
-	var result:Array[Dictionary]= []
-	if(!shifted):
-		result.append({
-			name = "Shift aside",
-			desc = "Shift the panties aside.",
-			action = "shiftAside",
-			args = [],
-			score = 1.0,
-			message = "{user.You} {user.youVerb shift} aside {target.your} panties!",
-			delay = 0.5,
-		})
-	return result
-
 func resetEquippedState():
 	if(shifted):
 		setOptionValue("shifted", false)

@@ -208,26 +208,6 @@ func askDoItemActionByIndex_SERVERRPC(_invUID:int, _itemUID:int, _actionIndex:in
 		return
 	theItem.tryDoitemActionByIndex(theContext, _actionIndex, _actionID)
 	
-# Remove when can
-func askDoActionOnItem(_item:ItemBase, _id:String, _args:Array = []):
-	if(Network.isServer()):
-		#_item.tryDoActionSelf(_id, _args)
-		_item.doActionByActionIDAndArgsOnSelf(_id, _args)
-	else:
-		askDoActionOnItem_SERVERRPC.rpc_id(1, _item.getInventory().uniqueID, _item.uniqueID, _id, _args)
-
-@rpc("any_peer", "call_remote", "reliable")
-func askDoActionOnItem_SERVERRPC(_invUID:int, _itemUID:int, _id:String, _args:Array):
-	var theInv := findInventory(_invUID)
-	if(!theInv):
-		return
-	#Multiplayer: Check on server (here) if this inventory belongs to the client
-	
-	var theItem := theInv.findItemByUniqueID(_itemUID)
-	if(!theItem):
-		return
-	theItem.doActionByActionIDAndArgsOnSelf(_id, _args)
-
 func askTest(_inventory:Inventory):
 	if(Network.isServer()):
 		askTest_SERVERRPC(_inventory.uniqueID)

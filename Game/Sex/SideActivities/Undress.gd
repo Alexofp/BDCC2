@@ -43,7 +43,6 @@ func getStartActions(_sexEngine:SexEngine, _info:SexParticipantInfo, _target:Sex
 				ItemBase.A_SEX_DELAY: 0.3,
 			}, slot=invSlot}))
 		
-		#var displaceActions := theItem.getDisplaceActions(theContext)
 		var displaceActions := theItem.getDisplaceItemActionsForSex(ItemUseContext.makeSex(_sexEngine, _info, _target))
 		for actionEntry:Dictionary in displaceActions:
 			var actionName:String = actionEntry.get(ItemBase.A_NAME)#actionEntry["name"]
@@ -85,11 +84,7 @@ func start_event(_event:SexEvent):
 	doHitAnimationRandom(ROLE_TARGET, 0.5)
 	
 	if(theItem):
-		#if(actionID == "BASE_unequip"):
-		#	if(theItem.shouldAutoEquipAfterSex()):
-		#		addAutoEquipAfterEnd(ROLE_TARGET, invSlot, theItem.uniqueID)
 		theItem.doItemActionFinal(ItemUseContext.makeSex(getSexEngine(), getRoleInfo(ROLE_USER), getRoleInfo(ROLE_TARGET)), actionID, theActionEntry)
-		#theItem.doDisplaceAction(actionID, actionArgs, getContext())
 		if(theItem && !theItem.isEquipped()):
 			if(getSexEngine().isItemTemporary(theItem)):
 				theItem.removeSelf()

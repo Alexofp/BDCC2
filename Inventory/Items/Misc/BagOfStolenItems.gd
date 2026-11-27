@@ -78,16 +78,6 @@ func doItemAction(_context:ItemUseContext, _id:String, _action:Dictionary) -> in
 	
 	return ITEM_USE_UNHANDLED
 
-func getActions() -> Array:
-	var theActions:Array = []
-	if(canDropItem()):
-		theActions.append(itemAction("Open bag", "Get the items", "open", [], 0.01))
-	return theActions
-
-func doAction(_id:String, _args:Array):
-	if(_id == "open"):
-		doOpenForPawn(getPawn())
-
 func doOpenForPawn(_pawn:CharacterPawn):
 	var theOwnerPawn:CharacterPawn = GM.main.pawn_registry.getPawn(ownerID)
 	

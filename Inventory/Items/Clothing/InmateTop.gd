@@ -98,48 +98,6 @@ func doItemAction(_context:ItemUseContext, _id:String, _action:Dictionary) -> in
 		return ITEM_USE_OK
 	return ITEM_USE_UNHANDLED
 
-func getActions() -> Array:
-	var theActions:Array = []
-	if(isEquipped()):
-		if(pulledUp):
-			theActions.append(itemAction("Pull down", "Pull the top down!", "pullDown"))
-		else:
-			theActions.append(itemAction("Pull up", "Pull the top up!", "pullUp"))
-	return theActions
-
-func tryDoActionSelf(_id:String, _args:Array):
-	if(_id == "pullUp"):
-		startDelayedDoActionGesture("DisplaceTop", 0.5, _id, _args, "{user.You} {user.youVerb pull} {user.yourHis} top up.")
-		return
-	if(_id == "pullDown"):
-		startDelayedDoActionGesture("DisplaceTopUndo", 0.5, _id, _args, "{user.You} {user.youVerb pull} {user.yourHis} top down.")
-		return
-	
-	doActionFinal(_id, _args)
-
-func doAction(_id:String, _args:Array):
-	if(_id == "pullDown"):
-		setOptionValue("pulledUp", false)
-	if(_id == "pullUp"):
-		setOptionValue("pulledUp", true)
-
-func getDisplaceActions(_context:Dictionary) -> Array[Dictionary]:
-	var result:Array[Dictionary]= []
-	if(!pulledUp):
-		result.append({
-			name = "Pull up",
-			desc = "Pull the top up.",
-			action = "pullUp",
-			args = [],
-			score = 1.0,
-			message = "{user.You} {user.youVerb pull} up {target.your} top!",
-			delay = 0.5,
-		})
-	return result
-
-#func getSexEngineActions(_sexEngine:SexEngine, _info:SexParticipantInfo, _target:SexParticipantInfo) -> Array[SexAction]:
-#	SexAction
-
 func resetEquippedState():
 	if(pulledUp):
 		setOptionValue("pulledUp", false)

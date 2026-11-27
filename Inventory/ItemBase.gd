@@ -233,16 +233,6 @@ func equipSelf() -> bool:
 	return getInventory().equipItemFreeSlot(self)
 
 const ACTIONFLAG_ALLOW_WHEN_DEFEATED:int = 1
-func itemAction(_name:String, _desc:String, _actionID:String, _args:Array = [], _aiScore:float = 0.0, _flags:int = 0) -> Array:
-	return [true, _name, _desc, _actionID, _args, _aiScore, _flags]
-
-func itemActionDisabled(_name:String, _desc:String) -> Array:
-	return [false, _name, _desc]
-
-func getActions() -> Array:
-	return []
-
-
 
 
 const A_NAME:int = 0 # string
@@ -254,6 +244,7 @@ const A_DELAY_MESSAGE:int = 5 # string
 const A_DELAY_GESTURE:int = 6 # string
 const A_CAN_DO:int = 7 # bool
 const A_DISABLED:int = 8 # bool
+const A_FLAGS:int = 9
 
 const A_AI_SCORE:int = 10 # float
 const A_AI_DRESS_UP:int = 11 # bool
@@ -309,6 +300,10 @@ func canSeeItemAction(_context:ItemUseContext, _action:Dictionary) -> bool:
 func canDoItemActionReason(_context:ItemUseContext, _action:Dictionary) -> int:
 	var _canDo:bool = _action.get(A_CAN_DO, true)
 	var _isDisabled:bool = _action.get(A_DISABLED, false)
+	
+	var theFlags:int = _action.get(A_FLAGS, 0)
+	if(!(theFlags & ACTIONFLAG_ALLOW_WHEN_DEFEATED) && (_context.user.isDefeated() || _context.user.isCollapsed())):
+		return ITEM_USE_IMPOSSIBLE
 	
 	if(!_canDo || _isDisabled):
 		return ITEM_USE_IMPOSSIBLE
@@ -372,101 +367,10 @@ const ITEM_USE_BUSY:int = 6
 func getItemActionAIScore(_context:ItemUseContext, _actionID:String, _actionScore:float, _action:Dictionary) -> float:
 	return _actionScore
 
-
-
-
-func getActionAIScore(_user:CharacterPawn, _target:Node, _id:String, _args:Array, _actionScore:float) -> float:
-	return _actionScore
-
-func canDoItemActionOrGetReason(_user:CharacterPawn, _target:Node, _action:Array) -> String:
-	if(!_action[0]):
-		return _action[2]
-	var theFlags:int = _action[6] if _action.size() > 6 else 0
-	if(_user && !(theFlags & ACTIONFLAG_ALLOW_WHEN_DEFEATED) && (_user.isDefeated() || _user.isCollapsed())):
-		return "Can't do this while defeated."
-	
-	return ""
-
-func canDoItemAction(_user:CharacterPawn, _target:Node, _action:Array) -> bool:
-	if(!_action[0]):
-		return false
-	return canDoItemActionOrGetReason(_user, _target, _action).is_empty()
-
-#Runs on server
-func tryDoActionSelf(_id:String, _args:Array):
-	doActionFinal(_id, _args)
-
-#Runs on server
-func doAction(_id:String, _args:Array):
-	pass
-
 func canDropItem() -> bool:
 	if(isEquipped()):
 		return false
 	return true
-
-# Does some extra checks
-func doActionByActionIDAndArgs(_user:CharacterPawn, _target:Node, _id:String, _args:Array) -> bool:
-	var theEntry:Array = findActionEntryByActionIDAndArgs(_id, _args)
-	if(theEntry.is_empty()):
-		return false
-	if(!canDoItemAction(_user, _target, theEntry)):
-		return false
-	tryDoActionSelf(theEntry[3], theEntry[4])
-	return true
-
-func doActionByActionIDAndArgsOnSelf(_id:String, _args:Array) -> bool:
-	var thePawn:CharacterPawn = getPawn()
-	if(!thePawn):
-		return false
-	return doActionByActionIDAndArgs(thePawn, thePawn, _id, _args)
-
-func findActionEntryByActionIDAndArgs(_id:String, _args:Array) -> Array:
-	var theActions :Array = getActionsFinal()
-	for theEntry:Array in theActions:
-		if(theEntry[3] == _id && theEntry[4] == _args):
-			return theEntry
-	return []
-
-func getActionsFinal() -> Array:
-	var theActions:Array = []
-	
-	if(isEquipable()):
-		if(!isEquipped()):
-			if(canBeEquippedToAnySlot()):
-				theActions.append(itemAction("Equip", "Put the item on", "equip"))
-			else:
-				theActions.append(itemActionDisabled("Equip", "You already have something equipped in this slot"))
-		else:
-			theActions.append(itemAction("Unequip", "Take the item off", "unequip"))
-			
-	
-	if(canDropItem()):
-		theActions.append(itemAction("Drop", "Drop the item!", "drop"))
-	
-	theActions.append_array(getActions())
-	
-	return theActions
-
-#Runs on server
-func doActionFinal(_id:String, _args:Array):
-	if(_id == "equip"):
-		equipSelf()
-	elif(_id == "unequip"):
-		unequipSelf()
-	elif(_id == "drop"):
-		if(!getInventory()):
-			removeSelf()
-			return
-		var theChar := getInventory().getChar()
-		removeSelf()
-		if(theChar):
-			var theCharID:String = theChar.getID()
-			var thePawn:CharacterPawn = GM.pawnRegistry.getPawn(theCharID)
-			if(thePawn):
-				GM.inventoryRegistry.spawnItem(thePawn.global_position, self)
-	else:
-		doAction(_id, _args)
 
 func getDisplaceItemActionsForSex(_context:ItemUseContext) -> Array[Dictionary]:
 	var theActions:Array[Dictionary] = getItemActionsFinal(_context)
@@ -478,16 +382,6 @@ func getDisplaceItemActionsForSex(_context:ItemUseContext) -> Array[Dictionary]:
 			result.append(theAction)
 	return result
 	
-func getDisplaceActions(_context:Dictionary) -> Array[Dictionary]:
-	return []
-
-func getUnDisplaceActions(_context:Dictionary) -> Array[Dictionary]:
-	return []
-
-# Used in sex engine
-func doDisplaceAction(_id:String, _args:Array, _context:Dictionary):
-	doActionFinal(_id, _args)
-
 func canUnequipInSex(_context:Dictionary) -> bool:
 	if(!isEquipable()):
 		return false
