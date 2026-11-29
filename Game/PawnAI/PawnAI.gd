@@ -281,7 +281,7 @@ func onAction(_action:PawnActionBase, _context:PawnActionContext):
 
 func processUseItems(_dt:float):
 	var theInv:Inventory = pawn.getInventory()
-	if(!theInv || theInv.aiCheckedItems.is_empty() || pawn.isDoingSomething()):
+	if(!theInv || theInv.aiCheckedItems.is_empty() || pawn.isDoingSomething() || pawn.isDoingSex()):
 		return
 	
 	#var totalScore:float = 0.0

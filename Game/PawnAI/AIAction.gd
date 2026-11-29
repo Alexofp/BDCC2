@@ -138,3 +138,9 @@ static func annoyedAt(_pawn:CharacterPawn) -> AIAction2Base:
 	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/Annoyed.gd").new()
 	theAction.targetPawnID = _pawn.getID()
 	return theAction
+
+static func useItemSelf(_item:ItemBase, _action:Dictionary) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/UseItemSelf.gd").new()
+	theAction.itemUID = _item.uniqueID
+	theAction.itemAction = _action
+	return theAction

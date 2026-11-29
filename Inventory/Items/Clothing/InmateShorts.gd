@@ -4,6 +4,7 @@ var color1:Color = Color("262626")
 var color2:Color = Color("521e00")
 var color3:Color = Color("ff6600")
 var pulledDown:bool = false
+var uniformType:int = CharacterType.InmateGeneral
 
 func saveData() -> Dictionary:
 	var _data:Dictionary = super.saveData()
@@ -11,6 +12,7 @@ func saveData() -> Dictionary:
 	_data["c2"] = color2
 	_data["c3"] = color3
 	_data["pd"] = pulledDown
+	_data["ut"] = uniformType
 	return _data
 
 func loadData(_data:Dictionary):
@@ -19,6 +21,7 @@ func loadData(_data:Dictionary):
 	color2 = SAVE.loadColor(_data, "c2", Color("521e00"))
 	color3 = SAVE.loadColor(_data, "c3", Color("ff6600"))
 	pulledDown = SAVE.loadBool(_data, "pd")
+	uniformType = SAVE.loadInt(_data, "ut", CharacterType.InmateGeneral)
 
 func _init():
 	id = "InmateShorts"
@@ -84,6 +87,8 @@ func getItemActions(_context:ItemUseContext) -> Array[Dictionary]:
 			A_DELAY: 0.5,
 			A_DELAY_MESSAGE: "{user.You} {user.youVerb pull} up {user.yourHis} shorts.",
 			A_DELAY_GESTURE: "DisplaceShortsUndo",
+			
+			A_AI_DRESS_UP: true,
 		},
 	]
 
@@ -119,6 +124,13 @@ func getItemValues() -> Array[ItemValue]:
 		ItemValue.itemValueTagBased(ItemValueTag.InmateClothing, 1.0),
 	]
 
+func getWearValues() -> Array[ItemValue]:
+	return [
+		ItemValue.baseValue(0.1),
+		ItemValue.itemValueCharacterTypeBased(uniformType, 1.0),
+	]
+
 func recolorForCharacterType(_type:CharacterTypeBase):
 	color2 = _type.colorMain.darkened(0.77)
 	color3 = _type.colorMain
+	uniformType = _type.id

@@ -2,6 +2,15 @@ extends AIAction2Base
 
 var timerTotal:float = 3.0
 
+func saveData() -> Dictionary:
+	var theData:Dictionary = super.saveData()
+	theData["tt"] = timerTotal
+	return theData
+
+func loadData(_data:Dictionary):
+	super.loadData(_data)
+	timerTotal = SAVE.loadFloat(_data, "tt", 3.0)
+
 func _init() -> void:
 	id = "Wait"
 

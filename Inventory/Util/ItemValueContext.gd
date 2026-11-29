@@ -2,6 +2,7 @@ extends RefCounted
 class_name ItemValueContext
 
 const Gift:int = 0
+const Wear:int = 1
 
 var target:BaseCharacter
 var gifter:BaseCharacter

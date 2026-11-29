@@ -429,6 +429,14 @@ func findStolenItemBagsOf(_otherCharID:String) -> Array[ItemBase]:
 			result.append(theItem)
 	return result
 
+func findStoredItemsForSlot(_invSlot:int) -> Array[ItemBase]:
+	var result:Array[ItemBase]
+	for theItem:ItemBase in items:
+		if(theItem.getSlot() != _invSlot):
+			continue
+		result.append(theItem)
+	return result
+
 func saveNetworkData() -> Bins:
 	var ar:Array = [
 		Bins.I32, uniqueID,

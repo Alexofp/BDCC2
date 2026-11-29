@@ -47,3 +47,29 @@ static func itemValueTagBased(_tag:int, _mod:float = 1.0) -> ItemValueTagBased:
 	theV.tag = _tag
 	theV.mod = _mod
 	return theV
+
+class ItemValueCharacterTypeBased extends ItemValue:
+	var characterType:int
+	var mod:float = 1.0
+	func calcValueFor(_ctx:ItemValueContext) -> float:
+		if(_ctx.target.getCharTypeID() == characterType):
+			return mod
+		return 0.0
+static func itemValueCharacterTypeBased(_charType:int, _mod:float = 1.0) -> ItemValueCharacterTypeBased:
+	var theV := ItemValueCharacterTypeBased.new()
+	theV.characterType = _charType
+	theV.mod = _mod
+	return theV
+
+class ItemValueGenderBased extends ItemValue:
+	var gender:int
+	var mod:float = 1.0
+	func calcValueFor(_ctx:ItemValueContext) -> float:
+		if(_ctx.target.getGenderProfile().getGender() == gender):
+			return mod
+		return 0.0
+static func itemValueGenderBased(_gender:int, _mod:float = 1.0) -> ItemValueGenderBased:
+	var theV := ItemValueGenderBased.new()
+	theV.gender = _gender
+	theV.mod = _mod
+	return theV

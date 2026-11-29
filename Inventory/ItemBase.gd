@@ -248,6 +248,8 @@ const A_FLAGS:int = 9
 
 const A_AI_SCORE:int = 10 # float
 const A_AI_DRESS_UP:int = 11 # bool
+const A_AI_EQUIP:int = 12 # bool
+const A_AI_UNEQUIP:int = 13 # bool
 
 const A_SEX_IS_DISPLACE:int = 20 # bool
 const A_SEX_DELAY:int = 21 # float
@@ -267,12 +269,14 @@ func getItemActionsFinal(_context:ItemUseContext) -> Array[Dictionary]:
 				A_NAME: "Equip",
 				A_DESC: "Put the item on",
 				A_ACTION: "BASE_equip",
+				A_AI_EQUIP: true,
 			},
 			{
 				A_CAN_DO: isEquipped(),
 				A_NAME: "Unequip",
 				A_DESC: "Take the item off",
 				A_ACTION: "BASE_unequip",
+				A_AI_UNEQUIP: true,
 			},
 		])
 	theActions.append({
@@ -372,15 +376,21 @@ func canDropItem() -> bool:
 		return false
 	return true
 
-func getDisplaceItemActionsForSex(_context:ItemUseContext) -> Array[Dictionary]:
+func getItemActionsWithField(_context:ItemUseContext, _fieldId:int) -> Array[Dictionary]:
 	var theActions:Array[Dictionary] = getItemActionsFinal(_context)
 	var result:Array[Dictionary]
 	for theAction:Dictionary in theActions:
 		if(canDoItemActionReason(_context, theAction) != ITEM_USE_OK):
 			continue
-		if(theAction.get(A_SEX_IS_DISPLACE, false)):
+		if(theAction.get(_fieldId, false)):
 			result.append(theAction)
 	return result
+
+func getDisplaceItemActionsForSex(_context:ItemUseContext) -> Array[Dictionary]:
+	return getItemActionsWithField(_context, A_SEX_IS_DISPLACE)
+
+func getDressUpItemActions(_context:ItemUseContext) -> Array[Dictionary]:
+	return getItemActionsWithField(_context, A_AI_DRESS_UP)
 	
 func canUnequipInSex(_context:Dictionary) -> bool:
 	if(!isEquipable()):
@@ -543,6 +553,24 @@ func getSellPrice() -> int:
 # All of these used for the GiveGift social interaction
 func getItemValues() -> Array[ItemValue]:
 	return []
+
+func getWearValues() -> Array[ItemValue]:
+	return []
+
+func getWearValueFor(_pawn:CharacterPawn) -> float:
+	return getWearValueForChar(_pawn.getCharacter())
+	
+func getWearValueForChar(_char:BaseCharacter) -> float:
+	if(!_char):
+		return 0.0
+	var theValues:Array[ItemValue] = getWearValues()
+	var theCtx:ItemValueContext = ItemValueContext.make(_char, _char, ItemValueContext.Wear)
+	var theValue:float = 0.0
+	for theItemValue:ItemValue in theValues:
+		theValue += theItemValue.calcValueFor(theCtx)
+	for theItemValue:ItemValue in theValues:
+		theValue = theItemValue.calcValueForFinal(theValue, theCtx)
+	return theValue
 
 # If gift is meh = 30% effect
 # If gift is good = 100% effect

@@ -61,6 +61,8 @@ func getItemActions(_context:ItemUseContext) -> Array[Dictionary]:
 			A_DELAY: 0.5,
 			A_DELAY_MESSAGE: "{user.You} {user.youVerb restore} {user.yourHis} bra.",
 			A_DELAY_GESTURE: "DisplaceBraUndo",
+			
+			A_AI_DRESS_UP: true,
 		},
 	]
 
@@ -97,4 +99,9 @@ func getItemValues() -> Array[ItemValue]:
 	return [
 		ItemValue.baseValue(0.5),
 		ItemValue.itemValueTagBased(ItemValueTag.Underwear, 1.0),
+	]
+
+func getWearValues() -> Array[ItemValue]:
+	return [
+		ItemValue.itemValueGenderBased(Gender.Female, 1.0),
 	]

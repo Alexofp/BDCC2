@@ -45,3 +45,12 @@ func getItemActionAIScore(_context:ItemUseContext, _actionID:String, _actionScor
 
 func getStealChance() -> float:
 	return 0.8
+
+func getBuyPrice() -> int:
+	return 4
+
+func getItemValues() -> Array[ItemValue]:
+	return [
+		ItemValue.baseValue(0.6),
+		ItemValue.itemValueTagBased(ItemValueTag.MedsHelpful, 1.0),
+	]
