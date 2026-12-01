@@ -10,6 +10,7 @@ var GB:GameBalance = GameBalance.new()
 @onready var sandbox_menu: PanelContainer = %SandboxMenu
 @onready var interact_menu: Control = %InteractMenu
 @onready var world: World = %World
+@onready var prop_ui_system: PropUISystem = %PropUISystem
 
 var welcomeUI:Control
 var character_creator:Node

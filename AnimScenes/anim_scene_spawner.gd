@@ -40,7 +40,11 @@ func spawn() -> AnimSceneBase:
 	spawnedScene.onPawnSwitch.connect(onSpawnedScenePawnSwitch)
 	spawnedScene.onAnimEvent.connect(onSpawnedSceneAnimEvent)
 	spawnedScene.onAnimPlay.connect(onSpawnSceneAnimPlay)
+	var theName:String = newScene.name
 	add_child(newScene, true)
+	if(newScene.name != theName):
+		Log.Printerr("BAD NAME ASSIGNED ON SPAWN: "+newScene.name+"   SHOULD BE: "+theName)
+	#print(newScene, "   ",newScene.get_path())
 	onSpawned.emit()
 	onSpawnedChanged.emit(true)
 	if(Network.isServerNotSingleplayer()):
@@ -82,6 +86,7 @@ func unsitToStandSpot(_theID:String, _marker:Node3D) -> bool:
 func despawn():
 	if(!isSpawned()):
 		return
+	spawnedScene.name += "_TO_DELETE"
 	spawnedScene.queue_free()
 	spawnedScene = null
 	onDespawned.emit()

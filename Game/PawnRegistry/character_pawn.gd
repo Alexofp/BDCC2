@@ -675,6 +675,7 @@ func hearAdvanced(otherPawn:CharacterPawn, stuff:Array, _sayDist:float = -1.0):
 func sendToChat(rawText:String, _color:Color = Color.WHITE):
 	if(isControlledByUs()):
 		GameChat.addChat(rawText, _color)
+		return
 	if(!Network.isServer() || !isControlledByAnyPlayer()):
 		return
 	var thePlayer:NetworkPlayerInfo = Network.getPlayerInfoControllingCharID(getID())
@@ -2073,3 +2074,22 @@ func doLootEntry(_thief:CharacterPawn, _entry:Array) -> bool:
 	
 	theBag.items.addItem(theStolenItem)
 	return true
+
+func setPropUI(_propUI:PropUI):
+	GM.main.prop_ui_system.setPropForPawn(self, _propUI)
+
+func clearPropUI():
+	GM.main.prop_ui_system.setPropForPawn(self, null)
+
+func hasPropUI() -> bool:
+	return GM.main.prop_ui_system.pawnToProp.has(self)
+
+func getPropUI() -> PropUI:
+	return GM.main.prop_ui_system.getPropForPawn(self)
+
+## Only call inside rpc functions!
+func isControlledByRPCSender() -> bool:
+	var thePlayer:NetworkPlayerInfo = Network.getSenderPlayerInfo()
+	if(!thePlayer):
+		return false
+	return Network.getCharIDOfPlayer(thePlayer) == getID()

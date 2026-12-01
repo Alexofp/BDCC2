@@ -100,6 +100,7 @@
 [ext_resource type="Script" uid="uid://cq5k5rd3n07s5" path="res://Game/WorldThings/InmateSpawnPoint.gd" id="118_ju0lk"]
 [ext_resource type="PackedScene" uid="uid://babbli21sq36o" path="res://Mapping/MainHall/MainHallTopFloorBorder6x05x1.tscn" id="118_nl5ak"]
 [ext_resource type="PackedScene" uid="uid://vxkgqyifk3u8" path="res://Mapping/MainHall/MainHallTopFloorTallCorner5x5x8.tscn" id="119_nl5ak"]
+[ext_resource type="PackedScene" uid="uid://1lwatfg8lepg" path="res://Mapping/Special/VendomatTest.tscn" id="120_31ndd"]
 [ext_resource type="PackedScene" uid="uid://vdbs7d21pgkq" path="res://Mapping/MainHall/MainHallTopFloorWallEntrance12x05x15.tscn" id="120_46o6s"]
 [ext_resource type="PackedScene" uid="uid://buuixopq3ai0q" path="res://Mapping/MainHall/MainHallTopFloorWall12x05x15.tscn" id="121_qgi2l"]
 [ext_resource type="PackedScene" uid="uid://df8yokeya6u40" path="res://Mapping/MainHall/MainHallTopFloorWallCorner9x9x15.tscn" id="122_hfet6"]
@@ -4709,3 +4710,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 5, 58)
 script = ExtResource("118_ju0lk")
 canDespawn = false
 metadata/_custom_type_script = "uid://cq5k5rd3n07s5"
+
+[node name="VendomatTest" parent="." unique_id=1440128157 instance=ExtResource("120_31ndd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2000003, 0, -2.4)

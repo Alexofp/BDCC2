@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://b1pqkoi2iuvth"]
+
+[ext_resource type="Script" uid="uid://cjl5tceblg204" path="res://Game/PropUI/UIs/VendomatPropUI.gd" id="1_ogai4"]
+
+[node name="VendomatPropUI" type="PanelContainer" unique_id=2124208080]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -149.0
+offset_top = -107.0
+offset_right = 149.0
+offset_bottom = 107.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ogai4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=100297381]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="VBoxContainer" unique_id=978309677]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+text = "Vendomat"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="VBoxContainer/NameLabel" unique_id=1509637300]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -50.0
+offset_bottom = 31.0
+grow_horizontal = 0
+text = "Close"
+
+[node name="BuyTab" type="VBoxContainer" parent="VBoxContainer" unique_id=955700475]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BuyItemList" type="ItemList" parent="VBoxContainer/BuyTab" unique_id=1350248090]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HaveCreditsLabel" type="Label" parent="VBoxContainer/BuyTab" unique_id=1623803813]
+unique_name_in_owner = true
+layout_mode = 2
+text = "You have X credits"
+
+[node name="BuyButton" type="Button" parent="VBoxContainer/BuyTab" unique_id=1827489696]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Buy"
+
+[connection signal="pressed" from="VBoxContainer/NameLabel/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="item_selected" from="VBoxContainer/BuyTab/BuyItemList" to="." method="_on_buy_item_list_item_selected"]
+[connection signal="pressed" from="VBoxContainer/BuyTab/BuyButton" to="." method="_on_buy_button_pressed"]

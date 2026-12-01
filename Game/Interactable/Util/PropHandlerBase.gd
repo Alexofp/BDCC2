@@ -85,3 +85,49 @@ func createSexStartInfo(_sexType:String, _roles:Dictionary[String, CharacterPawn
 
 func canStartSexOnProp(_pawns:Array[CharacterPawn]) -> bool:
 	return !getSexStartInfo(_pawns).is_empty()
+
+
+
+
+const ACTION_OK:int = PropUI.ACTION_OK
+const ACTION_FAILED:int = PropUI.ACTION_FAILED
+const ACTION_IMPOSSIBLE:int = PropUI.ACTION_IMPOSSIBLE
+const ACTION_UNHANDLED:int = PropUI.ACTION_UNHANDLED
+const ACTION_OK_STOP:int = PropUI.ACTION_OK_STOP
+const ACTION_BAD_ARGS:int = PropUI.ACTION_BAD_ARGS
+func onPropUIStartInteraction(_propUI:PropUI, _user:CharacterPawn, _isPlayer:bool):
+	pass
+
+func onPropUIGlobalEvent(_propUI:PropUI, _eventID:int, _args:Array):
+	pass
+
+func onPropUIDoAction(_propUI:PropUI, _user:CharacterPawn, _actionID:String, _args:Array) -> int:
+	# action id and args come from the client, make sure to check
+	if(_actionID == "close"):
+		#_user.setPropUI(null)
+		#return ACTION_OK
+		return ACTION_OK_STOP
+	return ACTION_UNHANDLED
+
+func getPropUIAIActions(_propUI:PropUI, _user:CharacterPawn) -> Array[Dictionary]:
+	return [
+		{
+			PropUI.A_NAME: "Close",
+			PropUI.A_ACTION: "close",
+			PropUI.A_AI_CLOSE: true,
+		},
+	]
+
+func getArgInt(_args:Array, _index:int, _def:int = 0) -> int:
+	if(_index < 0 || _index >= _args.size()):
+		return _def
+	if(_args[0] is int):
+		return _args[0]
+	return _def
+
+func getArgStr(_args:Array, _index:int, _def:String = "") -> String:
+	if(_index < 0 || _index >= _args.size()):
+		return _def
+	if(_args[0] is String):
+		return _args[0]
+	return _def

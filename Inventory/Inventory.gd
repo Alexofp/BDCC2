@@ -405,7 +405,7 @@ func removeCredits(_am:int):
 	var theCreditsItem:ItemBase = findFirstOf(ItemID.Credit)
 	if(!theCreditsItem):
 		return
-	theCreditsItem.setAmount(theCreditsItem.amount + _am)
+	theCreditsItem.setAmount(theCreditsItem.amount - _am)
 
 func findOrAddStolenItemsBagFor(_otherCharID:String) -> ItemBase:
 	for theItem:ItemBase in items:

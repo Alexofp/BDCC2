@@ -47,6 +47,7 @@ func saveFullNetworkData() -> Bins:
 		Bins.BINS, GM.main.interactionSystem.saveNetworkData(),
 		Bins.BINS, GM.main.coupleAnimsSystem.saveNetworkData(),
 		Bins.BINS, GM.main.action_system.saveNetworkData(),
+		Bins.BINS, GM.main.prop_ui_system.saveNetworkData(),
 	])
 	return data.endSave()
 
@@ -65,6 +66,7 @@ func loadFullNetworkData(_data:Bins):
 	GM.main.interactionSystem.loadNetworkData(_data.readBins())
 	GM.main.coupleAnimsSystem.loadNetworkData(_data.readBins())
 	GM.main.action_system.loadNetworkData(_data.readBins())
+	GM.main.prop_ui_system.loadNetworkData(_data.readBins())
 	_data.endLoad()
 
 func saveFullData() -> Dictionary:
@@ -82,6 +84,7 @@ func saveFullData() -> Dictionary:
 		coupleAnimsSystem = GM.main.coupleAnimsSystem.saveData(),
 		actionSystem = GM.main.action_system.saveData(),
 		leashSystem = GM.main.leash_system.saveData(),
+		prop_ui_system = GM.main.prop_ui_system.saveData(),
 	}
 
 func loadFullData(_data:Dictionary):
@@ -98,6 +101,7 @@ func loadFullData(_data:Dictionary):
 	GM.main.coupleAnimsSystem.loadData(SAVE.loadDict(_data, "coupleAnimsSystem"))
 	GM.main.action_system.loadData(SAVE.loadDict(_data, "actionSystem"))
 	GM.main.leash_system.loadData(SAVE.loadDict(_data, "leashSystem"))
+	GM.main.prop_ui_system.loadData(SAVE.loadDict(_data, "prop_ui_system"))
 
 func registerOnServerCommand(_command:int, _theObj:Object, functionName:String, callType:int, argsList:Array):
 	if(serverCommandObjects.has(_command)):

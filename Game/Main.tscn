@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://xwdye316e34s" path="res://Game/Systems/MemorySystem/TimeManager.gd" id="2_ccwv3"]
 [ext_resource type="PackedScene" uid="uid://gu1fuum5hwy1" path="res://Game/PawnRegistry/sit_manager.tscn" id="2_eg2md"]
 [ext_resource type="PackedScene" uid="uid://8kpekhlctc8m" path="res://Game/World/World.tscn" id="2_qvna0"]
+[ext_resource type="Script" uid="uid://c5clxyqehrr1c" path="res://Game/PropUI/PropUISystem.gd" id="3_8v8om"]
 [ext_resource type="PackedScene" uid="uid://cbj6qe7a5dwkw" path="res://Mapping/Dev/building_platform_8x8.tscn" id="3_b3cwe"]
 [ext_resource type="Script" uid="uid://7gh515vs5ir8" path="res://Game/CharacterRegistry/CharacterRegistry.gd" id="4_eru0w"]
 [ext_resource type="PackedScene" uid="uid://cpjbn16clv6gm" path="res://Game/PawnRegistry/pawn_registry.tscn" id="5_mdl5u"]
@@ -25,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://bkjxbvvqv2tdg" path="res://Game/Util/FreeCamera/FreeCamera.tscn" id="17_eru0w"]
 [ext_resource type="PackedScene" uid="uid://bm38mwknxmqbe" path="res://Game/GameInteractor/Util/wall_checker.tscn" id="21_wo11f"]
 [ext_resource type="PackedScene" uid="uid://ybhokjr3v2i0" path="res://Game/UI/InteractionUI/InteractionUI.tscn" id="23_4d5b2"]
+[ext_resource type="PackedScene" uid="uid://4ciynpf3p2tl" path="res://Game/PropUI/PropUIWatcher.tscn" id="23_vpdl3"]
 [ext_resource type="PackedScene" uid="uid://cpwokxekng42g" path="res://Sounds/SoundscapeSystem/SoundscapeSystem.tscn" id="24_ijkwl"]
 [ext_resource type="PackedScene" uid="uid://c8m4jsk7r7lim" path="res://Game/Systems/RelationshipSystem/RelationshipSystem.tscn" id="25_paojk"]
 [ext_resource type="PackedScene" uid="uid://cmepnyc6vh0f5" path="res://Game/Systems/CoupleAnimsSystem/CoupleAnimsSystem.tscn" id="26_hoyip"]
@@ -36,6 +38,11 @@ script = ExtResource("1_3tq7c")
 [node name="TimeManager" type="Node" parent="." unique_id=1459620759]
 unique_name_in_owner = true
 script = ExtResource("2_ccwv3")
+
+[node name="PropUISystem" type="Node" parent="." unique_id=1125377549]
+unique_name_in_owner = true
+script = ExtResource("3_8v8om")
+metadata/_custom_type_script = "uid://c5clxyqehrr1c"
 
 [node name="World" parent="." unique_id=1102625165 instance=ExtResource("2_qvna0")]
 unique_name_in_owner = true
@@ -103,6 +110,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="InteractMenu" parent="MainUILayer" unique_id=749901978 instance=ExtResource("16_tc76r")]
 unique_name_in_owner = true
+
+[node name="PropUIWatcher" parent="MainUILayer" unique_id=763866469 instance=ExtResource("23_vpdl3")]
+visible = false
 
 [node name="SandboxMenu" parent="MainUILayer" unique_id=1409425611 instance=ExtResource("13_hoyip")]
 unique_name_in_owner = true

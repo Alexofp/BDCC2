@@ -71,6 +71,9 @@ var mapDefs:Dictionary[String, MapDef]
 var animLibs:Dictionary[String, DollAnimLib]
 var animLibsAlwaysAdd:Array[DollAnimLib]
 var aiActions2:Dictionary
+var vendomatEntries:Dictionary[String, Array] # dict[vendomat type, Array[VendomatEntryList.Entry]]
+var itemIDToVendomatTypes:Dictionary[String, Array]
+var itemIDToVendomatEntries:Dictionary[String, Array]
 
 signal initialized
 
@@ -308,6 +311,8 @@ func doInit():
 	registerItemFolder("res://Inventory/Items/")
 	registerClothingSelectorFolder("res://Inventory/ClothingSelectors/")
 	sortClothingSelectors()
+	
+	registerVendomatEntryFolder("res://Inventory/Vendomat/Lists/") # Depends on items
 	
 	registerDollAnimFolder("res://Anims/DollAnim/")
 	registerDollPoseFolder("res://Game/Doll/Posing/Poses/")
@@ -1705,7 +1710,70 @@ func registerAIAction2Folder(folder: String):
 
 func createAIAction2(id: String) -> AIAction2Base:
 	if(aiActions2.has(id)):
-		return aiActions2[id].new
+		return aiActions2[id].new()
 	else:
 		Log.Printerr("ERROR: ai action with the id "+str(id)+" wasn't found")
 		return null
+
+
+
+
+
+
+func registerVendomatEntry(path: String):
+	var loadedClass = load(path)
+	var object = loadedClass.new()
+	
+	if(object is VendomatEntryList):
+		var theVendomat:String = object.vendomatType
+		if(!vendomatEntries.has(theVendomat)):
+			var theEntries:Array[VendomatEntry] = object.entries.duplicate()
+			vendomatEntries[theVendomat] = theEntries
+		else:
+			vendomatEntries[theVendomat].append_array(object.entries)
+		
+		for theEntry:VendomatEntry in object.entries:
+			if(!itemIDToVendomatTypes.has(theEntry.itemID)):
+				var theAr:Array[String] = [theVendomat]
+				itemIDToVendomatTypes[theEntry.itemID] = theAr
+			else:
+				itemIDToVendomatTypes[theEntry.itemID].append(theVendomat)
+			if(!itemIDToVendomatEntries.has(theEntry.itemID)):
+				var theAr:Array[VendomatEntry] = [theEntry]
+				itemIDToVendomatEntries[theEntry.itemID] = theAr
+			else:
+				itemIDToVendomatEntries[theEntry.itemID].append(theEntry)
+			
+			var theItemRef:ItemBase = itemRefs[theEntry.itemID] if itemRefs.has(theEntry.itemID) else null
+			if(theItemRef):
+				theItemRef.cachedFlags |= ItemBase.CACHEDFLAG_HAS_VENDOMAT_ENTRIES
+
+func registerVendomatEntryFolder(folder: String):
+	var scripts = Util.getScriptsInFolderSmart(folder)
+	for scriptPath in scripts:
+		registerVendomatEntry(scriptPath)
+
+func getVendomatEntries(_vendomatType:String) -> Array[VendomatEntry]:
+	if(vendomatEntries.has(_vendomatType)):
+		return vendomatEntries[_vendomatType]
+	return []
+
+func getVendomatTypesForItemID(_itemID:String) -> Array[String]:
+	if(!itemIDToVendomatTypes.has(_itemID)):
+		return []
+	return itemIDToVendomatTypes[_itemID]
+
+func hasVendomatTypesForItemID(_itemID:String) -> bool:
+	if(!itemIDToVendomatTypes.has(_itemID)):
+		return false
+	return true
+
+func getVendomatEntriesForItemID(_itemID:String) -> Array[VendomatEntry]:
+	if(!itemIDToVendomatEntries.has(_itemID)):
+		return []
+	return itemIDToVendomatEntries[_itemID]
+
+func hasVendomatEntriesForItemID(_itemID:String) -> bool:
+	if(!itemIDToVendomatEntries.has(_itemID)):
+		return false
+	return true

@@ -16,6 +16,7 @@ const FLAG_AI_DO_ACTIONS:int = 1
 var flags:int = 0
 
 const CACHEDFLAG_NOGIFTING:int = 1
+const CACHEDFLAG_HAS_VENDOMAT_ENTRIES:int = 2
 var cachedFlags:int = 0
 
 var genericPart:GenericItemPart

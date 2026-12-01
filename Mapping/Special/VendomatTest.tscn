@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://1lwatfg8lepg"]
+
+[ext_resource type="Script" uid="uid://caw3i01oh8atl" path="res://Mapping/Special/VendomatTest.gd" id="1_e08gj"]
+[ext_resource type="PackedScene" uid="uid://ds6l03e8q66mb" path="res://Game/Interactable/PawnInteractable.tscn" id="2_yug1p"]
+[ext_resource type="Script" uid="uid://d4n2rlo7t4ovm" path="res://Game/PropUI/PropUI.gd" id="3_yug1p"]
+[ext_resource type="PackedScene" uid="uid://b1pqkoi2iuvth" path="res://Game/PropUI/UIs/VendomatPropUI.tscn" id="4_ar7m7"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_i6fwj"]
+size = Vector3(1, 1, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4vivo"]
+size = Vector3(1, 1, 0.5)
+
+[node name="VendomatTest" type="Node3D" unique_id=1440128157]
+script = ExtResource("1_e08gj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1542119922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_i6fwj")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=481440934]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=485803795]
+shape = SubResource("BoxShape3D_4vivo")
+
+[node name="PawnInteractable" parent="." unique_id=1185841991 instance=ExtResource("2_yug1p")]
+unique_name_in_owner = true
+
+[node name="PropUI" type="Node" parent="." unique_id=1217668204 node_paths=PackedStringArray("target")]
+unique_name_in_owner = true
+script = ExtResource("3_yug1p")
+target = NodePath("..")
+uiScene = ExtResource("4_ar7m7")
+metadata/_custom_type_script = "uid://d4n2rlo7t4ovm"
