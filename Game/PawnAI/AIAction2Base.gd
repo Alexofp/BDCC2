@@ -102,6 +102,11 @@ func tryCombine(_otherAction:AIAction2Base) -> bool:
 func resetForAnotherTry():
 	pass
 
+func shouldInteractWithPropUI(_propUI:PropUI) -> bool:
+	if(parentAction && parentAction.shouldInteractWithPropUI(_propUI)):
+		return true
+	return false
+
 ## END OVERRIDE ##
 
 func setPawn(_pawn:CharacterPawn, _actionHandler:AIActionHandlerSet):
@@ -224,6 +229,15 @@ func lookAtPawn(_otherPawn:CharacterPawn, _howLong:float, _turnTowardsThem:bool 
 	var theTargetDoll := _otherPawn.getDoll()
 	if(theDoll && theTargetDoll):
 		GM.dollHolder.askLookAtDoll(theDoll, theTargetDoll, _howLong)
+
+func lookAtNode(_theNode:Node3D, _howLong:float, _turnTowardsThem:bool = true, _lookAtThem:bool = true):
+	if(!_theNode):
+		return
+	if(_turnTowardsThem):
+		pawn.ai.lookTowardsRaw(_theNode.global_position)
+	var theDoll := pawn.getDoll()
+	if(theDoll && _lookAtThem):
+		GM.dollHolder.askLookAt(theDoll, _theNode, _howLong)
 
 func getInteraction() -> InteractionBase:
 	return pawn.getInteraction()

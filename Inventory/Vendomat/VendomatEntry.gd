@@ -25,6 +25,15 @@ func canBuy(_buyer:CharacterPawn) -> bool:
 		return true
 	return list.canBuy(self, _buyer)
 
+func canAfford(_buyer:CharacterPawn) -> bool:
+	var thePrice:int = price
+	if(list):
+		thePrice = list.getFinalPrice(self, _buyer)
+	return _buyer.getCredits() >= thePrice
+
+func canBuyAndAfford(_buyer:CharacterPawn) -> bool:
+	return canBuy(_buyer) && canAfford(_buyer)
+
 func getRaw(_buyer:CharacterPawn) -> Array:
 	#if(!list.canBuy(self, _buyer)):
 	#	return []

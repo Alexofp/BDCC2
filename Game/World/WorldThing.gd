@@ -10,4 +10,6 @@ enum {
 	
 	InmateSpawn,
 	InmateDespawn,
+	
+	Vendomat,
 }

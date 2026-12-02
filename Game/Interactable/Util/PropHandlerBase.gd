@@ -118,6 +118,28 @@ func getPropUIAIActions(_propUI:PropUI, _user:CharacterPawn) -> Array[Dictionary
 		},
 	]
 
+func onPropUIDoThink(_propUI:PropUI, _pawn:CharacterPawn, _aiAction:AIAction2Base, _intent:String, _intentArgs:Array):
+	if(!_propUI.aiStandMarker):
+		_aiAction.setAction(null)
+		return
+	var thePos:Vector3 = _propUI.aiStandMarker.global_position
+	if(_aiAction.getDistSquaredTo(thePos) > 0.26):
+		_aiAction.setAction(AIAction.goTo(thePos, false, 5.0, 0.5))
+	else:
+		_aiAction.setAction(AIAction.lookAt(_propUI.aiLookAtTarget, true) if _propUI.aiLookAtTarget else null)
+	pass
+
+func getPropUINextAIAction(_propUI:PropUI, _pawn:CharacterPawn, _intent:String, _intentArgs:Array) -> Dictionary:
+	#if(_intent == "buySomething"):
+	#	return {action="buy", args=["painkillers"], complete=true}
+	return {}
+
+func canPropUISatisfyAIIntent(_propUI:PropUI, _pawn:CharacterPawn, _intent:String, _intentArgs:Array) -> bool:
+	return true
+
+func getPropUI(_type:String = "") -> PropUI:
+	return null
+
 func getArgInt(_args:Array, _index:int, _def:int = 0) -> int:
 	if(_index < 0 || _index >= _args.size()):
 		return _def

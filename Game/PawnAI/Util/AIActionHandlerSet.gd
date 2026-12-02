@@ -70,6 +70,7 @@ func processRare(_dt:float):
 		theAction = theAction.subAction
 	
 	checkCombatMode()
+	checkPropUI()
 
 func sendAIEventDownTheChain(_event:AIEvent) -> bool:
 	if(!action):
@@ -136,6 +137,14 @@ func checkCombatMode():
 		pawn.enterCombatMode()
 	else:
 		pawn.exitCombatMode()
+
+func checkPropUI():
+	var thePropUI:PropUI = pawn.getPropUI()
+	if(!thePropUI || pawn.isControlledByAnyPlayer()):
+		return
+	if(!lowestAction || !lowestAction.shouldInteractWithPropUI(thePropUI)):
+		#PropUI: Try to use some kind of close action instead?
+		pawn.setPropUI(null)
 
 func getDebugTexts() -> Array[String]:
 	var resultTexts:Array[String]

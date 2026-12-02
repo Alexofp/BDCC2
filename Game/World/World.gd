@@ -19,6 +19,7 @@ func getChunkPos2(_pos:Vector3) -> Vector2i:
 func getChunkPos2Of(_node:Node3D) -> Vector2i:
 	return getChunkPos2(_node.global_position)
 
+# dynamic = can move. Its position gets checked every frame to update the acceleration structures
 static func addThing(_kind:int, _node:Node3D, _dynamic:bool = false):
 	if(!GM.world):
 		Log.error("World doesn't exist!")
@@ -332,3 +333,23 @@ func getRandomOf(_kind:int) -> Node3D:
 	if(!kindToThings.has(_kind)):
 		return null
 	return RNG.pick(kindToThings[_kind])
+
+func getClosestVendomat(_pos:Vector3, _type:String) -> PropVendomat:
+	var allVendomats:Array[Node3D] = GM.world.getAllOf(WorldThing.Vendomat)
+	if(allVendomats.is_empty()):
+		return null
+	var theClosest:PropVendomat = null
+	var theClosestDist:float = 0.0
+	
+	for theVendNode:Node3D in allVendomats:
+		if(theVendNode is PropVendomat):
+			var theVend:PropVendomat = theVendNode
+			if(theVend.vendomatType != _type):
+				continue
+			
+			var theDist:float = theVend.global_position.distance_squared_to(_pos)
+			if(!theClosest || theDist < theClosestDist):
+				theClosest = theVend
+				theClosestDist = theDist
+	
+	return theClosest

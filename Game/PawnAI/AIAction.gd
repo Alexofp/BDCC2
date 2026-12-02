@@ -144,3 +144,21 @@ static func useItemSelf(_item:ItemBase, _action:Dictionary) -> AIAction2Base:
 	theAction.itemUID = _item.uniqueID
 	theAction.itemAction = _action
 	return theAction
+
+static func lookAt(_node:Node3D, _onlyTurn:bool = false) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/LookAt.gd").new()
+	theAction.lookNode = _node
+	theAction.onlyTurn = _onlyTurn
+	return theAction
+
+static func interactPropUI(_propUI:PropUI, _intent:String, _intentArgs:Array = []) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/InteractPropUI.gd").new()
+	theAction.propUI = _propUI
+	theAction.intent = _intent
+	theAction.intentArgs = _intentArgs
+	return theAction
+
+static func buyItemFromVendomat(_itemID:String) -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/BuyItemFromVendomat.gd").new()
+	theAction.itemID = _itemID
+	return theAction

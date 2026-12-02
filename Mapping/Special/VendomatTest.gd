@@ -1,4 +1,5 @@
 extends PropHandlerBase
+class_name PropVendomat
 
 @export var vendomatType:String = "test"
 
@@ -7,6 +8,7 @@ extends PropHandlerBase
 
 func _ready() -> void:
 	pawn_interactable.setTarget(self)
+	World.addThing(WorldThing.Vendomat, self)
 
 func getInteractCategory(_pawn:CharacterPawn) -> InteractCategory:
 	var category := InteractCategory.new()
@@ -153,3 +155,32 @@ func getVendomatEntriesRaw(_buyer:CharacterPawn) -> Array[Array]:
 			continue
 		result.append(theEntry.getRaw(_buyer))
 	return result
+
+func getPropUINextAIAction(_propUI:PropUI, _pawn:CharacterPawn, _intent:String, _intentArgs:Array) -> Dictionary:
+	if(_intent == "buyItemID"):
+		var theEntries:Array[VendomatEntry] = getVendomatEntries(_pawn)
+		var _i:int = 0
+		var _ourCreds:int = _pawn.getCredits()
+		for theEntry:VendomatEntry in theEntries:
+			if(theEntry.itemID == _intentArgs[0]):
+				var thePrice:int = theEntry.getPrice(_pawn)
+				if(_ourCreds >= thePrice):
+					return {action="buy", args=[_i], complete=true}
+			_i += 1
+	return {}
+
+func canPropUISatisfyAIIntent(_propUI:PropUI, _pawn:CharacterPawn, _intent:String, _intentArgs:Array) -> bool:
+	if(_intent == "buyItemID"):
+		var theEntries:Array[VendomatEntry] = getVendomatEntries(_pawn)
+		var _ourCreds:int = _pawn.getCredits()
+		for theEntry:VendomatEntry in theEntries:
+			if(theEntry.itemID == _intentArgs[0]):
+				var thePrice:int = theEntry.getPrice(_pawn)
+				if(_ourCreds >= thePrice):
+					return true
+		return false
+	
+	return true
+
+func getPropUI(_type:String = "") -> PropUI:
+	return prop_ui

@@ -26,9 +26,14 @@ shape = SubResource("BoxShape3D_4vivo")
 [node name="PawnInteractable" parent="." unique_id=1185841991 instance=ExtResource("2_yug1p")]
 unique_name_in_owner = true
 
-[node name="PropUI" type="Node" parent="." unique_id=1217668204 node_paths=PackedStringArray("target")]
+[node name="PropUI" type="Node" parent="." unique_id=1217668204 node_paths=PackedStringArray("target", "aiStandMarker", "aiLookAtTarget")]
 unique_name_in_owner = true
 script = ExtResource("3_yug1p")
 target = NodePath("..")
 uiScene = ExtResource("4_ar7m7")
+aiStandMarker = NodePath("../AIStandMarker")
+aiLookAtTarget = NodePath("..")
 metadata/_custom_type_script = "uid://d4n2rlo7t4ovm"
+
+[node name="AIStandMarker" type="Marker3D" parent="." unique_id=1213751014]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0.9943545)

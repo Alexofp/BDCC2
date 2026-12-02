@@ -3,7 +3,9 @@ class_name PropUI
 
 @export var target:Node
 @export var uiScene:PackedScene
-@export var propID:String
+#@export var propID:String
+@export var aiStandMarker:Node3D
+@export var aiLookAtTarget:Node3D
 
 signal onGlobalEventSignal(_eventID:int, _args:Array)
 
@@ -34,6 +36,7 @@ func onPropUIDoAction(_propUI:PropUI, _user:CharacterPawn, _actionID:String, _ar
 		return ACTION_OK_STOP
 	return ACTION_UNHANDLED
 
+# Probably won't be needed?
 func getPropUIAIActions(_propUI:PropUI, _user:CharacterPawn) -> Array[Dictionary]:
 	return [
 		{
@@ -42,6 +45,25 @@ func getPropUIAIActions(_propUI:PropUI, _user:CharacterPawn) -> Array[Dictionary
 			PropUI.A_AI_CLOSE: true,
 		},
 	]
+
+func onPropUIDoThink(_propUI:PropUI, _pawn:CharacterPawn, _aiAction:AIAction2Base, _intent:String, _intentArgs:Array):
+	if(!_propUI.aiStandMarker):
+		_aiAction.setAction(null)
+		return
+	var thePos:Vector3 = _propUI.aiStandMarker.global_position
+	if(_aiAction.getDistSquaredTo(thePos) > 0.26):
+		_aiAction.setAction(AIAction.goTo(thePos, false, 5.0, 0.5))
+	else:
+		_aiAction.setAction(AIAction.lookAt(_propUI.aiLookAtTarget, true) if _propUI.aiLookAtTarget else null)
+	pass
+
+func getPropUINextAIAction(_propUI:PropUI, _pawn:CharacterPawn, _intent:String, _intentArgs:Array) -> Dictionary:
+	#if(_intent == "buySomething"):
+	#	return {action="buy", args=["painkillers"], complete=true}
+	return {}
+
+func canPropUISatisfyAIIntent(_propUI:PropUI, _pawn:CharacterPawn, _intent:String, _intentArgs:Array) -> bool:
+	return true
 
 # End of functions to copy to your prop
 
