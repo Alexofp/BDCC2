@@ -51,6 +51,9 @@ func canDoDelayedAction(_context:PawnActionContext) -> bool:
 func doDelayedAction(_context:PawnActionContext) -> bool:
 	return true
 
+func onDelayedActionCancelled(_context:PawnActionContext) -> bool:
+	return false
+
 func startDelayedAction(_text:String, _context:PawnActionContext, _timer:float, _args:Array = [], _extras:Array[ActionSystemTarget] = []) -> ActionSystemEntry:
 	var newEntry := ActionSystemEntry.new()
 	

@@ -12,4 +12,5 @@ enum {
 	InmateDespawn,
 	
 	Vendomat,
+	MineRock,
 }

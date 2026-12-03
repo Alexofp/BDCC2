@@ -349,6 +349,10 @@ func isWearingStrapon() -> bool:
 		return false
 	return theItem.isStrapon()
 
+func getAmountOfSameIshItems(_item:ItemBase, _includeEquipped:bool = true, _includeStored:bool = true) -> int:
+	# make this smarter? Uniforms with different colors should be treated as different items?
+	return getAmountOfItemID(_item.id, _includeEquipped, _includeStored)
+
 func getAmountOfItemID(_itemID:String, _includeEquipped:bool = true, _includeStored:bool = true) -> int:
 	var result:int = 0
 	

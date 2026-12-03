@@ -51,5 +51,6 @@ func doSitStuff():
 	), propToSitAt)
 	
 	clearQueue()
-	pushDelay(RNG.randfRange(5.0, 180.0))
+	#pushDelay(RNG.randfRange(5.0, 180.0))
+	pushDelay(2.0)
 	pushCompleteStatus()

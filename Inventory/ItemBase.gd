@@ -586,6 +586,11 @@ func getGiftRelationshipChanges(_ctx:ItemValueContext) -> Dictionary[int, float]
 func getGiftAlreadyHasThisItemValueDebuff() -> float:
 	return 0.9
 
+# 0.9 = 10% value lost for each item that the target already has
+# 1.0 = no value is lost
+func getBuyItemAlreadyHasThisItemValueDebuff() -> float:
+	return 0.5
+
 func getGiftCooldownID() -> String:
 	return id
 

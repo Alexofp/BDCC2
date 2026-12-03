@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://og8hq42pg7ig"]
+
+[ext_resource type="Script" uid="uid://ddhb4r121vplv" path="res://AnimScenes/Scenes/Jobs/MiningHandler.gd" id="1_ki3vx"]
+[ext_resource type="PackedScene" uid="uid://ksjqa2qu5isd" path="res://AnimScenes/anim_scene_spawner.tscn" id="2_l3qhk"]
+[ext_resource type="PackedScene" uid="uid://dp4uuiyogya06" path="res://AnimScenes/Scenes/SitAnim/sit_anim_scene.tscn" id="3_nhrfx"]
+[ext_resource type="PackedScene" uid="uid://ds6l03e8q66mb" path="res://Game/Interactable/PawnInteractable.tscn" id="4_vqsif"]
+
+[node name="MiningHandler" type="Node3D" unique_id=1469755165]
+script = ExtResource("1_ki3vx")
+
+[node name="StandSpot" type="Marker3D" parent="." unique_id=91680705]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.54)
+
+[node name="SitSpawner" parent="." unique_id=905607107 instance=ExtResource("2_l3qhk")]
+scene = ExtResource("3_nhrfx")
+
+[node name="PawnInteractable" parent="." unique_id=1185841991 instance=ExtResource("4_vqsif")]
+unique_name_in_owner = true

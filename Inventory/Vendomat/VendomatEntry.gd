@@ -6,6 +6,14 @@ var vendomatType:String
 var itemID:String
 var price:int = 5
 var amount:int = 1
+var itemRef:ItemBase
+var aiScoreAdd:float = 0.0
+var aiScoreMult:float = 1.0
+
+func setAIScore(_add:float, _mult:float) -> VendomatEntry:
+	aiScoreAdd = _add
+	aiScoreMult = _mult
+	return self
 
 #static func make(_list:VendomatEntryList, _itemID:String, _price:int, _amount:int = 1) -> VendomatEntry:
 #	var theEntry:VendomatEntry = VendomatEntry.new()
@@ -14,6 +22,11 @@ var amount:int = 1
 #	theEntry.price = _price
 #	theEntry.amount = _amount
 #	return theEntry
+
+func getAIBuyScore(_buyer:CharacterPawn) -> float:
+	if(!list):
+		return 0.0
+	return list.getAIBuyScore(self, _buyer)
 
 func getPrice(_buyer:CharacterPawn) -> int:
 	if(!list):
@@ -42,6 +55,11 @@ func getRaw(_buyer:CharacterPawn) -> Array:
 		getPrice(_buyer),
 		amount,
 	]
+
+func getItemRef() -> ItemBase:
+	if(!itemRef):
+		itemRef = GlobalRegistry.getItemRef(itemID)
+	return itemRef
 
 static func fromRaw(_ar:Array) -> VendomatEntry:
 	if(_ar.size() < 3):

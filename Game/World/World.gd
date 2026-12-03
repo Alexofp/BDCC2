@@ -353,3 +353,23 @@ func getClosestVendomat(_pos:Vector3, _type:String) -> PropVendomat:
 				theClosestDist = theDist
 	
 	return theClosest
+
+func getClosestMineableRock(_pos:Vector3) -> MiningHandler:
+	var allProps:Array[Node3D] = GM.world.getAllOf(WorldThing.MineRock)
+	if(allProps.is_empty()):
+		return null
+	var theClosest:MiningHandler = null
+	var theClosestDist:float = 0.0
+	
+	for theHandlerNode:Node3D in allProps:
+		if(theHandlerNode is MiningHandler):
+			var theHandler:MiningHandler = theHandlerNode
+			if(theHandler.getAllFreeSitterSlots().is_empty()):
+				continue
+			
+			var theDist:float = theHandler.global_position.distance_squared_to(_pos)
+			if(!theClosest || theDist < theClosestDist):
+				theClosest = theHandler
+				theClosestDist = theDist
+	
+	return theClosest

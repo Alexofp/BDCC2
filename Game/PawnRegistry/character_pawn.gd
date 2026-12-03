@@ -2093,3 +2093,12 @@ func isControlledByRPCSender() -> bool:
 	if(!thePlayer):
 		return false
 	return Network.getCharIDOfPlayer(thePlayer) == getID()
+
+func getCharTypeID() -> int:
+	return getCharacter().getCharTypeID()
+
+func isInmate() -> bool:
+	return getCharacter().isInmate()
+
+func isStaff() -> bool:
+	return getCharacter().isStaff()

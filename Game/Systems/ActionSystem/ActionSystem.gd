@@ -112,8 +112,8 @@ func deleteAction(_actionEntry:ActionSystemEntry) -> bool:
 
 func cancelAction(_actionEntry:ActionSystemEntry) -> bool:
 	#Log.Print("CANCELLED AN ACTION! "+str(_actionEntry))
-	_actionEntry.sendResultToPawns(false)
-	return deleteAction(_actionEntry)
+	#_actionEntry.sendResultToPawns(false)
+	return doAction(_actionEntry, true)#deleteAction(_actionEntry)
 
 func doUserAction(theEntry:ActionSystemEntry, _pawn:CharacterPawn, _actionID:String):
 	theEntry.onUserActionEntry(_pawn, _actionID)
@@ -121,7 +121,7 @@ func doUserAction(theEntry:ActionSystemEntry, _pawn:CharacterPawn, _actionID:Str
 func doTargetAction(theEntry:ActionSystemEntry, _pawn:CharacterPawn, _actionID:String):
 	theEntry.onTargetActionEntry(_pawn, _actionID)
 
-func doAction(_actionEntry:ActionSystemEntry) -> bool:
+func doAction(_actionEntry:ActionSystemEntry, _isCancel:bool = false) -> bool:
 	var theUser := _actionEntry.user
 	var theTarget := _actionEntry.target.node
 	var theAction := _actionEntry.action
@@ -148,7 +148,7 @@ func doAction(_actionEntry:ActionSystemEntry) -> bool:
 	theContext.extraTargets = theExtraTargetsNodes
 
 	#Log.Print("DOING THE DELAYED ACTION!")
-	var theRes := theAction.doDelayedAction(theContext)
+	var theRes := theAction.doDelayedAction(theContext) if !_isCancel else theAction.onDelayedActionCancelled(theContext)
 	
 	theContext.clearContext()
 	

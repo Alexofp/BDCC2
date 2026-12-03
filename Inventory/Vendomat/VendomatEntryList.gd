@@ -18,3 +18,18 @@ func getFinalPrice(_entry:VendomatEntry, _buyer:CharacterPawn) -> int:
 
 func canBuy(_entry:VendomatEntry, _buyer:CharacterPawn) -> bool:
 	return true
+
+func getAIBuyScore(_entry:VendomatEntry, _buyer:CharacterPawn) -> float:
+	var theItemRef:ItemBase = _entry.getItemRef()
+	if(!theItemRef):
+		return 0.0
+	var theTargetInv:Inventory = _buyer.getInventory()
+	var amountHasAlready:int = theTargetInv.getAmountOfSameIshItems(theItemRef)
+	
+	var theCtx := ItemValueContext.make(_buyer.getCharacter(), _buyer.getCharacter(), ItemValueContext.Buy)
+	var theValue:float = theItemRef.calculateItemValue(theCtx)
+	
+	if(amountHasAlready > 0):
+		theValue *= pow(theItemRef.getBuyItemAlreadyHasThisItemValueDebuff(), float(amountHasAlready))
+	
+	return (theValue + _entry.aiScoreAdd) * _entry.aiScoreMult

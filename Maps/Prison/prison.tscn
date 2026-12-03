@@ -102,6 +102,7 @@
 [ext_resource type="PackedScene" uid="uid://vxkgqyifk3u8" path="res://Mapping/MainHall/MainHallTopFloorTallCorner5x5x8.tscn" id="119_nl5ak"]
 [ext_resource type="PackedScene" uid="uid://1lwatfg8lepg" path="res://Mapping/Special/VendomatTest.tscn" id="120_31ndd"]
 [ext_resource type="PackedScene" uid="uid://vdbs7d21pgkq" path="res://Mapping/MainHall/MainHallTopFloorWallEntrance12x05x15.tscn" id="120_46o6s"]
+[ext_resource type="PackedScene" uid="uid://h5xguvxq7fid" path="res://Mapping/World/RockMineable.tscn" id="121_3eht4"]
 [ext_resource type="PackedScene" uid="uid://buuixopq3ai0q" path="res://Mapping/MainHall/MainHallTopFloorWall12x05x15.tscn" id="121_qgi2l"]
 [ext_resource type="PackedScene" uid="uid://df8yokeya6u40" path="res://Mapping/MainHall/MainHallTopFloorWallCorner9x9x15.tscn" id="122_hfet6"]
 [ext_resource type="PackedScene" uid="uid://cpwsgkgw72eg6" path="res://Mapping/MainHall/MainHallTopFloorCeilingWall12x10x6.tscn" id="123_hfet6"]
@@ -4713,3 +4714,6 @@ metadata/_custom_type_script = "uid://cq5k5rd3n07s5"
 
 [node name="VendomatTest" parent="." unique_id=1440128157 instance=ExtResource("120_31ndd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2000003, 0, -2.4)
+
+[node name="RockMineable" parent="." unique_id=1193758559 instance=ExtResource("121_3eht4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, -3.8000002)

@@ -51,6 +51,6 @@ func getBuyPrice() -> int:
 
 func getItemValues() -> Array[ItemValue]:
 	return [
-		ItemValue.baseValue(0.6),
+		ItemValue.baseValue(1.0),
 		ItemValue.itemValueTagBased(ItemValueTag.MedsHelpful, 1.0),
 	]

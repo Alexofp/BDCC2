@@ -882,6 +882,16 @@ func getCharTypeID() -> int:
 		return CharacterType.Generic
 	return charType.id
 
+func isInmate() -> bool:
+	if(!charType):
+		return true
+	return charType.isInmate()
+
+func isStaff() -> bool:
+	if(!charType):
+		return false
+	return charType.isStaff()
+
 func setCharTypeID(_type:int):
 	charType = GlobalRegistry.getCharacterType(_type)
 	if(!charType): # Fallback

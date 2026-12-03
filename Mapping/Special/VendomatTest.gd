@@ -1,6 +1,12 @@
 extends PropHandlerBase
 class_name PropVendomat
 
+# supported intents (and args):
+# buyItemID ["itemID"]
+# buySomething []
+const INTENT_BUY_ITEMID:String = "buyItemID"
+const INTENT_BUY_SOMETHING:String = "buySomething"
+
 @export var vendomatType:String = "test"
 
 @onready var pawn_interactable: PawnInteractable = %PawnInteractable
@@ -157,7 +163,7 @@ func getVendomatEntriesRaw(_buyer:CharacterPawn) -> Array[Array]:
 	return result
 
 func getPropUINextAIAction(_propUI:PropUI, _pawn:CharacterPawn, _intent:String, _intentArgs:Array) -> Dictionary:
-	if(_intent == "buyItemID"):
+	if(_intent == INTENT_BUY_ITEMID):
 		var theEntries:Array[VendomatEntry] = getVendomatEntries(_pawn)
 		var _i:int = 0
 		var _ourCreds:int = _pawn.getCredits()
@@ -167,10 +173,31 @@ func getPropUINextAIAction(_propUI:PropUI, _pawn:CharacterPawn, _intent:String, 
 				if(_ourCreds >= thePrice):
 					return {action="buy", args=[_i], complete=true}
 			_i += 1
+	if(_intent == INTENT_BUY_SOMETHING):
+		var theEntries:Array[VendomatEntry] = getVendomatEntries(_pawn)
+		var vendIndxToScore:Dictionary[int, float]
+		var _i:int = -1
+		var theTotalScore:float = 0.0
+		for theEntry:VendomatEntry in theEntries:
+			_i += 1
+			if(!theEntry.canBuyAndAfford(_pawn)):
+				continue
+			var theScore:float = theEntry.getAIBuyScore(_pawn)
+			if(theScore <= 0.0):
+				continue
+			theTotalScore += theScore
+			vendIndxToScore[_i] = theScore
+		if(vendIndxToScore.is_empty()):
+			return {}
+		if(theTotalScore < 1.0 && !RNG.chance(theTotalScore*100.0)):
+			return {}
+		var thePickedEntryIndx:int = RNG.pickWeightedDict(vendIndxToScore)
+		return {action="buy", args=[thePickedEntryIndx], complete=RNG.chance(33.3)}
+		
 	return {}
 
 func canPropUISatisfyAIIntent(_propUI:PropUI, _pawn:CharacterPawn, _intent:String, _intentArgs:Array) -> bool:
-	if(_intent == "buyItemID"):
+	if(_intent == INTENT_BUY_ITEMID):
 		var theEntries:Array[VendomatEntry] = getVendomatEntries(_pawn)
 		var _ourCreds:int = _pawn.getCredits()
 		for theEntry:VendomatEntry in theEntries:
@@ -180,6 +207,10 @@ func canPropUISatisfyAIIntent(_propUI:PropUI, _pawn:CharacterPawn, _intent:Strin
 					return true
 		return false
 	
+	if(_intent == INTENT_BUY_SOMETHING):
+		if(_pawn.getCredits() > 0):
+			return true # Calc the item with the lowest price?
+		return false
 	return true
 
 func getPropUI(_type:String = "") -> PropUI:

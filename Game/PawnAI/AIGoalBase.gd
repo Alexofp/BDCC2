@@ -85,10 +85,11 @@ func onSubActionEnded(_goalAction:AIAction2Base, _status:int, _action:AIAction2B
 	if(_status == AIAction2Base.STATUS_COMPLETED):
 		satisfyGoal()
 		return true
-	if(!isStaticGoal()): # Something went wrong
-		failGoal()
+	if(isStaticGoal()):
+		stopMe()
 		return true
-	return false
+	failGoal() # Something went wrong
+	return true
 
 # Implemented.
 func onAction(_action:PawnActionBase, _context:PawnActionContext):

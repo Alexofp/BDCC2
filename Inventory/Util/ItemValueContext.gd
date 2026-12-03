@@ -3,6 +3,7 @@ class_name ItemValueContext
 
 const Gift:int = 0
 const Wear:int = 1
+const Buy:int = 2
 
 var target:BaseCharacter
 var gifter:BaseCharacter

@@ -108,6 +108,10 @@ static func sitAndChill() -> AIAction2Base:
 	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/SitAndChill.gd").new()
 	return theAction
 
+static func mineRocks() -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/MineRocks.gd").new()
+	return theAction
+
 static func leanAndChill() -> AIAction2Base:
 	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/LeanAndChill.gd").new()
 	return theAction
@@ -161,4 +165,8 @@ static func interactPropUI(_propUI:PropUI, _intent:String, _intentArgs:Array = [
 static func buyItemFromVendomat(_itemID:String) -> AIAction2Base:
 	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/BuyItemFromVendomat.gd").new()
 	theAction.itemID = _itemID
+	return theAction
+
+static func buySomethingFromVendomat() -> AIAction2Base:
+	var theAction:AIAction2Base = preload("res://Game/PawnAI/Actions2/BuySomethingFromVendomat.gd").new()
 	return theAction

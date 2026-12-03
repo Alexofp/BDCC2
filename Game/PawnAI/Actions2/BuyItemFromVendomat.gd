@@ -43,7 +43,7 @@ func think():
 			continue
 		if(!theEntry.canBuyAndAfford(pawn)):
 			continue
-		setAction(AIAction.interactPropUI(theVend.getPropUI(), "buyItemID", [itemID]))
+		setAction(AIAction.interactPropUI(theVend.getPropUI(), PropVendomat.INTENT_BUY_ITEMID, [itemID]))
 		return
 	impossibleAction()
 
