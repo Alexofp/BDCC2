@@ -23,9 +23,21 @@ func getItemActions(_context:ItemUseContext) -> Array[Dictionary]:
 			A_DELAY_MESSAGE: "{user.You} {user.youVerb use} painkillers.",
 			A_DELAY_GESTURE: DollGesture.HeadNodHard,
 		},
+		#{
+		#	A_NAME: "Hold",
+		#	A_DESC: "Equip the painkillers",
+		#	A_ACTION: "hold",
+		#},
 	]
 
 func doItemAction(_context:ItemUseContext, _id:String, _action:Dictionary) -> int:
+	#if(_id == "hold"):
+	#	var theInv:Inventory = getInventory()
+	#	if(theInv.getEquippedItem(InventorySlot.Holding) == self):
+	#		theInv.setHeldItem(null)
+	#		return ITEM_USE_OK
+	#	theInv.setHeldItem(self)
+	#	return ITEM_USE_OK
 	if(_id == "use"):
 		var theChar:BaseCharacter = getCharacter()
 		if(theChar):

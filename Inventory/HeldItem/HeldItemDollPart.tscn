@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://e52626l1bikk"]
+
+[ext_resource type="Script" uid="uid://cm0k4adfowlb3" path="res://Inventory/HeldItem/HeldItemDollPart.gd" id="1_6hxet"]
+[ext_resource type="Script" uid="uid://b17qxyq8oh4kq" path="res://Game/Doll/doll_attach_to.gd" id="2_ot8ka"]
+
+[node name="HeldItemDollPart" type="Node3D" unique_id=328742285]
+script = ExtResource("1_6hxet")
+
+[node name="RightHand" type="Node3D" parent="." unique_id=543721721]
+unique_name_in_owner = true
+script = ExtResource("2_ot8ka")
+attachPoint = "weapon.R"
+metadata/_custom_type_script = "uid://b17qxyq8oh4kq"

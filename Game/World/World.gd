@@ -219,7 +219,7 @@ func getCloseLeanLine(_pos:Vector3, _radius:float = 50.0) -> AILeanLine:
 	return getClosest(getNearbyLeanLines(_pos, _radius), _pos)
 
 # Generic, slow
-func getClosest(_ar:Array, _pos:Vector3):
+func getClosest(_ar:Array, _pos:Vector3) -> Node3D:
 	if(_ar.is_empty()):
 		return null
 	var closest = _ar[0]
@@ -333,6 +333,11 @@ func getRandomOf(_kind:int) -> Node3D:
 	if(!kindToThings.has(_kind)):
 		return null
 	return RNG.pick(kindToThings[_kind])
+
+func getClosestOf(_kind:int, _pos:Vector3) -> Node3D:
+	if(!kindToThings.has(_kind)):
+		return null
+	return getClosest(kindToThings[_kind], _pos)
 
 func getClosestVendomat(_pos:Vector3, _type:String) -> PropVendomat:
 	var allVendomats:Array[Node3D] = GM.world.getAllOf(WorldThing.Vendomat)

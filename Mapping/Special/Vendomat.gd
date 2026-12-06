@@ -33,7 +33,7 @@ func getQuickInteractActions(_pawn:CharacterPawn) -> Array[InteractEntryDo]:
 
 func getGenericActionName(_id:String, _args:Array, _context:PawnActionContext, _action:PawnActionBase) -> String:
 	if(_id == "openUI"):
-		return "Get any item menu"
+		return "Vendomat"
 	return "ERROR!"
 
 func canDoGenericAction(_id:String, _args:Array, _context:PawnActionContext, _action:PawnActionBase) -> bool:

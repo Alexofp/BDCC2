@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dek5xh0as01c2" path="res://Game/Doll/Particles/squirt_particles.tscn" id="5_q8qd3"]
 [ext_resource type="Script" uid="uid://c3cy24fva7gmj" path="res://Mesh/Skeleton/Modifiers/MoveBoneModifier.gd" id="6_a0xc8"]
 [ext_resource type="Script" uid="uid://cb1eve8v0w436" path="res://Game/Systems/LeashSystem/DollLeashPoint.gd" id="7_i5c51"]
+[ext_resource type="Script" uid="uid://ddgaijwajnrbv" path="res://Game/Doll/doll_attach_point.gd" id="8_0hbj7"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_i5c51"]
 resource_local_to_scene = true
@@ -353,7 +354,17 @@ transform = Transform3D(-0.9943241, 0.1034506, -0.02484975, -0.10575562, -0.9865
 unique_name_in_owner = true
 transform = Transform3D(0.99999994, 1.0768417e-08, -9.313226e-10, -4.976755e-08, 0.9999999, 0, 1.8626451e-09, 7.450581e-09, 1, -0.031209111, 0.13562107, -0.008594463)
 
-[node name="LHandAttach" type="BoneAttachment3D" parent="rig/Skeleton3D" index="19" unique_id=45440100]
+[node name="RHandAttach2" type="BoneAttachment3D" parent="rig/Skeleton3D" index="19" unique_id=350815197]
+bone_name = "weapon.R"
+bone_idx = 69
+
+[node name="DollAttachPoint" type="Node3D" parent="rig/Skeleton3D/RHandAttach2" index="0" unique_id=1807833482]
+transform = Transform3D(-0.37767068, -0.8656321, -0.32870328, 0.22061142, 0.26064914, -0.93988985, 0.8992748, -0.4274846, 0.09252876, -0.02389137, 0.0038261143, 0.008039683)
+script = ExtResource("8_0hbj7")
+pointName = "weapon.R"
+metadata/_custom_type_script = "uid://ddgaijwajnrbv"
+
+[node name="LHandAttach" type="BoneAttachment3D" parent="rig/Skeleton3D" index="20" unique_id=45440100]
 bone_name = "hand.L"
 bone_idx = 28
 
@@ -365,7 +376,7 @@ transform = Transform3D(-0.9892967, -0.14563687, -0.0090645915, 0.14320843, -0.9
 unique_name_in_owner = true
 transform = Transform3D(0.99999994, 1.0768417e-08, -9.313226e-10, -4.976755e-08, 0.9999999, 0, 1.8626451e-09, 7.450581e-09, 1, 0.031, 0.136, -0.009)
 
-[node name="RFootAttach" type="BoneAttachment3D" parent="rig/Skeleton3D" index="20" unique_id=371445247]
+[node name="RFootAttach" type="BoneAttachment3D" parent="rig/Skeleton3D" index="21" unique_id=371445247]
 bone_name = "foot.R"
 bone_idx = 13
 
@@ -373,7 +384,7 @@ bone_idx = 13
 unique_name_in_owner = true
 transform = Transform3D(-1.3145236, -0.19351766, -0.012041316, 0.05008033, -0.41859317, 1.2600942, -0.18731219, 1.2461528, 0.42140648, 0.009907603, 0.060308084, -0.0038589276)
 
-[node name="LFootAttach" type="BoneAttachment3D" parent="rig/Skeleton3D" index="21" unique_id=1855029797]
+[node name="LFootAttach" type="BoneAttachment3D" parent="rig/Skeleton3D" index="22" unique_id=1855029797]
 bone_name = "foot.L"
 bone_idx = 4
 

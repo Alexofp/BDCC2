@@ -13,4 +13,5 @@ enum {
 	
 	Vendomat,
 	MineRock,
+	PickaxeGiver,
 }

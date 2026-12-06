@@ -6,6 +6,7 @@ func canSit() -> bool:
 func onStart(_doll:DollController, _args:Array, _oldState:int):
 	_doll.velocity = Vector3.ZERO
 	_doll.knockbackVelocity = Vector3.ZERO
+	pawn.updatePoseHandler()
 
 func canJump(_doll:DollController) -> bool:
 	return false

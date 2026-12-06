@@ -63,6 +63,7 @@ var runAnimEntry:DollAnimEntry
 #var currentRunAnimSpeed:float = 1.0
 
 var rightArmPose:String = ""
+var rightHandGripPose:String = ""
 var currentArmsPose:String = ""
 var locomotionSupportsArmPoses:bool = false
 
@@ -153,21 +154,6 @@ func onCharChange(_change:BaseCharChange):
 		updatePartFilter()
 	elif(theType == BaseCharChange.AUTO_SKIN_UPDATE):
 		updateAutoSkinParts()
-	
-	# Match is slower apparently. Uncomment me when that's no longer the case
-	#match theType:
-		#BaseCharChange.PART:
-			#onCharPartChange(_change.genericType, _change.slot)
-		#BaseCharChange.PART_OPTION:
-			#onCharPartOptionChange(_change.genericType, _change.slot, _change.optionID, _change.value)
-			#if(_change.genericType == BaseCharacter.GENERIC_BODYPARTS && _change.slot == BodypartSlot.Head && _change.optionID == "skinType"):
-				#updateAutoSkinParts()
-		#BaseCharChange.CHAR_OPTION:
-			#onCharOptionChange(_change.optionID)
-		#BaseCharChange.PART_FILTER:
-			#updatePartFilter()
-		#BaseCharChange.AUTO_SKIN_UPDATE:
-			#updateAutoSkinParts()
 
 func updateAutoSkinParts():
 	if(parts.is_empty()):
@@ -990,6 +976,11 @@ func updatePose():
 		dollDynAnimTree.getALayer(DollDynAnimTreeDef.LAYER_RIGHT_ARM).play(rightArmPose)
 	else:
 		dollDynAnimTree.getALayer(DollDynAnimTreeDef.LAYER_RIGHT_ARM).stop(0.25)
+		
+	if(!rightHandGripPose.is_empty()):
+		dollDynAnimTree.getALayer(DollDynAnimTreeDef.LAYER_RIGHT_HAND_GRIP).play(rightHandGripPose)
+	else:
+		dollDynAnimTree.getALayer(DollDynAnimTreeDef.LAYER_RIGHT_HAND_GRIP).stop(0.25)
 	
 func _on_visible_on_screen_enabler_3d_screen_entered() -> void:
 	parts_node.visible = true
@@ -1193,18 +1184,11 @@ func doStruggleAnimFor(_time:float):
 		skeleton_hit_modifier.startStruggle(0.3, 0.5, 1.2, 1.8)
 	
 func updateBodyStuff():
-	#var theBreastWiggle:float = 0.0
 	var theWidth:float = 0.0
 	var theBody:DollPart = getDollPart(BaseCharacter.GENERIC_BODYPARTS, BodypartSlot.Body)
 	if(theBody):
 		theWidth = theBody.getShouldersWidth()
-		#theBreastWiggle = theBody.getBreastsWigglePhysics()
-	
 	body_skeleton.setShoulderWidthInfluence(theWidth)
-	#breast_l_wiggle.influence = theBreastWiggle
-	#breast_l_wiggle.active = (theBreastWiggle > 0.0)
-	#breast_r_wiggle.influence = theBreastWiggle
-	#breast_r_wiggle.active = (theBreastWiggle > 0.0)
 
 func getPenisGirth() -> float:
 	var theStrapon:DollPart = getDollPart(BaseCharacter.GENERIC_CLOTHING, InventorySlot.UnderwearBottom)

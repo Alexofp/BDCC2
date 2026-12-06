@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dsjips8ua2yog"]
+
+[ext_resource type="Script" uid="uid://b06lnnn0ybghb" path="res://Game/PawnRegistry/Util/PawnDetectorArea.gd" id="1_mms3l"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2v7wx"]
+resource_local_to_scene = true
+size = Vector3(2, 1, 0.2)
+
+[node name="PawnDetectorArea" type="Area3D" unique_id=1616394255]
+collision_layer = 0
+collision_mask = 1024
+input_ray_pickable = false
+script = ExtResource("1_mms3l")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1739039473]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_2v7wx")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

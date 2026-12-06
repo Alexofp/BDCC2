@@ -9,7 +9,3 @@ script = ExtResource("2_wah76")
 
 [node name="SitSpot" parent="." index="0" unique_id=1513181109 instance=ExtResource("4_na0af")]
 unique_name_in_owner = true
-
-[node name="StandSpot" type="Marker3D" parent="." index="1" unique_id=1733448779]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.707047)

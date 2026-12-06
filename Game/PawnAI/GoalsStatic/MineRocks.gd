@@ -5,7 +5,8 @@ func _init() -> void:
 
 func getScore() -> float:
 	#if(!pawn.isInmate() || pawn.isSittingSomewhere()):
-	if(pawn.isSittingSomewhere()):
+	#if(pawn.isSittingSomewhere() || !pawn.canHoldAnyItem()):
+	if(!pawn.canHoldAnyItem()):
 		return 0.0
 	if(pawn.getCredits() > 15):
 		return 0.03

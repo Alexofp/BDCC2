@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://k3fqn8gimg6h" path="res://Mesh/Textures/Tileable/rock35/rock35_color.png" id="2_d53ro"]
 [ext_resource type="Texture2D" uid="uid://b1ogd70f5bxor" path="res://Mesh/Textures/Tileable/rock35/rock35_normal.png" id="3_tg3vt"]
 [ext_resource type="Texture2D" uid="uid://jp18v6311y2c" path="res://Mesh/Textures/Tileable/rock35/rock35_ORM.png" id="4_i7amm"]
-[ext_resource type="PackedScene" uid="uid://og8hq42pg7ig" path="res://AnimScenes/Scenes/Jobs/MiningHandler.tscn" id="5_d53ro"]
+[ext_resource type="PackedScene" uid="uid://og8hq42pg7ig" path="res://AnimScenes/Scenes/Mining/MiningHandler.tscn" id="5_d53ro"]
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_25krb"]
 albedo_texture = ExtResource("2_d53ro")
@@ -31,4 +31,4 @@ surface_material_override/0 = SubResource("ORMMaterial3D_25krb")
 shape = SubResource("ConvexPolygonShape3D_frf2e")
 
 [node name="MiningHandler" parent="." index="1" unique_id=1469755165 instance=ExtResource("5_d53ro")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4854287)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 1.2976767)

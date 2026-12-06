@@ -167,3 +167,10 @@ func isSocialInteraction(_interaction:InteractionBase) -> bool:
 
 func onInteractionEnd(_interaction:InteractionBase, _role:int):
 	pass
+
+func hasCurrentGoal() -> bool:
+	if(!pawn):
+		return false
+	if(!pawn.ai.goalHandler.getCurrentGoal()):
+		return false
+	return true

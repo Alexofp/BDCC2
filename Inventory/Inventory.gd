@@ -177,13 +177,15 @@ func unequipSlot(_slot:int) -> bool:
 		return false
 	var theItem:ItemBase = getEquippedItem(_slot)
 	theItem.removeSelf()
-	addItem(theItem)
+	if(!theItem.isTemporary()): # Temporary items get deleted instead of getting added back to the inventory
+		addItem(theItem)
 	return true
 
+## Doesn't do any checks, forces the item to be equipped. Deletes the existing item in this slot.
 func setEquippedItem(_slot:int, _item:ItemBase):
 	if(equipped.has(_slot)):
 		clearSlot(_slot)
-	if(_item == null):
+	if(!_item):
 		return
 	if(_item.invRef):
 		assert(false, "Item already has an inventory attached to it!")
@@ -236,7 +238,7 @@ func getEquippedItem(_slot:int) -> ItemBase:
 func getEquippedItemGenericPart(_slot:int) -> GenericPart:
 	if(!equipped.has(_slot)):
 		return null
-	return equipped[_slot].genericPart
+	return equipped[_slot].getGenericItemPart()
 
 func shouldHobbleLegs() -> bool:
 	for slot in equipped:
@@ -261,8 +263,19 @@ func unableToUseSlot(_invSlot:int) -> bool:
 		return true
 	if(_invSlot == InventorySlot.Vagina && !theChar.hasVagina()):
 		return true
+	if(_invSlot == InventorySlot.Holding && (theChar.buffsHolder.hasBlockedHands() || theChar.buffsHolder.hasBoundArms())):
+		return true
 	
 	return false
+
+var temp_toUnequip:Array[int]
+func unequipItemsUnableToHaveEquipped():
+	for theSlot:int in equipped:
+		if(unableToUseSlot(theSlot)):
+			temp_toUnequip.append(theSlot)
+	for theSlot:int in temp_toUnequip:
+		unequipSlot(theSlot)
+	temp_toUnequip.clear()
 
 func getCoveredZones() -> Dictionary[int, bool]:
 	var result:Dictionary[int, bool] = {}
@@ -440,6 +453,23 @@ func findStoredItemsForSlot(_invSlot:int) -> Array[ItemBase]:
 			continue
 		result.append(theItem)
 	return result
+
+func setHeldItem(_item:ItemBase):
+	if(hasSlotEquipped(InventorySlot.Holding)):
+		unequipSlot(InventorySlot.Holding)
+		return
+	_item.removeSelf()
+	setEquippedItem(InventorySlot.Holding, _item)
+
+# Checks if our hands are bound.
+func trySetHeldItem(_item:ItemBase) -> bool:
+	if(unableToUseSlot(InventorySlot.Holding)):
+		return false
+	setHeldItem(_item)
+	return true
+
+func getHeldItem() -> ItemBase:
+	return getEquippedItem(InventorySlot.Holding)
 
 func saveNetworkData() -> Bins:
 	var ar:Array = [

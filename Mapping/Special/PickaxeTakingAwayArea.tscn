@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bnny88x3yxn4t"]
+
+[ext_resource type="PackedScene" uid="uid://dsjips8ua2yog" path="res://Game/PawnRegistry/Util/PawnDetectorArea.tscn" id="1_m8w57"]
+[ext_resource type="Script" uid="uid://matc4osek3vf" path="res://Mapping/Special/PickaxeTakingAwayArea.gd" id="2_iuj87"]
+
+[node name="PickaxeTakingAwayArea" unique_id=1616394255 instance=ExtResource("1_m8w57")]
+script = ExtResource("2_iuj87")

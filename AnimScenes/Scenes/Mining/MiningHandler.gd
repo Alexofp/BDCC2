@@ -19,18 +19,23 @@ func getInteractCategory(_pawn:CharacterPawn) -> InteractCategory:
 	var category := InteractCategory.new()
 	
 	category.categoryName = categoryName
-	category.interactEntries.append(InteractEntryDo.create("SitProp", ["dom", "Start mining"]))
+	if(_pawn.isHoldingAPickaxe()): # Do this differently? Special action that checks if we have a pickaxe
+		category.interactEntries.append(InteractEntryDo.create("SitProp", ["dom", "Start mining"]))
 	
-	category.addSitPropLeashedActions(_pawn, "dom", "Make $$$ mine")
+	#category.addSitPropLeashedActions(_pawn, "dom", "Make $$$ mine")
 	
 	return category
 
 func getQuickInteractActions(_pawn:CharacterPawn) -> Array[InteractEntryDo]:
 	var result:Array[InteractEntryDo] = []
 	
-	result.append(InteractEntryDo.create("SitProp", ["dom", "Start mining"]))
+	if(_pawn.isHoldingAPickaxe()): # Do this differently? Special action that checks if we have a pickaxe
+		result.append(InteractEntryDo.create("SitProp", ["dom", "Start mining"]))
 	
 	return result
+
+func canDoGenericAction(_id:String, _args:Array, _context:PawnActionContext, _action:PawnActionBase) -> bool:
+	return true
 
 func getAllSitterSlots() -> Array[String]:
 	return ["dom"]
@@ -58,6 +63,9 @@ func updateSitterMining(_dt:float = 0.0):
 		set_physics_process(false)
 		return
 	set_physics_process(true)
+	
+	if(!thePawn.isHoldingAPickaxe()):
+		sit_spawner.setSitter("dom", null)
 	
 	if(delayBetweenActions <= 0.0):
 		if(!thePawn.isDoingSomething()):

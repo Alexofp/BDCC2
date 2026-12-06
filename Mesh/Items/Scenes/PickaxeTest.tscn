@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://nkc2a4y5l8jp"]
+
+[ext_resource type="Script" uid="uid://b6f18mbabiiey" path="res://Mesh/Items/DollHeldItem.gd" id="1_f2864"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_q7tvm"]
+size = Vector3(0.05859375, 0.044921875, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xo44n"]
+size = Vector3(0.13671875, 0.17944336, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x3fxu"]
+albedo_color = Color(0.55, 0.27573335, 0.06600001, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u6nwu"]
+size = Vector3(0.13671875, 0.17944336, 0.47631836)
+
+[node name="PickaxeTest" type="Node3D" unique_id=1803036176 node_paths=PackedStringArray("holdMarker")]
+script = ExtResource("1_f2864")
+holdMarker = NodePath("Marker3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1540694738]
+mesh = SubResource("BoxMesh_q7tvm")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1133558091]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -0.46219748)
+mesh = SubResource("BoxMesh_xo44n")
+surface_material_override/0 = SubResource("StandardMaterial3D_x3fxu")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1340739125]
+transform = Transform3D(-0.7045659, 0, 0.7096386, 0, 1, 0, -0.7096386, 0, -0.7045659, -0.62774235, 0, -0.3268168)
+mesh = SubResource("BoxMesh_u6nwu")
+surface_material_override/0 = SubResource("StandardMaterial3D_x3fxu")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=50251496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.30743086)

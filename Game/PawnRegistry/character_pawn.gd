@@ -12,6 +12,7 @@ enum SayType {
 @export var id:String = ""
 var doll:DollController
 var character:BaseCharacter
+var inventory:Inventory
 #var poseSpot:PoseSpot
 
 #@onready var doll_node: SyncNode = %DollNode
@@ -117,6 +118,8 @@ func getCharacter() -> BaseCharacter:
 	if(!character):
 		if(GM.characterRegistry):
 			character = GM.characterRegistry.getCharacter(id)
+			if(character):
+				inventory = character.inventory
 	return character
 
 func getID() -> String:
@@ -211,6 +214,8 @@ func processSemiOften(_dt:float):
 # Gets called every second or so
 func processRare(_dt:float):
 	if(Network.isServer()):
+		if(inventory):
+			inventory.unequipItemsUnableToHaveEquipped()
 		cooldowns.processCooldowns(_dt)
 		var _isControlledByPC := isControlledByAnyPlayer()
 		if(!_isControlledByPC):
@@ -2001,8 +2006,9 @@ func getLeashedPawns() -> Array[CharacterPawn]:
 
 
 func getInventory() -> Inventory:
-	var theChar:BaseCharacter = getCharacter()
-	return theChar.inventory if theChar else null
+	if(!inventory):
+		return getCharacter().inventory
+	return inventory
 
 func addCredits(_am:int):
 	var theInv:Inventory = getInventory()
@@ -2075,6 +2081,15 @@ func doLootEntry(_thief:CharacterPawn, _entry:Array) -> bool:
 	theBag.items.addItem(theStolenItem)
 	return true
 
+func getHeldItemInfo() -> HeldItemInfo:
+	var theInv:Inventory = getInventory()
+	if(!theInv):
+		return null
+	var theHeldItem:ItemBase = theInv.getHeldItem()
+	if(!theHeldItem):
+		return null
+	return theHeldItem.getHeldItemInfo()
+
 func setPropUI(_propUI:PropUI):
 	GM.main.prop_ui_system.setPropForPawn(self, _propUI)
 
@@ -2102,3 +2117,21 @@ func isInmate() -> bool:
 
 func isStaff() -> bool:
 	return getCharacter().isStaff()
+
+func isHoldingAPickaxe() -> bool:
+	var theInv:Inventory = getInventory()
+	if(!theInv):
+		return false
+	var theItem:ItemBase = theInv.getHeldItem()
+	if(!theItem):
+		return false
+	return theItem.flags & ItemBase.FLAG_IS_PICKAXE
+
+func canHoldAnyItem() -> bool:
+	var theInv:Inventory = getInventory()
+	if(!theInv):
+		return false
+	return !theInv.unableToUseSlot(InventorySlot.Holding)
+
+func updatePoseHandler():
+	poseHandler.processRare(0.0)

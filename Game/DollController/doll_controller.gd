@@ -237,10 +237,12 @@ func processChar(_delta:float):
 	if(!pawn):
 		return
 	#TODO: Make this work using signals rather than constant pulling?
-	if(pawn.poseHandler.hasLeashesInRightHand):
-		doll.rightArmPose = "Poses/HoldLeash"
-	else:
-		doll.rightArmPose = ""
+	#if(pawn.poseHandler.hasLeashesInRightHand):
+	#	doll.rightArmPose = "Poses/HoldLeash"
+	#else:
+	#	doll.rightArmPose = ""
+	doll.rightArmPose = pawn.poseHandler.rightArmAnim
+	doll.rightHandGripPose = pawn.poseHandler.rightHandGripAnim
 	
 	doll.idleAnimEntry = pawn.poseHandler.idleEntry
 	doll.walkAnimEntry = pawn.poseHandler.walkEntry

@@ -8,6 +8,7 @@ const LAYER_COUPLE:int = 3
 const LAYER_GESTURE:int = 4
 const LAYER_RIGHT_ARM:int = 5
 const LAYER_ARMS:int = 6
+const LAYER_RIGHT_HAND_GRIP:int = 7
 
 const LOC_IDLE:int = 0
 const LOC_FORWARD:int = 1
@@ -42,3 +43,7 @@ func defineLayers():
 	var theArmsAnim:DATAnim = DATAnim.new()
 	theArmsAnim.filterBonesReq = ["shoulder.L", "shoulder.R"]
 	addLayer(LAYER_ARMS, theArmsAnim)
+
+	var theRightHandGripAnim:DATAnim = DATAnim.new()
+	theRightHandGripAnim.filterBonesReq = ["f_pinky.R", "f_ring.R", "f_middle.R", "f_index.R", "f_thumb.R"]
+	addLayer(LAYER_RIGHT_HAND_GRIP, theRightHandGripAnim)

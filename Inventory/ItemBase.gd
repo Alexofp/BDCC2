@@ -10,16 +10,21 @@ var currentSlot:int = -1
 var amount:int = 1
 
 var staticBuffs:Array[Buff]
-var buffsNeedUpdate:bool = true
+
+const SAVEDFLAG_TEMPORARY_ITEM:int = 1
+var savedFlags:int = 0 # Saved together with the item.
 
 const FLAG_AI_DO_ACTIONS:int = 1
+const FLAG_IS_PICKAXE:int = 2
 var flags:int = 0
 
 const CACHEDFLAG_NOGIFTING:int = 1
 const CACHEDFLAG_HAS_VENDOMAT_ENTRIES:int = 2
+const CACHEDFLAG_BUFFS_GOT_CALCULATED:int = 4
 var cachedFlags:int = 0
 
 var genericPart:GenericItemPart
+var heldItemInfo:HeldItemInfo
 
 const EDITOR_PART = GenericPart.EDITOR_PART
 const EDITOR_INTERACT = GenericPart.EDITOR_INTERACT
@@ -42,6 +47,10 @@ func _init():
 func initClothingPart():
 	genericPart = GenericItemPart.new()
 	genericPart.setItem(self)
+
+func initHeldItemInfo():
+	heldItemInfo = HeldItemInfo.new()
+	heldItemInfo.setItem(self)
 
 func getName() -> String:
 	return id+":"+str(uniqueID)
@@ -160,6 +169,9 @@ func getClothingSelectorPaths() -> Array:
 func getScenePathForCharacter(_slot:int, _theChar:BaseCharacter) -> String:
 	if(!_theChar):
 		return ""
+	
+	if(_slot == InventorySlot.Holding):
+		return "res://Inventory/HeldItem/HeldItemDollPart.tscn"
 	
 	var theSelectors:Array[ClothingSceneSelector] = GlobalRegistry.getClothingSelectorsForItemID(id)
 	for clothingSelector:ClothingSceneSelector in theSelectors:
@@ -488,13 +500,13 @@ func prepareBuffs() -> Array[Buff]:
 	return []
 
 func getBuffs() -> Array[Buff]:
-	if(buffsNeedUpdate):
-		buffsNeedUpdate = false
+	if(!(cachedFlags & CACHEDFLAG_BUFFS_GOT_CALCULATED)):
+		cachedFlags |= CACHEDFLAG_BUFFS_GOT_CALCULATED
 		staticBuffs = prepareBuffs()
 	return staticBuffs
 
 func markBuffsNeedUpdate():
-	buffsNeedUpdate = true
+	cachedFlags &= ~CACHEDFLAG_BUFFS_GOT_CALCULATED
 
 func getPawn() -> CharacterPawn:
 	var theChar := getCharacter()
@@ -709,6 +721,22 @@ func getLootChance(_lootType:int) -> float:
 func shouldAIDoActions() -> bool:
 	return flags & FLAG_AI_DO_ACTIONS
 
+func getHeldItemInfo() -> HeldItemInfo:
+	if(!heldItemInfo):
+		initHeldItemInfo()
+	return heldItemInfo
+
+func getGenericItemPart() -> GenericItemPart:
+	if(!genericPart):
+		initClothingPart()
+	return genericPart
+
+func isTemporary() -> bool:
+	return savedFlags & SAVEDFLAG_TEMPORARY_ITEM
+
+func markAsTemporary():
+	savedFlags |= SAVEDFLAG_TEMPORARY_ITEM
+
 func saveNetworkData() -> Bins:
 	#var data := super.saveNetworkData()
 	#data.saveContinue([
@@ -739,6 +767,8 @@ func saveData() -> Dictionary:
 	}
 	if(canCombine()):
 		theData["a"] = amount
+	if(savedFlags != 0):
+		theData["f"] = savedFlags
 	
 	return theData
 
@@ -749,3 +779,5 @@ func loadData(_data:Dictionary):
 		uniqueID = SAVE.loadInt(_data, "uniqueID", -1) # compatability with old saves
 	if(canCombine()):
 		amount = SAVE.loadInt(_data, "a", 1)
+	if(_data.has("f")):
+		savedFlags = SAVE.loadInt(_data, "f")

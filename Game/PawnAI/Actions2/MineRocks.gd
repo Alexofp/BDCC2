@@ -27,6 +27,13 @@ func think():
 		goSitOnRandomProp()
 
 func goSitOnRandomProp():
+	if(!pawn.isHoldingAPickaxe()):
+		var theGiver:Node3D = GM.world.getClosestOf(WorldThing.PickaxeGiver, pawn.global_position)
+		if(theGiver):
+			if(theGiver is PropHandlerBase):
+				setAction(AIAction.doAction(theGiver, "Generic", ["grab"]))
+		return
+	
 	var theProp:PropHandlerBase = GI.world.getClosestMineableRock(getPos())
 	if(!theProp):
 		failAction()

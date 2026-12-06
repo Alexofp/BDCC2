@@ -676,7 +676,7 @@ func updatePartFilter():
 	for slot in inventory.getEquippedItems():
 		var theItem:ItemBase = inventory.getEquippedItem(slot)
 		
-		var currentVal:bool = theItem.genericPart.internalHidePart
+		var currentVal:bool = theItem.getGenericItemPart().internalHidePart
 		
 		var finalVal:bool = false
 		var theItemHideTags:Dictionary = theItem.getSexHideTags()
@@ -687,7 +687,7 @@ func updatePartFilter():
 		
 		if(finalVal != currentVal):
 			shouldEmit = true
-		theItem.genericPart.internalHidePart = finalVal
+		theItem.getGenericItemPart().internalHidePart = finalVal
 	if(shouldEmit):
 		onChange.emit(BaseCharChange.createPartFilterUpdate())
 

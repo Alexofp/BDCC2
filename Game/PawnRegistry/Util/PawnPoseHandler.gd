@@ -27,6 +27,8 @@ var jumpHeight:float = 1.0
 var gestureFullbodyBlocked:bool = false
 var gesturePartialBlocked:bool = false
 var hasLeashesInRightHand:bool = false
+var rightArmAnim:String = ""
+var rightHandGripAnim:String = ""
 # runAnim/runSpeed?
 
 func _init() -> void:
@@ -89,9 +91,21 @@ func process(_dt:float):
 		gesturePartialBlocked = true
 
 func processRare(_dt:float):
-	hasLeashesInRightHand = GM.main.leash_system.hasAnyLeashesInRightHand(pawn) && !gestureFullbodyBlocked && !gesturePartialBlocked
+	var theHeldItemInfo:HeldItemInfo = pawn.getHeldItemInfo()
+	
+	rightArmAnim = ""
+	rightHandGripAnim = ""
+	hasLeashesInRightHand = !gestureFullbodyBlocked && !gesturePartialBlocked && GM.main.leash_system.hasAnyLeashesInRightHand(pawn)
 	if(pawn.pawnState != CharacterPawn.STATE_NORMAL):
 		hasLeashesInRightHand = false
+	# Process the held item here
+	if(theHeldItemInfo):
+		rightHandGripAnim = theHeldItemInfo.handGripAnim
+		if(pawn.pawnState == CharacterPawn.STATE_NORMAL): # Check if it supports the arm pose instead?
+			rightArmAnim = theHeldItemInfo.holdAnim
+	
+	if(hasLeashesInRightHand && rightArmAnim.is_empty()):
+		rightArmAnim = "Poses/HoldLeash"
 	
 func setPawn(_p:CharacterPawn):
 	pawn = _p
