@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bk0inyubhx411"]
+
+[ext_resource type="PackedScene" uid="uid://bhfs8t51jwv8b" path="res://Mesh/Items/Raw/Pickaxe/Pickaxe.glb" id="1_hphk2"]
+[ext_resource type="Texture2D" uid="uid://cyirq4cdua3s0" path="res://Mesh/Items/Raw/Pickaxe/Pickaxe_DefaultMaterial_BaseColor.png" id="3_ox8y5"]
+[ext_resource type="Texture2D" uid="uid://bj2qybfcxh5c8" path="res://Mesh/Items/Raw/Pickaxe/Pickaxe_DefaultMaterial_Normal.png" id="4_0tpeq"]
+[ext_resource type="Texture2D" uid="uid://die2x45jcp3tw" path="res://Mesh/Items/Raw/Pickaxe/Pickaxe_DefaultMaterial_ORM.png" id="5_ttt1h"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_dasjw"]
+albedo_texture = ExtResource("3_ox8y5")
+orm_texture = ExtResource("5_ttt1h")
+normal_enabled = true
+normal_texture = ExtResource("4_0tpeq")
+
+[node name="Pickaxe" unique_id=526868896 instance=ExtResource("1_hphk2")]
+
+[node name="Pickaxe" parent="." index="0" unique_id=1463474235]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.371139e-08, 0, 0, 0)
+surface_material_override/0 = SubResource("ORMMaterial3D_dasjw")

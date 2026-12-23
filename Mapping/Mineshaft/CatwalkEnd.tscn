@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b0puu8msdkp0q"]
+
+[ext_resource type="PackedScene" uid="uid://boyodkj7otu2x" path="res://Mapping/Mineshaft/Raw/CatwalkEnd.glb" id="1_fjykr"]
+[ext_resource type="Shader" uid="uid://nppvxa37stu7" path="res://Mesh/Shaders/Prop_all/ORMShader.gdshader" id="2_mrp5e"]
+[ext_resource type="Texture2D" uid="uid://bnhmaklcndwls" path="res://Mapping/Mineshaft/Raw/Textures/CatwalkSubstance_CatwalkBase_BaseColor.png" id="3_rtfut"]
+[ext_resource type="Texture2D" uid="uid://8ew1qk50sx17" path="res://Mapping/Mineshaft/Raw/Textures/CatwalkSubstance_CatwalkBase_Normal.png" id="4_liigw"]
+[ext_resource type="Texture2D" uid="uid://c2wl4vugqxsf4" path="res://Mapping/Mineshaft/Raw/Textures/CatwalkSubstance_CatwalkBase_ORM.png" id="5_2vkdw"]
+[ext_resource type="Material" uid="uid://pi1hulweyeuk" path="res://Mesh/Materials/Props/GlowBlue.tres" id="6_r314b"]
+[ext_resource type="Material" uid="uid://ca55amqqgo470" path="res://Mesh/Materials/Props/CatwalkMat.tres" id="7_3o4uf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0wrrh"]
+render_priority = 0
+shader = ExtResource("2_mrp5e")
+shader_parameter/texture_albedo = ExtResource("3_rtfut")
+shader_parameter/texture_normal = ExtResource("4_liigw")
+shader_parameter/texture_orm = ExtResource("5_2vkdw")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+
+[node name="CatwalkEnd" unique_id=442460000 instance=ExtResource("1_fjykr")]
+
+[node name="CatwalkEnd" parent="." index="0" unique_id=1484826268]
+surface_material_override/0 = SubResource("ShaderMaterial_0wrrh")
+surface_material_override/1 = ExtResource("6_r314b")
+surface_material_override/2 = ExtResource("7_3o4uf")
+
+[node name="CatwalkEndCol" parent="CatwalkEnd" index="0" unique_id=1671081973]
+collision_layer = 2
+collision_mask = 2

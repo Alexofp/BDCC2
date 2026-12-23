@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://466xaaxnjrmy"]
+
+[ext_resource type="PackedScene" uid="uid://dkrjnlyf6vxi" path="res://Mapping/Mineshaft/Raw/Crate.glb" id="1_4uwab"]
+[ext_resource type="Shader" uid="uid://nppvxa37stu7" path="res://Mesh/Shaders/Prop_all/ORMShader.gdshader" id="2_2ga6e"]
+[ext_resource type="Texture2D" uid="uid://c3t5ynvphuy6e" path="res://Mapping/Mineshaft/Raw/Textures/Crate_DefaultMaterial_BaseColor.png" id="3_rxqqs"]
+[ext_resource type="Texture2D" uid="uid://cro4degks26m6" path="res://Mapping/Mineshaft/Raw/Textures/Crate_DefaultMaterial_Normal.png" id="4_hv4ht"]
+[ext_resource type="Texture2D" uid="uid://bex1hsbjiphqg" path="res://Mapping/Mineshaft/Raw/Textures/Crate_DefaultMaterial_ORM.png" id="5_64mkf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mepws"]
+render_priority = 0
+shader = ExtResource("2_2ga6e")
+shader_parameter/texture_albedo = ExtResource("3_rxqqs")
+shader_parameter/texture_normal = ExtResource("4_hv4ht")
+shader_parameter/texture_orm = ExtResource("5_64mkf")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+
+[node name="Crate" unique_id=772150005 instance=ExtResource("1_4uwab")]
+
+[node name="Crate" parent="." index="0" unique_id=1883586104]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_mepws")
+
+[node name="CrateCol" parent="Crate" index="0" unique_id=580447649]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CrateTop" parent="Crate" index="1" unique_id=1540144294]
+surface_material_override/0 = SubResource("ShaderMaterial_mepws")
+
+[node name="CrateTopCol" parent="Crate/CrateTop" index="0" unique_id=416160310]
+collision_layer = 2
+collision_mask = 2

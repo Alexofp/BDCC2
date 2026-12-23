@@ -8,3 +8,4 @@ rock35 - https://ambientcg.com/view?id=Rock035
 rusty_metal_7 - https://www.sharetextures.com/textures/metal/rusty-metal-7
 Concrete031 - https://ambientcg.com/view?id=Concrete031
 Concrete033 - https://ambientcg.com/view?id=Concrete033
+Rock031 - https://ambientcg.com/view?id=Rock031

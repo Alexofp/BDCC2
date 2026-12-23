@@ -66,6 +66,30 @@ func getEditorOptions() -> Dictionary:
 			type = "colorPalette",
 			light = true,
 		},
+		"lightSpecular": {
+			name = "Light specular",
+			type = "floatPresets",
+			step = 0.01,
+			presets = [
+				0.0, 0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9, 1.0,
+			],
+		},
+		"lightRange": {
+			name = "Light range",
+			type = "floatPresets",
+			step = 0.01,
+			presets = [
+				0.0, 1.0, 2.0, 3.0, 4.0, 5.0,
+			],
+		},
+		"lightEnergy": {
+			name = "Light energy",
+			type = "floatPresets",
+			step = 0.01,
+			presets = [
+				0.0, 0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9, 1.0,
+			],
+		},
 	}
 
 func applyEditorOption(_id, _value):

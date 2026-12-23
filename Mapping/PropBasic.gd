@@ -54,6 +54,7 @@ const EDITOR_OPTIONS_ID_SKYLINER = "skyliner"
 const EDITOR_OPTIONS_ID_SLOPEDWINDOWBIG = "slopedwindowbig"
 const EDITOR_OPTIONS_ID_SLOPEDWINDOWBIGSIDE = "slopedwindowbigside"
 const EDITOR_OPTIONS_ID_MAINHALL = "mainhall"
+const EDITOR_OPTIONS_ID_FLOORLIGHT = "floorlight"
 
 func _ready() -> void:
 	applyAllEditorOptions()
@@ -78,6 +79,16 @@ func getEditorOptions() -> Dictionary:
 				step = 0.01,
 				presets = [
 					0.0, 0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9, 1.0,
+				],
+			}
+		elif(type == "float"):
+			result[optionID] = {
+				name = ("Number" if !optionDict.has("name") else optionDict["name"]),
+				type = "floatPresets",
+				#value = get(optionID),#(0.5 if !optionDict.has("value") else optionDict["value"]),
+				step = 0.01,
+				presets = [
+					0.0, 0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0
 				],
 			}
 		elif(type == "uvscale"):

@@ -1,0 +1,27 @@
+[remap]
+
+importer="streamed_texture_2d"
+type="StreamedTexture2D"
+uid="uid://wg88vcqg4uhy"
+path.s3tc="res://.godot/imported/Rock031Emit_1K-PNG_Color.png-dd2057c7fca4202af5aa5651ef3c6e93.s3tc.stex"
+path.etc2="res://.godot/imported/Rock031Emit_1K-PNG_Color.png-dd2057c7fca4202af5aa5651ef3c6e93.etc2.stex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://Mesh/Textures/Tileable/Rock031/Rock031Emit_1K-PNG_Color.png"
+dest_files=["res://.godot/imported/Rock031Emit_1K-PNG_Color.png-dd2057c7fca4202af5aa5651ef3c6e93.s3tc.stex", "res://.godot/imported/Rock031Emit_1K-PNG_Color.png-dd2057c7fca4202af5aa5651ef3c6e93.etc2.stex"]
+
+[params]
+
+compress/high_quality=false
+compress/hdr_compression=1
+compress/normal_map=2
+compress/channel_pack=0
+roughness/mode=1
+roughness/src_normal=""
+streaming/min_lod_override=0
+streaming/max_lod_override=0

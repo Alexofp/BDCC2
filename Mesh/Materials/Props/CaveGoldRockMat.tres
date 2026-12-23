@@ -1,0 +1,25 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://df2tir3pvv4on"]
+
+[ext_resource type="Texture2D" uid="uid://cpqlxr584q2dr" path="res://Mesh/Textures/Tileable/Rock031/Rock031Gold_1K-PNG_Color.png" id="1_n5gqo"]
+[ext_resource type="Texture2D" uid="uid://dgyyx8ts15ao0" path="res://Mesh/Textures/Tileable/Rock031/Rock031_1K-PNG_AmbientOcclusion.png" id="2_trbq6"]
+[ext_resource type="Texture2D" uid="uid://wg88vcqg4uhy" path="res://Mesh/Textures/Tileable/Rock031/Rock031Emit_1K-PNG_Color.png" id="3_0ptwt"]
+[ext_resource type="Texture2D" uid="uid://be5ba8t7pmsvg" path="res://Mesh/Textures/Tileable/Rock031/Rock031_1K-PNG_NormalGL.png" id="4_68uxg"]
+[ext_resource type="Texture2D" uid="uid://dekhvd7jhnbao" path="res://Mesh/Textures/Tileable/Rock031/Rock031_1K-PNG_Roughness.png" id="5_yc80x"]
+
+[resource]
+albedo_color = Color(0.39308554, 0.3930855, 0.39308548, 1)
+albedo_texture = ExtResource("1_n5gqo")
+roughness = 0.72
+roughness_texture = ExtResource("5_yc80x")
+emission_enabled = true
+emission = Color(1, 0.65, 0, 1)
+emission_energy_multiplier = 5.07
+emission_operator = 1
+emission_texture = ExtResource("3_0ptwt")
+normal_enabled = true
+normal_texture = ExtResource("4_68uxg")
+ao_enabled = true
+ao_texture = ExtResource("2_trbq6")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 6.0628676

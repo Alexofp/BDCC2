@@ -1,0 +1,15 @@
+[gd_resource type="ORMMaterial3D" format=3 uid="uid://cfe1w4xn8cwt8"]
+
+[ext_resource type="Texture2D" uid="uid://k3fqn8gimg6h" path="res://Mesh/Textures/Tileable/rock35/rock35_color.png" id="1_ct8nr"]
+[ext_resource type="Texture2D" uid="uid://b1ogd70f5bxor" path="res://Mesh/Textures/Tileable/rock35/rock35_normal.png" id="2_frno6"]
+[ext_resource type="Texture2D" uid="uid://jp18v6311y2c" path="res://Mesh/Textures/Tileable/rock35/rock35_ORM.png" id="3_38grh"]
+
+[resource]
+albedo_texture = ExtResource("1_ct8nr")
+orm_texture = ExtResource("3_38grh")
+normal_enabled = true
+normal_texture = ExtResource("2_frno6")
+ao_enabled = true
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 150.0

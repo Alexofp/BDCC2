@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ca55amqqgo470"]
+
+[ext_resource type="Shader" uid="uid://cavd4nruv0hlb" path="res://Mesh/Shaders/Prop_all/ORMTransparentShader.gdshader" id="1_kqgx8"]
+[ext_resource type="Texture2D" uid="uid://b6tbjj6wu65l1" path="res://Mapping/Mineshaft/Raw/Textures/CatwalkSubstance_Catwalk_BaseColor.png" id="2_3k0mb"]
+[ext_resource type="Texture2D" uid="uid://dofpr5bu411yw" path="res://Mapping/Mineshaft/Raw/Textures/CatwalkSubstance_Catwalk_Normal.png" id="3_veqxq"]
+[ext_resource type="Texture2D" uid="uid://cnlvvc8ymocvm" path="res://Mapping/Mineshaft/Raw/Textures/CatwalkSubstance_Catwalk_ORM.png" id="4_ly54l"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_kqgx8")
+shader_parameter/texture_albedo = ExtResource("2_3k0mb")
+shader_parameter/texture_normal = ExtResource("3_veqxq")
+shader_parameter/texture_orm = ExtResource("4_ly54l")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)

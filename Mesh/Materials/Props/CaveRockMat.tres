@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c2a1ttn77nlv0"]
+
+[ext_resource type="Texture2D" uid="uid://2x26ep6mbgqa" path="res://Mesh/Textures/Tileable/Rock031/Rock031_1K-PNG_Color.png" id="1_no2ly"]
+[ext_resource type="Texture2D" uid="uid://dgyyx8ts15ao0" path="res://Mesh/Textures/Tileable/Rock031/Rock031_1K-PNG_AmbientOcclusion.png" id="2_6105d"]
+[ext_resource type="Texture2D" uid="uid://be5ba8t7pmsvg" path="res://Mesh/Textures/Tileable/Rock031/Rock031_1K-PNG_NormalGL.png" id="3_opa3q"]
+[ext_resource type="Texture2D" uid="uid://dekhvd7jhnbao" path="res://Mesh/Textures/Tileable/Rock031/Rock031_1K-PNG_Roughness.png" id="4_pggvm"]
+
+[resource]
+albedo_texture = ExtResource("1_no2ly")
+roughness_texture = ExtResource("4_pggvm")
+normal_enabled = true
+normal_texture = ExtResource("3_opa3q")
+ao_enabled = true
+ao_texture = ExtResource("2_6105d")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true

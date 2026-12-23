@@ -246,7 +246,7 @@ func loadNodes(_nodes:Array[Dictionary], _isDynamic:bool = false, theLateLoadNod
 		var theParentPath:NodePath = thePath.slice(0, thePath.get_name_count()-1)
 		
 		if(!_isDynamic):
-			var theThing:Node = get_tree().root.get_node(thePath)
+			var theThing:Node = get_tree().root.get_node_or_null(thePath)
 			if(!theThing):
 				Log.warning("(Networked nodes loadNodes) Static node seems to be gone: "+str(thePath))
 				continue

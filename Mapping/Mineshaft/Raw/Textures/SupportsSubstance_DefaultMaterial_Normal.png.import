@@ -1,0 +1,27 @@
+[remap]
+
+importer="streamed_texture_2d"
+type="StreamedTexture2D"
+uid="uid://bemv2573m62rx"
+path.s3tc="res://.godot/imported/SupportsSubstance_DefaultMaterial_Normal.png-9ec001e2609a07b762797ced8a80ff96.s3tc.stex"
+path.etc2="res://.godot/imported/SupportsSubstance_DefaultMaterial_Normal.png-9ec001e2609a07b762797ced8a80ff96.etc2.stex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://Mapping/Mineshaft/Raw/Textures/SupportsSubstance_DefaultMaterial_Normal.png"
+dest_files=["res://.godot/imported/SupportsSubstance_DefaultMaterial_Normal.png-9ec001e2609a07b762797ced8a80ff96.s3tc.stex", "res://.godot/imported/SupportsSubstance_DefaultMaterial_Normal.png-9ec001e2609a07b762797ced8a80ff96.etc2.stex"]
+
+[params]
+
+compress/high_quality=false
+compress/hdr_compression=1
+compress/normal_map=1
+compress/channel_pack=0
+roughness/mode=1
+roughness/src_normal=""
+streaming/min_lod_override=0
+streaming/max_lod_override=0

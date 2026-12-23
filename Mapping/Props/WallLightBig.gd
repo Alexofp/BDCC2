@@ -40,6 +40,9 @@ func getEditorOptionsEasy() -> Dictionary:
 		"color1": {type="color"},
 		#"color2": {type="color"},
 		"color3": {type="colorLight"},
+		"lightSpecular": {type="float"},
+		"lightRange": {type="float"},
+		"lightEnergy": {type="float"},
 	}
 	return theSettings
 

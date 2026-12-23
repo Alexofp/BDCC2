@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://debbkjo8uqg2l"]
+
+[ext_resource type="PackedScene" uid="uid://c24nw72naci84" path="res://Mapping/Mineshaft/Raw/FenceCatwalkStairsFlip.glb" id="1_ukdp3"]
+[ext_resource type="Shader" uid="uid://nppvxa37stu7" path="res://Mesh/Shaders/Prop_all/ORMShader.gdshader" id="2_fhn83"]
+[ext_resource type="Texture2D" uid="uid://bnhmaklcndwls" path="res://Mapping/Mineshaft/Raw/Textures/CatwalkSubstance_CatwalkBase_BaseColor.png" id="3_qkthq"]
+[ext_resource type="Texture2D" uid="uid://8ew1qk50sx17" path="res://Mapping/Mineshaft/Raw/Textures/CatwalkSubstance_CatwalkBase_Normal.png" id="4_t2ikh"]
+[ext_resource type="Texture2D" uid="uid://c2wl4vugqxsf4" path="res://Mapping/Mineshaft/Raw/Textures/CatwalkSubstance_CatwalkBase_ORM.png" id="5_485ep"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j7kub"]
+render_priority = 0
+shader = ExtResource("2_fhn83")
+shader_parameter/texture_albedo = ExtResource("3_qkthq")
+shader_parameter/texture_normal = ExtResource("4_t2ikh")
+shader_parameter/texture_orm = ExtResource("5_485ep")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+
+[node name="FenceCatwalkStairsFlip" unique_id=1232105453 instance=ExtResource("1_ukdp3")]
+
+[node name="FenceCatwalkStairsFlip" parent="." index="0" unique_id=1212391335]
+surface_material_override/0 = SubResource("ShaderMaterial_j7kub")
+
+[node name="FenceCatwalkStairsFlipcol" parent="FenceCatwalkStairsFlip" index="0" unique_id=367202716]
+collision_layer = 2
+collision_mask = 2
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." index="1" unique_id=626349904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.344, -1.965, -0.508)
+visible = false
+height = 3.0
+vertices = PackedVector3Array(-0.2, 0, -0.6, -0.2, 0, 1.6, 0.2, 0, 1.6, 0.2, 0, -0.6)
+affect_navigation_mesh = true
+avoidance_enabled = false

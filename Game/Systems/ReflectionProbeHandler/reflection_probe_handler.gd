@@ -21,6 +21,3 @@ func updateAllProbes():
 	else:
 		for probe in probes:
 			probe.visible = true
-
-func _process(_delta: float) -> void:
-	pass

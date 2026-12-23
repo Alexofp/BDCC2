@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://slgtsa44doi0"]
+
+[ext_resource type="PackedScene" uid="uid://dcl76csj2c88s" path="res://Mapping/Mineshaft/Raw/MineshaftPassage.glb" id="1_0d16o"]
+[ext_resource type="Shader" uid="uid://nppvxa37stu7" path="res://Mesh/Shaders/Prop_all/ORMShader.gdshader" id="2_sgj0j"]
+[ext_resource type="Texture2D" uid="uid://roxo0p18mnq0" path="res://Mapping/Mineshaft/Raw/Textures/MineshaftSubstance_DefaultMaterial_BaseColor.png" id="3_6w2ch"]
+[ext_resource type="Texture2D" uid="uid://dkvxf3fja1lv0" path="res://Mapping/Mineshaft/Raw/Textures/MineshaftSubstance_DefaultMaterial_Normal.png" id="4_enbh6"]
+[ext_resource type="Texture2D" uid="uid://d3n3n271g4c7k" path="res://Mapping/Mineshaft/Raw/Textures/MineshaftSubstance_DefaultMaterial_ORM.png" id="5_016qj"]
+[ext_resource type="Material" uid="uid://pi1hulweyeuk" path="res://Mesh/Materials/Props/GlowBlue.tres" id="6_x1xr8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1x4wk"]
+render_priority = 0
+shader = ExtResource("2_sgj0j")
+shader_parameter/texture_albedo = ExtResource("3_6w2ch")
+shader_parameter/texture_normal = ExtResource("4_enbh6")
+shader_parameter/texture_orm = ExtResource("5_016qj")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_sgj0j"]
+size = Vector2(0.5487559, 3.102226)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_0d16o"]
+size = Vector2(4.1439657, 0.74300003)
+
+[node name="MineshaftPassage" unique_id=560384710 instance=ExtResource("1_0d16o")]
+
+[node name="MineshaftPassage" parent="." index="0" unique_id=1711744101]
+visibility_range_end = 0.0
+surface_material_override/0 = SubResource("ShaderMaterial_1x4wk")
+surface_material_override/1 = ExtResource("6_x1xr8")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="MineshaftPassage" index="0" unique_id=997954327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8000001, 1.4918872, 0)
+occluder = SubResource("QuadOccluder3D_sgj0j")
+
+[node name="OccluderInstance3D2" type="OccluderInstance3D" parent="MineshaftPassage" index="1" unique_id=157098792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8000001, 1.4918872, 0)
+occluder = SubResource("QuadOccluder3D_sgj0j")
+
+[node name="OccluderInstance3D3" type="OccluderInstance3D" parent="MineshaftPassage" index="2" unique_id=1183884486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6589417, 0)
+occluder = SubResource("QuadOccluder3D_0d16o")

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://h6vhwck22siq"]
+
+[ext_resource type="PackedScene" uid="uid://bdmy1pnukoe5k" path="res://Mapping/Natural/Raw/RockSmall7.glb" id="1_e7fa5"]
+[ext_resource type="Material" uid="uid://c2a1ttn77nlv0" path="res://Mesh/Materials/Props/CaveRockMat.tres" id="2_y0eqd"]
+
+[node name="RockSmall7" unique_id=1091266238 instance=ExtResource("1_e7fa5")]
+
+[node name="RockSmall7" parent="." index="0" unique_id=761347124]
+surface_material_override/0 = ExtResource("2_y0eqd")

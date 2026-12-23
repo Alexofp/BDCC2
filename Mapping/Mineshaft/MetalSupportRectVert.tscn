@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://caevpontammu7"]
+
+[ext_resource type="PackedScene" uid="uid://orr78hie8n7m" path="res://Mapping/Mineshaft/Raw/MetalSupportRectVert.glb" id="1_lv7er"]
+[ext_resource type="Shader" uid="uid://nppvxa37stu7" path="res://Mesh/Shaders/Prop_all/ORMShader.gdshader" id="2_3inej"]
+[ext_resource type="Texture2D" uid="uid://llya810wg0bw" path="res://Mapping/Mineshaft/Raw/Textures/SupportsSubstance_DefaultMaterial_BaseColor.png" id="3_ameon"]
+[ext_resource type="Texture2D" uid="uid://bemv2573m62rx" path="res://Mapping/Mineshaft/Raw/Textures/SupportsSubstance_DefaultMaterial_Normal.png" id="4_t2ix7"]
+[ext_resource type="Texture2D" uid="uid://cwr330ti0wnyl" path="res://Mapping/Mineshaft/Raw/Textures/SupportsSubstance_DefaultMaterial_ORM.png" id="5_e0i3t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v8648"]
+render_priority = 0
+shader = ExtResource("2_3inej")
+shader_parameter/texture_albedo = ExtResource("3_ameon")
+shader_parameter/texture_normal = ExtResource("4_t2ix7")
+shader_parameter/texture_orm = ExtResource("5_e0i3t")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+
+[node name="MetalSupportRectVert" unique_id=603505248 instance=ExtResource("1_lv7er")]
+
+[node name="MetalSupportRectVert" parent="." index="0" unique_id=2067594759]
+surface_material_override/0 = SubResource("ShaderMaterial_v8648")
+
+[node name="MetalSupportRectVertcol" parent="MetalSupportRectVert" index="0" unique_id=143835757]
+collision_layer = 2
+collision_mask = 2

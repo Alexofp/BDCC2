@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://ckfuy5qt6qgog"]
+
+[ext_resource type="PackedScene" uid="uid://buvga5btthyyg" path="res://Mapping/Mineshaft/Raw/FloorLight.glb" id="1_kdarl"]
+[ext_resource type="Script" uid="uid://oc8xnxvwf7ie" path="res://Mapping/Mineshaft/FloorLight.gd" id="2_ixrvh"]
+[ext_resource type="Shader" uid="uid://nppvxa37stu7" path="res://Mesh/Shaders/Prop_all/ORMShader.gdshader" id="2_urui1"]
+[ext_resource type="Texture2D" uid="uid://putd0wivbgew" path="res://Mapping/Mineshaft/Raw/Textures/FloorLight_ObjFloorLight_BaseColor.png" id="3_ixrvh"]
+[ext_resource type="Texture2D" uid="uid://b42iy3uwxf6fb" path="res://Mapping/Mineshaft/Raw/Textures/FloorLight_ObjFloorLight_Normal.png" id="4_rwx74"]
+[ext_resource type="Texture2D" uid="uid://cdjblrqe1ed6l" path="res://Mapping/Mineshaft/Raw/Textures/FloorLight_ObjFloorLight_ORM.png" id="5_c2y0j"]
+[ext_resource type="PackedScene" uid="uid://c24n0yg58dmg" path="res://Game/MappingElements/Lights/MappingSpotlight.tscn" id="8_rwx74"]
+[ext_resource type="PackedScene" uid="uid://b3ut8yotnfg1f" path="res://Mesh/Props/LightShaft/LightShaft.tscn" id="9_c2y0j"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_owofw"]
+render_priority = 0
+shader = ExtResource("2_urui1")
+shader_parameter/texture_albedo = ExtResource("3_ixrvh")
+shader_parameter/texture_normal = ExtResource("4_rwx74")
+shader_parameter/texture_orm = ExtResource("5_c2y0j")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_68i54"]
+resource_local_to_scene = true
+emission_enabled = true
+emission = Color(0, 0.8833332, 1, 1)
+emission_energy_multiplier = 11.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0a5u7"]
+top_radius = 0.02
+bottom_radius = 0.7
+radial_segments = 16
+rings = 0
+
+[node name="FloorLight" unique_id=1852351804 instance=ExtResource("1_kdarl")]
+script = ExtResource("2_ixrvh")
+lightColor = Color(0, 0.8833332, 1, 1)
+lightSpecular = 0.2
+lightRange = 5.0
+lightEnergy = 5.0
+
+[node name="FloorLight" parent="." index="0" unique_id=870619646]
+unique_name_in_owner = true
+surface_material_override/0 = SubResource("ShaderMaterial_owofw")
+surface_material_override/1 = SubResource("StandardMaterial3D_68i54")
+
+[node name="FloorLightcol" parent="FloorLight" index="0" unique_id=1869170666]
+collision_layer = 2
+collision_mask = 2
+
+[node name="SpotLight3D" parent="FloorLight" index="1" unique_id=1806315879 instance=ExtResource("8_rwx74")]
+unique_name_in_owner = true
+transform = Transform3D(-1, -3.2371824e-14, 8.742277e-08, -5.92033e-09, 0.99770427, -0.06772033, -8.722207e-08, -0.06772033, -0.99770427, 0, 0.8071228, 0.06863713)
+light_color = Color(0, 0.8833332, 1, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 0.0
+spot_range = 5.0
+spot_angle = 75.47
+metadata/_edit_pinned_properties_ = [&"spot_range"]
+
+[node name="LightShaft" parent="." index="1" unique_id=1761265546 instance=ExtResource("9_c2y0j")]
+unique_name_in_owner = true
+transform = Transform3D(1.72, 0, 0, 0, -2.8630959e-08, 2.202, 0, -0.655, -9.625247e-08, 0, 0.8010824, 0.5988523)
+instance_shader_parameters/base_color = Color(0, 0.8833332, 1, 1)
+instance_shader_parameters/shaft_alpha = 0.10000000475
+mesh = SubResource("CylinderMesh_0a5u7")

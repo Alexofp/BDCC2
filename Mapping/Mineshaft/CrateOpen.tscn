@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bi2345r0smxnt"]
+
+[ext_resource type="PackedScene" uid="uid://466xaaxnjrmy" path="res://Mapping/Mineshaft/Crate.tscn" id="1_35dpk"]
+
+[node name="CrateOpen" unique_id=772150005 instance=ExtResource("1_35dpk")]
+
+[node name="CrateTop" parent="Crate" parent_id_path=PackedInt32Array(1883586104) index="1" unique_id=1540144294]
+transform = Transform3D(1, 0, 0, 0, -0.3038224, 0.9527287, 0, -0.9527287, -0.3038224, 0, 0.7099991, -0.48132896)

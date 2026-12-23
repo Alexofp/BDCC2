@@ -1,0 +1,27 @@
+[remap]
+
+importer="streamed_texture_2d"
+type="StreamedTexture2D"
+uid="uid://etdcohboaoeh"
+path.s3tc="res://.godot/imported/Vendomat_Vendomat_ORM.png-cc4ac307979cd80588948c5ba17d8ecb.s3tc.stex"
+path.etc2="res://.godot/imported/Vendomat_Vendomat_ORM.png-cc4ac307979cd80588948c5ba17d8ecb.etc2.stex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://Mapping/Props/Raw/Textures/Vendomat_Vendomat_ORM.png"
+dest_files=["res://.godot/imported/Vendomat_Vendomat_ORM.png-cc4ac307979cd80588948c5ba17d8ecb.s3tc.stex", "res://.godot/imported/Vendomat_Vendomat_ORM.png-cc4ac307979cd80588948c5ba17d8ecb.etc2.stex"]
+
+[params]
+
+compress/high_quality=false
+compress/hdr_compression=1
+compress/normal_map=2
+compress/channel_pack=0
+roughness/mode=3
+roughness/src_normal="uid://dt17bxom10iah"
+streaming/min_lod_override=0
+streaming/max_lod_override=0

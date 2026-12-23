@@ -1,0 +1,1321 @@
+[gd_scene format=3 uid="uid://dh86uixomnuv2"]
+
+[ext_resource type="NavigationMesh" uid="uid://dew3rml7tk1ye" path="res://Maps/Prison/MainHall/MainHallNavmesh.res" id="1_7m8vq"]
+[ext_resource type="Script" uid="uid://dvdbnesbskccs" path="res://Game/Systems/ReflectionProbeHandler/ReflectionProbeConnected.gd" id="1_70v0j"]
+[ext_resource type="PackedScene" uid="uid://u1tvu6naawol" path="res://Mapping/MainHall/MainHallTopFloorBalconyFence.tscn" id="1_qogrl"]
+[ext_resource type="PackedScene" uid="uid://dou27ldgaq4cc" path="res://Mapping/Props/bench.tscn" id="2_70v0j"]
+[ext_resource type="PackedScene" uid="uid://c8u1cn6vj8k0l" path="res://Game/World/AIWanderArea.tscn" id="2_geea4"]
+[ext_resource type="PackedScene" uid="uid://b3251up5khcqc" path="res://Game/World/AILeanLine.tscn" id="3_16uje"]
+[ext_resource type="PackedScene" uid="uid://dlrdtope58f5m" path="res://Mapping/MainHall/MainHallConcreteMidPlatform12x12.tscn" id="3_by311"]
+[ext_resource type="PackedScene" uid="uid://dhbu8i506nmte" path="res://Mapping/Props/VendomatGeneral.tscn" id="4_7m8vq"]
+[ext_resource type="PackedScene" uid="uid://c24n0yg58dmg" path="res://Game/MappingElements/Lights/MappingSpotlight.tscn" id="4_r5xcd"]
+[ext_resource type="PackedScene" uid="uid://ceitp87f3qhlf" path="res://Mapping/Props/stocks.tscn" id="5_2jg2t"]
+[ext_resource type="Script" uid="uid://cq5k5rd3n07s5" path="res://Game/WorldThings/InmateSpawnPoint.gd" id="5_16uje"]
+[ext_resource type="Script" uid="uid://bk8a3rmejmdn" path="res://addons/MyMasterMaterial/Material/MyMasterMaterial.gd" id="6_1qb3n"]
+[ext_resource type="PackedScene" uid="uid://dr674a2drrix4" path="res://Mapping/MainHall/MainHallPillar3x14x20.tscn" id="7_pqyli"]
+[ext_resource type="PackedScene" uid="uid://bk1nepynofvxo" path="res://Mapping/MainHall/MainHallFloor38x38.tscn" id="8_j081g"]
+[ext_resource type="PackedScene" uid="uid://u8fcjehyta1v" path="res://Mapping/MainHall/MainHallMidPlatformRampUp4x4x2.tscn" id="9_7dl5d"]
+[ext_resource type="PackedScene" uid="uid://bc4l1evqsuikp" path="res://Mapping/MainHall/MainHallRampDown4x4x2.tscn" id="10_gw4r0"]
+[ext_resource type="PackedScene" uid="uid://hvxvxofvi17a" path="res://Mapping/MainHall/MainHallBottomPlatform12x12.tscn" id="11_avt6u"]
+[ext_resource type="PackedScene" uid="uid://b8uklfkrx7jau" path="res://Mapping/MainHall/MainHallBottomPlatformWalls12x12.tscn" id="12_geea4"]
+[ext_resource type="PackedScene" uid="uid://23ihmvo2k7uc" path="res://Mapping/MainHall/MainHallConcreteStairs4x8x6.tscn" id="13_16uje"]
+[ext_resource type="PackedScene" uid="uid://cjdbxsb5fmuaa" path="res://Mapping/MainHall/MainHallSlopedWallTwoEntrances32x4x6.tscn" id="14_7m8vq"]
+[ext_resource type="PackedScene" uid="uid://33xoyl5g3frd" path="res://Mapping/MainHall/MainHallSlopedWallCorner5x5x6.tscn" id="15_v8tc3"]
+[ext_resource type="PackedScene" uid="uid://dvb61yfgvboql" path="res://Mapping/Walls/DoorA6x4NoDoor.tscn" id="16_6tbdq"]
+[ext_resource type="PackedScene" uid="uid://cnnholgmynh68" path="res://Mapping/Walls/DoorA6x4Closed.tscn" id="17_fqaf8"]
+[ext_resource type="PackedScene" uid="uid://b7ucyorle2wop" path="res://Mapping/MainHall/MainHallSlopedWallMidEntrance32x4x6.tscn" id="18_0wo1i"]
+[ext_resource type="PackedScene" uid="uid://dfps3yn1v7occ" path="res://Mapping/MainHall/MainHallSlopedWall32x4x6.tscn" id="19_33us8"]
+[ext_resource type="PackedScene" uid="uid://bogc0jpddhtoj" path="res://Mapping/MainHall/MainHallTopLevelFloor54x54.tscn" id="20_k07n6"]
+[ext_resource type="PackedScene" uid="uid://boyynx0uggnl8" path="res://Mapping/MainHall/MainHallTopFloorArch9x1x8.tscn" id="21_fg2tu"]
+[ext_resource type="PackedScene" uid="uid://babbli21sq36o" path="res://Mapping/MainHall/MainHallTopFloorBorder6x05x1.tscn" id="22_domj3"]
+[ext_resource type="PackedScene" uid="uid://vxkgqyifk3u8" path="res://Mapping/MainHall/MainHallTopFloorTallCorner5x5x8.tscn" id="23_ke8cf"]
+[ext_resource type="PackedScene" uid="uid://vdbs7d21pgkq" path="res://Mapping/MainHall/MainHallTopFloorWallEntrance12x05x15.tscn" id="24_u8xt8"]
+[ext_resource type="PackedScene" uid="uid://buuixopq3ai0q" path="res://Mapping/MainHall/MainHallTopFloorWall12x05x15.tscn" id="25_yw7cs"]
+[ext_resource type="PackedScene" uid="uid://df8yokeya6u40" path="res://Mapping/MainHall/MainHallTopFloorWallCorner9x9x15.tscn" id="26_2bary"]
+[ext_resource type="PackedScene" uid="uid://cpwsgkgw72eg6" path="res://Mapping/MainHall/MainHallTopFloorCeilingWall12x10x6.tscn" id="27_w25x3"]
+[ext_resource type="PackedScene" uid="uid://owhipqu0c4o6" path="res://Mapping/MainHall/MainHallTopFloorCeilingWallCorner9x9x6.tscn" id="28_c73tj"]
+[ext_resource type="PackedScene" uid="uid://610qr60do5vv" path="res://Mapping/MainHall/MainHallCeiling56x56.tscn" id="29_jay6d"]
+[ext_resource type="PackedScene" uid="uid://bh7cch2v7hbw8" path="res://Mapping/MainHall/MainHallCeilingGiantLamp18x18.tscn" id="30_446xi"]
+[ext_resource type="PackedScene" uid="uid://dpsmsys8mvk2l" path="res://Mapping/MainHall/MainHallBigScreen19x6x8.tscn" id="31_32qaa"]
+[ext_resource type="PackedScene" uid="uid://d0sy1waewt3m2" path="res://Mapping/MainHall/MainHallBigScreenHolder6x5x16.tscn" id="32_fx6jl"]
+[ext_resource type="PackedScene" uid="uid://bn5nodo7hbsal" path="res://Mapping/MainHall/MainHallTopFloorBalcony8x16.tscn" id="33_hsdcq"]
+[ext_resource type="PackedScene" uid="uid://b5dxsylsvtspo" path="res://Mapping/MainHall/MainHallConcreteMidPlatformFence.tscn" id="34_3to8l"]
+[ext_resource type="PackedScene" uid="uid://1a8t700w04rl" path="res://Mapping/Decals/DecalNum4.tscn" id="35_17qh8"]
+[ext_resource type="PackedScene" uid="uid://dd3jjfix6elji" path="res://Mapping/Decals/DecalNum5.tscn" id="36_4f7mx"]
+[ext_resource type="PackedScene" uid="uid://dsortj5snuyni" path="res://Mapping/MainHall/MainHallConcreteStairsFence.tscn" id="37_dafvw"]
+[ext_resource type="PackedScene" uid="uid://b3ihi4a7810jp" path="res://Mapping/MainHall/MainHallConcreteStairsMarkings.tscn" id="38_2a1qu"]
+[ext_resource type="PackedScene" uid="uid://0n78numkv3th" path="res://Mapping/MainHall/MainHallConcreteMidPlatformMarkings.tscn" id="39_fgikp"]
+[ext_resource type="PackedScene" uid="uid://x6t44olcybv7" path="res://Mapping/MainHall/MainHallBigFloorSideMarking.tscn" id="40_gxjsl"]
+[ext_resource type="PackedScene" uid="uid://b5lxy0t0lf2aq" path="res://Mapping/Decals/DecalArrowWhite.tscn" id="41_m7jyc"]
+[ext_resource type="PackedScene" uid="uid://lud2p8ckgh7g" path="res://Mapping/MainHall/MainHallSlopedWallEntrance.tscn" id="42_dmmku"]
+[ext_resource type="PackedScene" uid="uid://j4fn8j8wxsbh" path="res://Mapping/MainHall/MainHallTopFloorBalconyMarkings.tscn" id="43_ehghu"]
+[ext_resource type="PackedScene" uid="uid://c5qw6lii6gf8a" path="res://Mapping/Floors/FloorTile4x4.tscn" id="48_v8tc3"]
+[ext_resource type="PackedScene" uid="uid://bhyhtvnssxqgl" path="res://Mapping/Floors/FloorTile2x2.tscn" id="49_6tbdq"]
+[ext_resource type="PackedScene" uid="uid://b25k4g328a0jh" path="res://Mapping/Floors/FloorTile1x1.tscn" id="50_fqaf8"]
+[ext_resource type="PackedScene" uid="uid://cyqosc5s4pb7" path="res://Mapping/Walls/WallA4x4.tscn" id="51_0wo1i"]
+[ext_resource type="PackedScene" uid="uid://bje3wtdsfumtw" path="res://Mapping/Walls/WallA2x4.tscn" id="52_33us8"]
+[ext_resource type="PackedScene" uid="uid://bhcye3dmeh5hu" path="res://Mapping/Walls/WallA2x1.tscn" id="53_k07n6"]
+[ext_resource type="PackedScene" uid="uid://06pfnmb305cv" path="res://Mapping/Props/WallLight.tscn" id="54_fg2tu"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_bkld8"]
+
+[sub_resource type="Shader" id="Shader_ksl72"]
+code = "shader_type spatial;
+
+
+
+render_mode
+blend_mix,
+#ifdef MY_ALPHASUPPORT
+depth_prepass_alpha,
+#endif
+depth_draw_opaque,
+#ifdef MY_TOONSHADING
+diffuse_toon,
+#else
+diffuse_burley,
+#endif
+specular_schlick_ggx,
+#ifdef MY_SUBSURFACESCATTER_SKIN
+sss_mode_skin,
+#endif
+#ifdef MY_UNSHADED
+unshaded,
+#endif
+#ifdef MY_DOUBLESIDED
+cull_disabled
+#else
+cull_back
+#endif
+;
+
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+#ifdef MY_NORMAL_MAP
+uniform sampler2D texture_normal : hint_roughness_normal, filter_linear_mipmap, repeat_enable;
+#endif
+#ifdef MY_BENT_NORMAL_MAP
+uniform sampler2D texture_bent_normal : hint_roughness_normal, filter_linear_mipmap, repeat_enable;
+#endif
+#ifdef MY_PBR_TREE_TEXTURES
+uniform sampler2D texture_ambient_occlusion : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
+uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
+#endif
+#ifdef MY_PBR_ORM
+uniform sampler2D texture_orm : hint_roughness_g, filter_linear_mipmap, repeat_enable;
+#endif
+#ifdef MY_PBR_EmissionTexture
+uniform sampler2D texture_emission : source_color, hint_default_black, filter_linear_mipmap, repeat_enable;
+#endif
+
+uniform vec4 albedo : source_color = vec4(1.0);
+uniform float normal_scale : hint_range(-16.0, 16.0) = 1.0;
+uniform float ao_light_affect : hint_range(0.0, 1.0, 0.01) = 0.0;
+uniform float ao_mult : hint_range(0.0, 2.0, 0.01) = 1.0;
+uniform float roughness : hint_range(0.0, 2.0) = 1.0;
+uniform float specular : hint_range(0.0, 1.0, 0.01) = 0.5;
+uniform float metallic : hint_range(0.0, 2.0, 0.01) = 1.0;
+//#define MY_PBR_EMISSION
+#ifdef MY_PBR_EMISSION
+uniform vec3 emission : source_color = vec3(1.0);
+uniform float emission_energy : hint_range(0.0, 20.0, 0.01) = 1.0;
+#endif
+
+#ifdef MY_PBR_CLEARCOAT
+uniform float clearcoat : hint_range(0.0, 1.0, 0.01) = 1.0;
+uniform float clearcoat_roughness : hint_range(0.0, 1.0, 0.01) = 0.5;
+#endif
+
+#ifdef MY_PBR_ANISOTROPY
+uniform float anisotropy_ratio : hint_range(0.0, 1.0, 0.01) = 0.0;
+uniform sampler2D texture_anisotropy_flowmap : hint_anisotropy, filter_linear_mipmap, repeat_enable;
+#endif
+
+#ifdef MY_ALPHAMASK
+uniform sampler2D texture_alpha : hint_default_black, filter_nearest, repeat_enable;
+#endif
+#ifdef MY_ALPHATEST
+uniform float alpha_scissor_threshold : hint_range(0.0, 1.0, 0.001) = 0.5;
+#endif
+
+#ifdef MY_RIMLIGHT
+uniform float rim : hint_range(0.0, 3.0, 0.01) = 1.0;
+uniform float rim_tint : hint_range(0.0, 1.0, 0.01) = 0.5;
+//uniform sampler2D texture_rim : hint_default_white, filter_linear_mipmap, repeat_enable;
+#endif
+
+#ifdef MY_SUBSURFACESCATTER
+uniform float subsurface_scattering_strength : hint_range(0.0, 1.0, 0.01) = 0.5;
+//uniform sampler2D texture_subsurface_scattering : hint_default_white, filter_linear_mipmap, repeat_enable;
+#endif
+
+#ifdef MY_BACKLIGHT
+uniform vec4 backlight : source_color = vec4(0.3, 0.24, 0.24, 1.0);
+//uniform sampler2D texture_backlight : hint_default_black, filter_linear_mipmap, repeat_enable;
+#endif
+
+uniform vec3 uv1_scale = vec3(1.0, 1.0, 1.0);
+uniform vec3 uv1_offset = vec3(0.0);
+//uniform vec3 uv2_scale = vec3(1.0, 1.0, 1.0);
+//uniform vec3 uv2_offset = vec3(0.0);
+
+#ifdef MY_FRESHNEL
+uniform float freshnel_width : hint_range(0.0, 30.0, 0.1) = 5.0;
+uniform float freshnel_mod : hint_range(0.0, 1.0, 0.01) = 0.1;
+uniform vec4 freshnel_color : source_color = vec4(0.0,0.0,0.0,1.0);
+
+float fresnel(float amount, vec3 normal, vec3 view)
+{
+	return pow((1.0 - clamp(dot(normalize(normal), normalize(view))-freshnel_mod, 0.0, 1.0 )), amount);
+}
+#endif
+
+//#define MY_COLORMASK
+#ifdef MY_COLORMASK
+uniform sampler2D texture_color_mask : hint_default_transparent, filter_linear_mipmap, repeat_enable;
+uniform vec4 color_mask_r : source_color = vec4(1.0, 0.0, 0.0, 1.0);
+uniform vec4 color_mask_g : source_color = vec4(0.0, 1.0, 0.0, 1.0);
+uniform vec4 color_mask_b : source_color = vec4(0.0, 0.0, 1.0, 1.0);
+#endif
+
+//#define MY_COLORMASKALBEDO
+#ifdef MY_COLORMASKALBEDO
+uniform sampler2D texture_color_mask : hint_default_transparent, filter_linear_mipmap, repeat_enable;
+uniform vec4 color_mask_r : source_color = vec4(1.0, 0.0, 0.0, 1.0);
+uniform vec4 color_mask_g : source_color = vec4(0.0, 1.0, 0.0, 1.0);
+uniform vec4 color_mask_b : source_color = vec4(0.0, 0.0, 1.0, 1.0);
+#endif
+
+//#define MY_GLOBALDETAILROUGHMAP
+#ifdef MY_GLOBALDETAILROUGHMAP
+uniform sampler2D texture_detail_rough_global : hint_roughness_b, filter_linear_mipmap, repeat_enable;
+uniform float detail_rough_scale : hint_range(0.01, 100.0, 0.01) = 1.0;
+uniform float detail_rough_blend : hint_range(0.01, 3.0, 0.01) = 1.0;
+
+#endif
+//#define MY_GLOBALDETAILMAP
+#ifdef MY_GLOBALDETAILMAP
+uniform sampler2D texture_detail_normal_global : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform float detail_normal_scale : hint_range(0.01, 100.0, 0.01) = 1.0;
+uniform float detail_normal_blend : hint_range(0.01, 3.0, 0.01) = 1.0;
+
+vec3 _simple_normal_blend(vec3 b, vec3 d) {
+	return vec3(b.xy + d.xy - 0.5, 1.0);
+}
+
+vec3 udm_normal_blend(vec3 b, vec3 d) {
+	b = b*2.0 - 1.0;
+	d = d*2.0 - 1.0;
+	vec3 r = vec3(b.xy + d.xy, b.z);
+	r = normalize(r);
+	return r*0.5 + 0.5;
+}
+#endif
+
+//#define MY_OUTLINE
+#ifdef MY_OUTLINE
+uniform vec4 outline_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform float outline_thickness : hint_range(0.0, 1.0) = 0.8;
+#endif
+
+#ifdef MY_EDGE_OUTLINE_1
+uniform float outline1_thickness : hint_range(0.0, 1000.0, 0.01) = 1.0;
+uniform float outline1_contrast : hint_range(0.0, 5.0, 0.01) = 1.0;
+uniform vec4 outline1_color : source_color;
+#endif
+#ifdef MY_EDGE_OUTLINE_2
+uniform float outline2_thickness : hint_range(0.0, 1000.0, 0.01) = 1.0;
+uniform float outline2_contrast : hint_range(0.0, 5.0, 0.01) = 1.0;
+uniform vec4 outline2_color : source_color;
+#endif
+
+//#define MY_MESSLAYER
+#ifdef MY_MESSLAYER
+uniform sampler2D texture_mess_layer: source_color, hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform float messLayerScale : hint_range(0.0, 10.0) = 1.0;
+
+uniform sampler2D texture_mess_mask: hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 messColor : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform float messRoughness : hint_range(0.0, 1.0) = 0.0;
+uniform float messScroll : hint_range(0.0, 1.0) = 0.0;
+
+uniform float messCutoff : hint_range(0.0, 1.0) = 0.0;
+uniform float messSmoothSize : hint_range(0.0, 1.0) = 0.1;
+#endif
+
+//#define MY_EXTRA_LAYER
+#ifdef MY_EXTRA_LAYER
+uniform vec4 extra_albedo : source_color = vec4(1.0);
+uniform sampler2D texture_extra_albedo : source_color, filter_linear_mipmap, repeat_enable, hint_default_transparent;
+uniform sampler2D texture_extra_normal : hint_roughness_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D texture_extra_orm : hint_roughness_g, filter_linear_mipmap, repeat_enable;
+	#ifdef MY_RIMLIGHT
+uniform float extra_rim : hint_range(0.0, 100.0, 0.01) = 1.0;
+uniform float extra_rim_tint : hint_range(0.0, 1.0, 0.01) = 0.5;
+	#endif
+#endif
+
+// ratio 0.0 returns 0.0
+// ratio 0.5 returns value*0.5
+// ratio 1.0 returns value
+// ratio 1.5 returns value*0.5 + 0.5
+// ratio 2.0 returns 1.0
+float bilinearLerp(float value, float ratio) {
+	return value * (clamp(ratio, 0.0, 1.0) - clamp(-1.0+ratio, 0.0, 1.0)) + 1.0 * max(ratio-1.0, 0.0);
+}
+
+void vertex() {
+	UV = UV * uv1_scale.xy + uv1_offset.xy;
+}
+
+void fragment() {
+	vec2 base_uv = UV;
+
+#ifdef MY_UV_BASED_DISCARD
+	if(base_uv.y < 0.0)
+		discard;
+#endif
+
+	vec4 albedo_tex = texture(texture_albedo, base_uv);
+	vec4 orm_tex = vec4(1.0, 1.0, 0.0, 1.0);
+#ifdef MY_PBR_ORM
+	orm_tex = texture(texture_orm, base_uv);
+#endif
+#ifdef MY_PBR_TREE_TEXTURES
+	orm_tex = vec4(texture(texture_ambient_occlusion, base_uv).r, texture(texture_roughness, base_uv).r, texture(texture_metallic, base_uv).r, 1.0);
+#endif
+#ifdef MY_PBR_ORME
+	vec3 emission_tex = vec3(orm_tex.a);
+#endif
+#ifdef MY_PBR_EmissionTexture
+	vec3 emission_tex = texture(texture_emission, base_uv).rgb;
+#endif
+#ifdef MY_PBR_EMISSION
+	EMISSION = emission_tex * emission * emission_energy;
+#endif
+
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+#ifdef MY_NORMAL_MAP
+	NORMAL_MAP = texture(texture_normal, base_uv).rgb;
+#endif
+#ifdef MY_BENT_NORMAL_MAP
+	BENT_NORMAL_MAP = texture(texture_bent_normal, base_uv).rgb;
+#endif
+
+	AO = bilinearLerp(orm_tex.r, ao_mult);
+	ROUGHNESS = bilinearLerp(orm_tex.g, roughness);
+	METALLIC = bilinearLerp(orm_tex.b, metallic);
+
+	NORMAL_MAP_DEPTH = normal_scale;
+	AO_LIGHT_AFFECT = ao_light_affect;
+	SPECULAR = specular;
+
+#ifdef MY_PBR_CLEARCOAT
+	CLEARCOAT = clearcoat;
+	CLEARCOAT_ROUGHNESS = clearcoat_roughness;
+#endif
+
+#ifdef MY_PBR_ANISOTROPY
+	vec3 anisotropy_tex = texture(texture_anisotropy_flowmap, base_uv).rga;
+	ANISOTROPY = anisotropy_ratio * anisotropy_tex.b;
+	ANISOTROPY_FLOW = anisotropy_tex.rg * 2.0 - 1.0;
+#endif
+
+#ifdef MY_ALBEDO_MATCAP
+{
+	//vec2 matcapUV = (NORMAL.xy * vec2(0.5, -0.5) + vec2(0.5, 0.5));
+	//ALBEDO = texture(texture_albedo, matcapUV).rgb * albedo.rgb;
+
+	// With normal map support
+	vec3 normalV = mat3(TANGENT, BINORMAL, NORMAL) * (NORMAL_MAP.xyz*2.0-1.0);
+	vec2 matcapUV = (normalV.xy * vec2(0.5, -0.5) + vec2(0.5, 0.5));
+	ALBEDO = texture(texture_albedo, matcapUV).rgb * albedo.rgb;
+}
+#endif
+
+#ifdef MY_COLORMASK
+{
+	vec4 colormask_tex = texture(texture_color_mask, base_uv);
+
+	float maskSum = colormask_tex.r + colormask_tex.g + colormask_tex.b;
+	maskSum = max(maskSum, 1.0);
+	colormask_tex.rgb /= maskSum;
+
+	vec4 color_r = color_mask_r;
+	vec4 color_g = color_mask_g;
+	vec4 color_b = color_mask_b;
+
+    vec4 colormask_result = vec4(0.0);
+	colormask_result += colormask_tex.r*color_r*color_r.a;
+	colormask_result += colormask_tex.g*color_g*color_g.a;
+	colormask_result += colormask_tex.b*color_b*color_b.a;
+
+	colormask_result.a *= colormask_tex.a;
+
+	ALBEDO.rgb = mix(ALBEDO.rgb, colormask_result.rgb, colormask_result.a);
+}
+#endif
+
+#ifdef MY_COLORMASKALBEDO
+{
+	vec4 colormask_tex = texture(texture_color_mask, base_uv);
+
+	float maskSum = colormask_tex.r + colormask_tex.g + colormask_tex.b;
+	maskSum = max(maskSum, 1.0);
+	colormask_tex.rgb /= maskSum;
+
+	vec4 color_r = color_mask_r;
+	vec4 color_g = color_mask_g;
+	vec4 color_b = color_mask_b;
+
+    vec4 colormask_result = vec4(0.0);
+	colormask_result += colormask_tex.r*color_r*color_r.a;
+	colormask_result += colormask_tex.g*color_g*color_g.a;
+	colormask_result += colormask_tex.b*color_b*color_b.a;
+
+	colormask_result.a = colormask_tex.a;
+	
+	ALPHA = colormask_result.a;
+	ALBEDO = colormask_result.rgb;
+	//ALBEDO.rgb = mix(ALBEDO.rgb, colormask_result.rgb, colormask_result.a);
+}
+#endif
+
+#ifdef MY_FRESHNEL
+	// Freshnel: Enabled
+	float basic_fresnel = fresnel(freshnel_width, NORMAL, VIEW);
+	basic_fresnel = smoothstep(0.0, 1.0, basic_fresnel); //0.5 magic number seems to give the most intuitive control
+	ALBEDO = mix(ALBEDO, freshnel_color.rgb, basic_fresnel*freshnel_color.a);// - basic_fresnel;
+#endif
+
+#ifdef MY_RIMLIGHT
+	// Rim: Enabled
+	//vec2 rim_tex = texture(texture_rim, base_uv).xy;
+	RIM = rim;// * rim_tex.x;// - basic_fresnel*2.5;
+	RIM_TINT = rim_tint;// * rim_tex.y;
+#endif
+
+#ifdef MY_SUBSURFACESCATTER
+	// Subsurface Scattering: Enabled
+	//float sss_tex = texture(texture_subsurface_scattering, base_uv).r;
+	SSS_STRENGTH = subsurface_scattering_strength;// * sss_tex;
+#endif
+
+#ifdef MY_BACKLIGHT
+	// Backlight: Enabled
+	//vec3 backlight_tex = texture(texture_backlight, base_uv).rgb;
+	BACKLIGHT = (backlight.rgb);// + backlight_tex);
+#endif
+
+#ifdef MY_ALPHAMASK
+	vec4 alpha_tex = texture(texture_alpha, base_uv);
+	ALPHA *= (1.0 - alpha_tex.r);
+#endif
+#ifdef MY_ALPHATEST
+	ALPHA_SCISSOR_THRESHOLD = alpha_scissor_threshold;
+	ALPHA *= albedo.a * albedo_tex.a;
+#endif
+
+#ifdef MY_ALPHASUPPORT
+	ALPHA *= albedo_tex.a*albedo.a;
+#endif
+
+#ifdef MY_GLOBALDETAILMAP
+	vec3 detail_norm_tex_global = texture(texture_detail_normal_global, base_uv*detail_normal_scale).rgb; // base_uv
+	detail_norm_tex_global = mix(vec3(0.5,0.5,1.0), detail_norm_tex_global, detail_normal_blend);
+	NORMAL_MAP = udm_normal_blend(NORMAL_MAP, detail_norm_tex_global); //_simple_normal_blend
+#endif
+
+#ifdef MY_GLOBALDETAILROUGHMAP
+	vec3 detail_rough_tex_global = texture(texture_detail_rough_global, base_uv*detail_rough_scale).rgb; // base_uv
+	detail_rough_tex_global.g = detail_rough_tex_global.g * (detail_rough_blend) + 1.0 - detail_rough_blend;
+
+	//detail_rough_tex_global.rgb = mix(vec3(0.5,0.5,1.0), detail_norm_tex_global, detail_normal_blend);
+	//NORMAL_MAP = udm_normal_blend(NORMAL_MAP, detail_norm_tex_global); //_simple_normal_blend
+	ROUGHNESS *= detail_rough_tex_global.g;
+#endif
+
+#ifdef MY_EXTRA_LAYER
+{
+	vec4 extra_albedo_tex = texture(texture_extra_albedo, base_uv);
+	vec4 extra_final_albedo = extra_albedo * extra_albedo_tex;
+	vec3 extra_normal_tex = texture(texture_extra_normal, base_uv).rgb;
+	vec4 extra_orm_tex = texture(texture_extra_orm, base_uv);
+
+	ALBEDO = mix(ALBEDO, extra_final_albedo.rgb, extra_final_albedo.a);
+	NORMAL_MAP = mix(NORMAL_MAP, extra_normal_tex.rgb, extra_final_albedo.a);
+	AO = mix(AO, extra_orm_tex.r, extra_final_albedo.a);
+	ROUGHNESS = mix(ROUGHNESS, extra_orm_tex.g, extra_albedo_tex.a);
+	METALLIC = mix(METALLIC, extra_orm_tex.b, extra_final_albedo.a);
+#ifdef MY_RIMLIGHT
+	RIM = mix(RIM, extra_rim, extra_final_albedo.a);
+	RIM_TINT = mix(RIM_TINT, extra_rim_tint, extra_final_albedo.a);
+#endif
+#ifdef MY_SUBSURFACESCATTER
+	SSS_STRENGTH = mix(SSS_STRENGTH, 0.0, extra_final_albedo.a);
+#endif
+}
+#endif
+
+#ifdef MY_MESSLAYER
+
+	vec4 mess_tex = texture(texture_mess_layer, (base_uv + vec2(messScroll*3.3, messScroll) - vec2(0.0, TIME*0.001))*messLayerScale);
+	vec4 mess_mask_tex = texture(texture_mess_mask, base_uv);
+
+	float messValue = mess_tex.a;
+	float messAlphaAlpha = smoothstep(messCutoff, messCutoff + messSmoothSize, messValue * (1.0 - messSmoothSize) + messSmoothSize);
+
+	float messAlpha = mess_tex.a * mess_mask_tex.r * messColor.a * messAlphaAlpha;
+
+	ALBEDO = mix(ALBEDO, mess_tex.rgb*messColor.rgb, messAlpha);
+	ROUGHNESS = mix(ROUGHNESS, messRoughness, messAlpha);
+
+	BACKLIGHT = mix(BACKLIGHT, vec3(0.5, 0.5, 0.5), messAlpha);
+	//SPECULAR = 3.0;//mix(SPECULAR, 30.0, min(messAlpha*3.0, 1.0));
+	//RIM = mix(RIM, 1.0, messAlpha);
+	//RIM_TINT = mix(RIM_TINT, 1.0, messAlpha);
+#endif
+
+#ifdef MY_EDGE_OUTLINE
+{
+	vec3 nOutline = normalize(NORMAL);
+	vec3 dxOutline = dFdx(nOutline);
+	vec3 dyOutline = dFdy(nOutline);
+	float edgeOutline = dot(dxOutline, dxOutline) + dot(dyOutline, dyOutline);
+	edgeOutline /= dot(VERTEX, VERTEX);
+	edgeOutline /= (VIEWPORT_SIZE.x / VIEWPORT_SIZE.y);
+
+#ifdef MY_EDGE_OUTLINE_1
+	{
+		float finalOutline = edgeOutline * outline1_thickness;
+		finalOutline = (finalOutline - 0.5) * outline1_contrast + 0.5;
+		ALBEDO = mix(ALBEDO, outline1_color.rgb, clamp(finalOutline * outline1_color.a, 0.0, 1.0));
+	}
+#endif
+#ifdef MY_EDGE_OUTLINE_2
+	{
+		float finalOutline = edgeOutline * outline2_thickness;
+		finalOutline = (finalOutline - 0.5) * outline2_contrast + 0.5;
+		ALBEDO = mix(ALBEDO, outline2_color.rgb, clamp(finalOutline * outline2_color.a, 0.0, 1.0));
+	}
+#endif
+}
+#endif
+
+#ifdef MY_OUTLINE
+{
+	float rimOutline = 1.0 - max(dot(NORMAL, VIEW), 0.0); // VIEW is camera dir
+
+    vec3 nOutline = normalize(NORMAL);
+    vec3 dxOutline = dFdx(nOutline);
+    vec3 dyOutline = dFdy(nOutline);
+    float edgeOutline = dot(dxOutline, dxOutline) + dot(dyOutline, dyOutline);
+	edgeOutline /= dot(VERTEX, VERTEX);
+
+    if (edgeOutline > 0.000001 && rimOutline > outline_thickness) {
+        ALBEDO = mix(ALBEDO, outline_color.rgb, outline_color.a);
+    }
+}
+#endif
+
+}
+
+//#define MY_CUSTOM_SHADING
+#ifdef MY_CUSTOM_SHADING
+uniform float shadow_size = 0.045;
+uniform float shadow_blend = 0.001;
+uniform float shadow_extra_intensity = 0.0;
+uniform vec4 shadow_color : source_color;
+uniform vec4 light_tint : source_color = vec4(0.5, 0.5, 0.5, 1.0);
+uniform float rimlight_size = 0.921;
+uniform float rimlight_blend = 0.01;
+uniform vec4 rimlight_color : source_color;
+uniform vec3 normal_bias = vec3(0.0);
+uniform vec3 light_bias = vec3(0.0);
+
+float light_fresnel(float amount, vec3 normal, vec3 view)
+{
+	return pow((1.0 - clamp(dot(normalize(normal), normalize(view)), 0.0, 1.0 )), amount);
+}
+
+void light(){
+	float NdotL = dot(NORMAL + normal_bias, LIGHT + light_bias);
+
+	float rounded = smoothstep(shadow_size, shadow_blend + shadow_size, NdotL);
+	rounded = mix(1.0, rounded, shadow_color.a);
+	float one_minus = 1.0 - rounded;
+	vec3 mult1 = LIGHT_COLOR * rounded * light_tint.rgb * ATTENUATION;
+	vec3 mult2 = (one_minus * 1.4 * shadow_color.rgb) - shadow_extra_intensity;
+	vec3 add1 = mult1 + mult2;
+
+	float add3  = rimlight_blend + rimlight_size;
+	float basic_fresnel = light_fresnel(1.0, NORMAL, VIEW);
+	float smoothed = smoothstep(rimlight_size, add3, basic_fresnel);
+
+	vec3 add2 = add1 + smoothed * rimlight_color.rgb;
+	DIFFUSE_LIGHT += ALBEDO * add2;
+}
+#endif"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1a42m"]
+render_priority = 0
+shader = SubResource("Shader_ksl72")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 0.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.999999955296
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+script = ExtResource("6_1qb3n")
+metadata/_custom_type_script = "uid://bk8a3rmejmdn"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xlob5"]
+render_priority = 0
+shader = SubResource("Shader_ksl72")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 0.999999977648
+shader_parameter/roughness = 0.1450000068875
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+script = ExtResource("6_1qb3n")
+metadata/_custom_type_script = "uid://bk8a3rmejmdn"
+
+[node name="MainHall" type="Node3D" unique_id=64269452 groups=["Navmesh"]]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1177578890]
+visible = false
+navigation_mesh = ExtResource("1_7m8vq")
+
+[node name="Useful" type="Node3D" parent="." unique_id=44812611]
+
+[node name="ReflectionProbe5" type="ReflectionProbe" parent="Useful" unique_id=1624546703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.78663, 0)
+size = Vector3(58.07007, 27.357172, 58.588867)
+origin_offset = Vector3(0, -4.985, 0)
+box_projection = true
+interior = true
+ambient_color = Color(0.3665946, 0.3665946, 0.36659458, 1)
+script = ExtResource("1_70v0j")
+metadata/_custom_type_script = "uid://dvdbnesbskccs"
+
+[node name="ReflectionProbe6" type="ReflectionProbe" parent="Useful" unique_id=222792739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6655073, 0)
+size = Vector3(12.751709, 5.0671997, 12.604492)
+box_projection = true
+interior = true
+script = ExtResource("1_70v0j")
+metadata/_custom_type_script = "uid://dvdbnesbskccs"
+
+[node name="AIWanderArea12" parent="Useful" unique_id=1166028200 instance=ExtResource("2_geea4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.684826, 0.19999981, -9.447472)
+radius = 4.9702196
+
+[node name="AIWanderArea19" parent="Useful" unique_id=170469856 instance=ExtResource("2_geea4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.184826, 6.2, -12.447472)
+radius = 2.4401562
+
+[node name="AIWanderArea13" parent="Useful" unique_id=137151591 instance=ExtResource("2_geea4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.315174, 0.19999981, 0.05252838)
+radius = 4.9702196
+
+[node name="AIWanderArea17" parent="Useful" unique_id=1313949774 instance=ExtResource("2_geea4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.315174, 7.2, 2.5525284)
+radius = 2.6812358
+
+[node name="AIWanderArea18" parent="Useful" unique_id=14680948 instance=ExtResource("2_geea4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.315174, 7.2, -2.4474716)
+radius = 2.6812358
+
+[node name="AIWanderArea14" parent="Useful" unique_id=72915724 instance=ExtResource("2_geea4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.684826, 0.19999981, 10.052528)
+radius = 5.8748713
+
+[node name="AIWanderArea15" parent="Useful" unique_id=1380358357 instance=ExtResource("2_geea4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1999998, 1)
+radius = 4.9584274
+
+[node name="AIWanderArea16" parent="Useful" unique_id=100882608 instance=ExtResource("2_geea4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8, 0)
+radius = 3.5673149
+
+[node name="AILeanLine14" parent="Useful" unique_id=1319740925 instance=ExtResource("3_16uje")]
+transform = Transform3D(-0.9999999, 0, -2.6464538e-06, 0, 1, 0, 2.6464538e-06, 0, -0.9999999, 9.751631, 0, 17)
+width = 1.535331837762225
+
+[node name="AILeanLine15" parent="Useful" unique_id=67631495 instance=ExtResource("3_16uje")]
+transform = Transform3D(-0.9999999, 0, -2.6464538e-06, 0, 1, 0, 2.6464538e-06, 0, -0.9999999, -10.748367, 0, 17.000053)
+width = 2.889360392317907
+
+[node name="AILeanLine18" parent="Useful" unique_id=1536767560 instance=ExtResource("3_16uje")]
+transform = Transform3D(-0.9999999, 0, -2.6464538e-06, 0, 1, 0, 2.6464538e-06, 0, -0.9999999, 0.25160146, -2, 5.5)
+width = 2.889360392317907
+
+[node name="AILeanLine16" parent="Useful" unique_id=1776085005 instance=ExtResource("3_16uje")]
+transform = Transform3D(-2.6027424e-06, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -2.6027424e-06, -17.000004, 0, 6.484985e-05)
+width = 4.01842667492025
+
+[node name="AILeanLine17" parent="Useful" unique_id=586711466 instance=ExtResource("3_16uje")]
+transform = Transform3D(-2.6027424e-06, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -2.6027424e-06, -27, 6, 8.773804e-05)
+width = 4.01842667492025
+
+[node name="VendomatGeneral" parent="Useful" unique_id=1730975691 instance=ExtResource("4_7m8vq")]
+transform = Transform3D(-0.99999964, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.99999964, 12.751991, -4.7683716e-07, 16.092346)
+metadata/asset_placer_res_id = "uid://dhbu8i506nmte"
+
+[node name="InmateSpawnPoint12" type="Node3D" parent="Useful" unique_id=306063212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 0, 6)
+script = ExtResource("5_16uje")
+canDespawn = false
+metadata/_custom_type_script = "uid://cq5k5rd3n07s5"
+
+[node name="InmateSpawnPoint13" type="Node3D" parent="Useful" unique_id=1573052898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 0, -6.5)
+script = ExtResource("5_16uje")
+canDespawn = false
+metadata/_custom_type_script = "uid://cq5k5rd3n07s5"
+
+[node name="InmateSpawnPoint14" type="Node3D" parent="Useful" unique_id=1190348930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -6.5)
+script = ExtResource("5_16uje")
+canDespawn = false
+metadata/_custom_type_script = "uid://cq5k5rd3n07s5"
+
+[node name="InmateSpawnPoint15" type="Node3D" parent="Useful" unique_id=1715702301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 7)
+script = ExtResource("5_16uje")
+canDespawn = false
+metadata/_custom_type_script = "uid://cq5k5rd3n07s5"
+
+[node name="MainHallTopFloorBalconyFence" parent="." unique_id=486884262 instance=ExtResource("1_qogrl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 6, 0)
+metadata/asset_placer_res_id = "uid://u1tvu6naawol"
+
+[node name="Bench3" parent="." unique_id=660394359 instance=ExtResource("2_70v0j")]
+transform = Transform3D(-2.9802322e-08, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -2.9802322e-08, -15.5, 7, 6)
+colorbase = Color(0.19607843, 0.19607843, 0.19607843, 1)
+color1 = Color(0.4, 0.4, 0.4, 1)
+metadata/asset_placer_res_id = "uid://dou27ldgaq4cc"
+
+[node name="Bench_3" parent="." unique_id=191835588 instance=ExtResource("2_70v0j")]
+transform = Transform3D(-2.9802322e-08, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -2.9802322e-08, -15.5, 7, -6)
+colorbase = Color(0.19607843, 0.19607843, 0.19607843, 1)
+color1 = Color(0.4, 0.4, 0.4, 1)
+metadata/asset_placer_res_id = "uid://dou27ldgaq4cc"
+
+[node name="Bench_5" parent="." unique_id=1790180114 instance=ExtResource("2_70v0j")]
+transform = Transform3D(1.3411045e-07, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, 1.3411045e-07, -17, 7, 6)
+colorbase = Color(0.19607843, 0.19607843, 0.19607843, 1)
+color1 = Color(0.4, 0.4, 0.4, 1)
+metadata/asset_placer_res_id = "uid://dou27ldgaq4cc"
+
+[node name="Bench_6" parent="." unique_id=1803251870 instance=ExtResource("2_70v0j")]
+transform = Transform3D(1.3411045e-07, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, 1.3411045e-07, -17, 7, -6)
+colorbase = Color(0.19607843, 0.19607843, 0.19607843, 1)
+color1 = Color(0.4, 0.4, 0.4, 1)
+metadata/asset_placer_res_id = "uid://dou27ldgaq4cc"
+
+[node name="MainHallConcreteMidPlatform12x122" parent="." unique_id=338481964 instance=ExtResource("3_by311")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+colorbase = Color(0.24840015, 0.24840018, 0.24840012, 1)
+
+[node name="MappingSpotlight" parent="." unique_id=1806315879 instance=ExtResource("4_r5xcd")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 20.708723, 0)
+light_color = Color(0.75, 0.90416664, 1, 1)
+light_energy = 22.0
+light_size = 2.0
+spot_range = 40.0
+spot_angle = 134.99
+
+[node name="Stocks" parent="." unique_id=1580582023 instance=ExtResource("5_2jg2t")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 2, -1)
+colorbase = Color(0.81960785, 0, 0, 1)
+color2 = Color(1, 0.61960787, 0.61960787, 1)
+
+[node name="Stocks2" parent="." unique_id=1923651647 instance=ExtResource("5_2jg2t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2, 1)
+colorbase = Color(0.6117647, 0.18431373, 0.7294118, 1)
+color2 = Color(1, 0.61960787, 0.95686275, 1)
+
+[node name="Stocks3" parent="." unique_id=1877321175 instance=ExtResource("5_2jg2t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2, 1)
+
+[node name="MirrorTest5" type="MeshInstance3D" parent="." unique_id=870201678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.975914, 3.10243, -1)
+mesh = SubResource("SphereMesh_bkld8")
+surface_material_override/0 = SubResource("ShaderMaterial_1a42m")
+
+[node name="MirrorTest6" type="MeshInstance3D" parent="." unique_id=795268831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.975914, 3.10243, -2.0028992)
+mesh = SubResource("SphereMesh_bkld8")
+surface_material_override/0 = SubResource("ShaderMaterial_xlob5")
+
+[node name="MainHallPillar3x14x20" parent="." unique_id=772510140 instance=ExtResource("7_pqyli")]
+transform = Transform3D(-0.9999997, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.9999997, 6, 0, 17.5)
+colorbase = Color(0.20784314, 0.20784314, 0.20784314, 1)
+
+[node name="MainHallPillar3x14x20_1" parent="." unique_id=1616460140 instance=ExtResource("7_pqyli")]
+transform = Transform3D(-0.9999997, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.9999997, -6, 0, 18)
+colorbase = Color(0.20784314, 0.20784314, 0.20784314, 1)
+
+[node name="MainHallPillar3x14x20_2" parent="." unique_id=1754876275 instance=ExtResource("7_pqyli")]
+transform = Transform3D(-2.9802322e-08, 0, 0.9999994, 0, 1, 0, -0.9999994, 0, -2.9802322e-08, -18, 0, 6)
+colorbase = Color(0.20784314, 0.20784314, 0.20784314, 1)
+
+[node name="MainHallPillar3x14x20_3" parent="." unique_id=616281481 instance=ExtResource("7_pqyli")]
+transform = Transform3D(-2.9802322e-08, 0, 0.9999994, 0, 1, 0, -0.9999994, 0, -2.9802322e-08, -18, 0, -6)
+colorbase = Color(0.20784314, 0.20784314, 0.20784314, 1)
+
+[node name="MainHallPillar3x14x20_4" parent="." unique_id=1483364373 instance=ExtResource("7_pqyli")]
+transform = Transform3D(0.9999994, 0, 4.4703484e-08, 0, 1, 0, -4.4703484e-08, 0, 0.9999994, -6, 0, -18)
+colorbase = Color(0.20784314, 0.20784314, 0.20784314, 1)
+
+[node name="MainHallPillar3x14x20_5" parent="." unique_id=964614362 instance=ExtResource("7_pqyli")]
+transform = Transform3D(0.9999994, 0, 4.4703484e-08, 0, 1, 0, -4.4703484e-08, 0, 0.9999994, 6, 0, -18)
+colorbase = Color(0.20784314, 0.20784314, 0.20784314, 1)
+
+[node name="MainHallPillar3x14x20_6" parent="." unique_id=456326801 instance=ExtResource("7_pqyli")]
+transform = Transform3D(4.4703484e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, 4.4703484e-08, 18, 0, -6)
+colorbase = Color(0.20784314, 0.20784314, 0.20784314, 1)
+
+[node name="MainHallPillar3x14x20_7" parent="." unique_id=776090636 instance=ExtResource("7_pqyli")]
+transform = Transform3D(4.4703484e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, 4.4703484e-08, 18, 0, 6)
+colorbase = Color(0.20784314, 0.20784314, 0.20784314, 1)
+
+[node name="MainHallPillar3x14x20_8" parent="." unique_id=831025369 instance=ExtResource("7_pqyli")]
+transform = Transform3D(-0.70710635, 0, -0.7071064, 0, 1, 0, 0.7071064, 0, -0.70710635, 16.5, 4.7683716e-07, 16.5)
+colorbase = Color(0.20784314, 0.20784314, 0.20784314, 1)
+
+[node name="MainHallPillar3x14x20_9" parent="." unique_id=979942821 instance=ExtResource("7_pqyli")]
+transform = Transform3D(-0.7071063, 0, 0.70710635, 0, 1, 0, -0.70710635, 0, -0.7071063, -16.5, 0, 16.5)
+colorbase = Color(0.20784314, 0.20784314, 0.20784314, 1)
+
+[node name="MainHallPillar3x14x20_10" parent="." unique_id=1552578080 instance=ExtResource("7_pqyli")]
+transform = Transform3D(0.70710635, 0, 0.7071063, 0, 1, 0, -0.7071063, 0, 0.70710635, -16.5, 0, -16.5)
+colorbase = Color(0.20784314, 0.20784314, 0.20784314, 1)
+
+[node name="MainHallPillar3x14x20_11" parent="." unique_id=262301782 instance=ExtResource("7_pqyli")]
+transform = Transform3D(0.7071063, 0, -0.70710635, 0, 1, 0, 0.70710635, 0, 0.7071063, 16.5, 0, -16.5)
+colorbase = Color(0.20784314, 0.20784314, 0.20784314, 1)
+
+[node name="MainHallFloor38x38" parent="." unique_id=1760883911 instance=ExtResource("8_j081g")]
+colorbase = Color(1, 1, 1, 1)
+color1 = Color(0.6337567, 0.6337568, 0.6337567, 1)
+
+[node name="MainHallMidPlatformRampUp4x4x2" parent="." unique_id=1966458707 instance=ExtResource("9_7dl5d")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2, -4)
+
+[node name="MainHallRampDown4x4x2" parent="." unique_id=218940010 instance=ExtResource("10_gw4r0")]
+transform = Transform3D(-2.9802322e-08, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -2.9802322e-08, -8.5, 0, 0)
+
+[node name="MainHallRampDown4x4x2_1" parent="." unique_id=4950363 instance=ExtResource("10_gw4r0")]
+transform = Transform3D(-4.4703484e-08, 0, -0.99999946, 0, 1, 0, 0.99999946, 0, -4.4703484e-08, 8.5, 0, 0)
+
+[node name="MainHallBottomPlatform12x12" parent="." unique_id=2127508678 instance=ExtResource("11_avt6u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+
+[node name="MainHallBottomPlatformWalls12x12" parent="." unique_id=1207091957 instance=ExtResource("12_geea4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 5.5)
+
+[node name="MainHallConcreteStairs4x8x6" parent="." unique_id=1206517322 instance=ExtResource("13_16uje")]
+transform = Transform3D(-5.9604645e-08, 0, -0.9999997, 0, 1, 0, 0.9999997, 0, -5.9604645e-08, 20, 6, 0)
+
+[node name="MainHallConcreteStairs4x8x6_1" parent="." unique_id=271187933 instance=ExtResource("13_16uje")]
+transform = Transform3D(0.99999946, 0, -4.4703484e-08, 0, 1, 0, 4.4703484e-08, 0, 0.99999946, 0, 6, -20)
+
+[node name="MainHallConcreteStairs4x8x6_2" parent="." unique_id=1110398279 instance=ExtResource("13_16uje")]
+transform = Transform3D(1.4901161e-08, 0, 0.9999994, 0, 1, 0, -0.9999994, 0, 1.4901161e-08, -20, 6, -11.5)
+
+[node name="MainHallConcreteStairs4x8x6_3" parent="." unique_id=1076157648 instance=ExtResource("13_16uje")]
+transform = Transform3D(1.4901161e-08, 0, 0.9999994, 0, 1, 0, -0.9999994, 0, 1.4901161e-08, -20, 6, 11.5)
+
+[node name="MainHallSlopedWallTwoEntrances32x4x6" parent="." unique_id=1678246955 instance=ExtResource("14_7m8vq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17)
+
+[node name="MainHallSlopedWallCorner5x5x6" parent="." unique_id=100003867 instance=ExtResource("15_v8tc3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -17)
+metadata/asset_placer_res_id = "uid://33xoyl5g3frd"
+
+[node name="MainHallSlopedWallCorner5x5x6_1" parent="." unique_id=1460195882 instance=ExtResource("15_v8tc3")]
+transform = Transform3D(-2.9802322e-08, 0, 0.99999964, 0, 1, 0, -0.99999964, 0, -2.9802322e-08, -17, 4.7683716e-07, -17)
+metadata/asset_placer_res_id = "uid://33xoyl5g3frd"
+
+[node name="DoorA6x4NoDoor" parent="." unique_id=2023699424 instance=ExtResource("16_6tbdq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -19)
+
+[node name="DoorA6x4Closed_1" parent="." unique_id=772325142 instance=ExtResource("17_fqaf8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -19)
+metadata/asset_placer_res_id = "uid://cnnholgmynh68"
+
+[node name="MainHallSlopedWallMidEntrance32x4x6" parent="." unique_id=1197891432 instance=ExtResource("18_0wo1i")]
+transform = Transform3D(-0.99999946, 0, -4.4703484e-08, 0, 1, 0, 4.4703484e-08, 0, -0.99999946, 0, 0, 17)
+
+[node name="MainHallSlopedWall32x4x6" parent="." unique_id=1397996279 instance=ExtResource("19_33us8")]
+transform = Transform3D(-4.4703484e-08, 0, 0.9999994, 0, 1, 0, -0.9999994, 0, -4.4703484e-08, -17, 0, 0)
+metadata/asset_placer_res_id = "uid://dfps3yn1v7occ"
+
+[node name="MainHallSlopedWall32x4x6_1" parent="." unique_id=1181820092 instance=ExtResource("19_33us8")]
+transform = Transform3D(2.9802322e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, 2.9802322e-08, 17, 0, 0)
+metadata/asset_placer_res_id = "uid://dfps3yn1v7occ"
+
+[node name="MainHallSlopedWallCorner5x5x7" parent="." unique_id=2029641411 instance=ExtResource("15_v8tc3")]
+transform = Transform3D(-0.9999994, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -0.9999994, -17, 0, 17)
+metadata/asset_placer_res_id = "uid://33xoyl5g3frd"
+
+[node name="MainHallSlopedWallCorner5x5x6_2" parent="." unique_id=2078728011 instance=ExtResource("15_v8tc3")]
+transform = Transform3D(4.4703484e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, 4.4703484e-08, 17, 0, 17)
+metadata/asset_placer_res_id = "uid://33xoyl5g3frd"
+
+[node name="MainHallSlopedWallCorner5x5x6_3" parent="." unique_id=1053905008 instance=ExtResource("15_v8tc3")]
+transform = Transform3D(0.9999994, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 0.9999994, 17, 0, -17)
+metadata/asset_placer_res_id = "uid://33xoyl5g3frd"
+
+[node name="DoorA6x4NoDoor2" parent="." unique_id=1814539885 instance=ExtResource("16_6tbdq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19)
+
+[node name="MainHallTopLevelFloor54x54" parent="." unique_id=463344074 instance=ExtResource("20_k07n6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+metadata/asset_placer_res_id = "uid://bogc0jpddhtoj"
+
+[node name="MainHallTopFloorArch9x1x8_1" parent="." unique_id=736178808 instance=ExtResource("21_fg2tu")]
+transform = Transform3D(-2.9802322e-08, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -2.9802322e-08, -21, 6, -12)
+metadata/asset_placer_res_id = "uid://boyynx0uggnl8"
+
+[node name="MainHallTopFloorArch9x1x8_2" parent="." unique_id=918267739 instance=ExtResource("21_fg2tu")]
+transform = Transform3D(-1.4901161e-08, 0, 0.99999976, 0, 1, 0, -0.99999976, 0, -1.4901161e-08, 21, 6, -12)
+metadata/asset_placer_res_id = "uid://boyynx0uggnl8"
+
+[node name="MainHallTopFloorArch9x1x8_3" parent="." unique_id=64755021 instance=ExtResource("21_fg2tu")]
+transform = Transform3D(-1.4901161e-08, 0, 0.99999976, 0, 1, 0, -0.99999976, 0, -1.4901161e-08, 21, 6, 0)
+metadata/asset_placer_res_id = "uid://boyynx0uggnl8"
+
+[node name="MainHallTopFloorArch9x1x8_4" parent="." unique_id=1819594532 instance=ExtResource("21_fg2tu")]
+transform = Transform3D(-1.4901161e-08, 0, 0.99999976, 0, 1, 0, -0.99999976, 0, -1.4901161e-08, 21, 6, 12)
+metadata/asset_placer_res_id = "uid://boyynx0uggnl8"
+
+[node name="MainHallTopFloorArch9x1x8_5" parent="." unique_id=2009660205 instance=ExtResource("21_fg2tu")]
+transform = Transform3D(-1.4901161e-08, 0, 0.99999976, 0, 1, 0, -0.99999976, 0, -1.4901161e-08, -21, 6, 12)
+metadata/asset_placer_res_id = "uid://boyynx0uggnl8"
+
+[node name="MainHallTopFloorArch9x1x8_6" parent="." unique_id=453505083 instance=ExtResource("21_fg2tu")]
+transform = Transform3D(-0.9999996, 0, -7.4505806e-08, 0, 1, 0, 7.4505806e-08, 0, -0.9999996, -12, 6, -21)
+metadata/asset_placer_res_id = "uid://boyynx0uggnl8"
+
+[node name="MainHallTopFloorArch9x1x8_7" parent="." unique_id=1510991069 instance=ExtResource("21_fg2tu")]
+transform = Transform3D(-0.9999996, 0, -7.4505806e-08, 0, 1, 0, 7.4505806e-08, 0, -0.9999996, 0, 6, -21)
+metadata/asset_placer_res_id = "uid://boyynx0uggnl8"
+
+[node name="MainHallTopFloorArch9x1x8_8" parent="." unique_id=849663802 instance=ExtResource("21_fg2tu")]
+transform = Transform3D(-0.9999996, 0, -7.4505806e-08, 0, 1, 0, 7.4505806e-08, 0, -0.9999996, 12, 6, -21)
+metadata/asset_placer_res_id = "uid://boyynx0uggnl8"
+
+[node name="MainHallTopFloorBorder6x05x1" parent="." unique_id=145284395 instance=ExtResource("22_domj3")]
+transform = Transform3D(-0.9999996, 0, -7.4505806e-08, 0, 1, 0, 7.4505806e-08, 0, -0.9999996, 12, 6, -20.5)
+metadata/asset_placer_res_id = "uid://babbli21sq36o"
+
+[node name="MainHallTopFloorBorder6x05x1_1" parent="." unique_id=950560421 instance=ExtResource("22_domj3")]
+transform = Transform3D(-0.9999996, 0, -7.4505806e-08, 0, 1, 0, 7.4505806e-08, 0, -0.9999996, -12, 6, -20.5)
+metadata/asset_placer_res_id = "uid://babbli21sq36o"
+
+[node name="MainHallTopFloorBorder6x05x1_2" parent="." unique_id=1207217817 instance=ExtResource("22_domj3")]
+transform = Transform3D(2.9802322e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, 2.9802322e-08, 21, 6, 12)
+metadata/asset_placer_res_id = "uid://babbli21sq36o"
+
+[node name="MainHallTopFloorBorder6x05x1_3" parent="." unique_id=1188864621 instance=ExtResource("22_domj3")]
+transform = Transform3D(2.9802322e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, 2.9802322e-08, 21, 6.0000005, -12)
+metadata/asset_placer_res_id = "uid://babbli21sq36o"
+
+[node name="MainHallTopFloorTallCorner5x5x8" parent="." unique_id=68461095 instance=ExtResource("23_ke8cf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 5.9999995, -21.5)
+metadata/asset_placer_res_id = "uid://vxkgqyifk3u8"
+
+[node name="MainHallTopFloorTallCorner5x5x8_1" parent="." unique_id=1162234146 instance=ExtResource("23_ke8cf")]
+transform = Transform3D(-4.4703484e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, -4.4703484e-08, 21.5, 6, 21.5)
+metadata/asset_placer_res_id = "uid://vxkgqyifk3u8"
+
+[node name="MainHallTopFloorTallCorner5x5x8_2" parent="." unique_id=1272176192 instance=ExtResource("23_ke8cf")]
+transform = Transform3D(-0.99999946, 0, -1.4901161e-08, 0, 1, 0, 1.4901161e-08, 0, -0.99999946, -21.5, 6, 21.5)
+metadata/asset_placer_res_id = "uid://vxkgqyifk3u8"
+
+[node name="MainHallTopFloorTallCorner5x5x8_3" parent="." unique_id=150616404 instance=ExtResource("23_ke8cf")]
+transform = Transform3D(-1.4901161e-08, 0, 0.99999946, 0, 1, 0, -0.99999946, 0, -1.4901161e-08, -21.5, 6, -21.5)
+metadata/asset_placer_res_id = "uid://vxkgqyifk3u8"
+
+[node name="MainHallTopFloorWallEntrance12x05x15" parent="." unique_id=1696966746 instance=ExtResource("24_u8xt8")]
+transform = Transform3D(-4.4703484e-08, 0, -0.99999946, 0, 1, 0, 0.99999946, 0, -4.4703484e-08, 27, 6, 0)
+metadata/asset_placer_res_id = "uid://vdbs7d21pgkq"
+
+[node name="MainHallTopFloorWall12x05x15" parent="." unique_id=590667473 instance=ExtResource("25_yw7cs")]
+transform = Transform3D(-5.9604645e-08, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, -5.9604645e-08, 27.5, 6, 12)
+metadata/asset_placer_res_id = "uid://buuixopq3ai0q"
+
+[node name="MainHallTopFloorWall12x05x15_1" parent="." unique_id=1373789926 instance=ExtResource("25_yw7cs")]
+transform = Transform3D(-5.9604645e-08, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, -5.9604645e-08, 27.5, 6, -12)
+metadata/asset_placer_res_id = "uid://buuixopq3ai0q"
+
+[node name="MainHallTopFloorWallCorner9x9x15" parent="." unique_id=1711029058 instance=ExtResource("26_2bary")]
+transform = Transform3D(1.0430813e-07, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, 1.0430813e-07, 27, 6, 27)
+metadata/asset_placer_res_id = "uid://df8yokeya6u40"
+
+[node name="MainHallTopFloorWall12x05x15_2" parent="." unique_id=1417737229 instance=ExtResource("25_yw7cs")]
+transform = Transform3D(0.9999994, 0, 4.4703484e-08, 0, 1, 0, -4.4703484e-08, 0, 0.9999994, 12, 6, 27.5)
+metadata/asset_placer_res_id = "uid://buuixopq3ai0q"
+
+[node name="MainHallTopFloorWall12x05x15_3" parent="." unique_id=567813267 instance=ExtResource("25_yw7cs")]
+transform = Transform3D(0.9999994, 0, 4.4703484e-08, 0, 1, 0, -4.4703484e-08, 0, 0.9999994, 0, 6, 27.5)
+metadata/asset_placer_res_id = "uid://buuixopq3ai0q"
+
+[node name="MainHallTopFloorWall12x05x15_4" parent="." unique_id=384707042 instance=ExtResource("25_yw7cs")]
+transform = Transform3D(0.9999994, 0, 4.4703484e-08, 0, 1, 0, -4.4703484e-08, 0, 0.9999994, -12, 6, 27.5)
+metadata/asset_placer_res_id = "uid://buuixopq3ai0q"
+
+[node name="MainHallTopFloorWallCorner9x9x15_1" parent="." unique_id=1577910391 instance=ExtResource("26_2bary")]
+transform = Transform3D(-0.9999994, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -0.9999994, -27, 6, 27)
+metadata/asset_placer_res_id = "uid://df8yokeya6u40"
+
+[node name="MainHallTopFloorWall12x05x15_5" parent="." unique_id=328750417 instance=ExtResource("25_yw7cs")]
+transform = Transform3D(2.9802322e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, 2.9802322e-08, -27.5, 6, 12)
+metadata/asset_placer_res_id = "uid://buuixopq3ai0q"
+
+[node name="MainHallTopFloorWall12x05x15_6" parent="." unique_id=1294278499 instance=ExtResource("25_yw7cs")]
+transform = Transform3D(2.9802322e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, 2.9802322e-08, -27.5, 6, 0)
+metadata/asset_placer_res_id = "uid://buuixopq3ai0q"
+
+[node name="MainHallTopFloorWall12x05x15_7" parent="." unique_id=1976101275 instance=ExtResource("25_yw7cs")]
+transform = Transform3D(2.9802322e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, 2.9802322e-08, -27.5, 6, -12)
+metadata/asset_placer_res_id = "uid://buuixopq3ai0q"
+
+[node name="MainHallTopFloorWallCorner9x9x15_2" parent="." unique_id=391400804 instance=ExtResource("26_2bary")]
+transform = Transform3D(0, 0, 0.9999994, 0, 1, 0, -0.9999994, 0, 0, -27, 6, -27)
+metadata/asset_placer_res_id = "uid://df8yokeya6u40"
+
+[node name="MainHallTopFloorWallEntrance12x05x15_1" parent="." unique_id=713336438 instance=ExtResource("24_u8xt8")]
+transform = Transform3D(-0.9999994, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -0.9999994, -12, 6, -27.5)
+metadata/asset_placer_res_id = "uid://vdbs7d21pgkq"
+
+[node name="MainHallTopFloorWallEntrance12x05x15_2" parent="." unique_id=2033941642 instance=ExtResource("24_u8xt8")]
+transform = Transform3D(-0.9999994, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -0.9999994, 12, 6, -27.5)
+metadata/asset_placer_res_id = "uid://vdbs7d21pgkq"
+
+[node name="MainHallTopFloorWall12x05x15_8" parent="." unique_id=413128584 instance=ExtResource("25_yw7cs")]
+transform = Transform3D(-0.9999994, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, -0.9999994, 0, 6, -27.5)
+metadata/asset_placer_res_id = "uid://buuixopq3ai0q"
+
+[node name="MainHallTopFloorWallCorner9x9x15_3" parent="." unique_id=980968158 instance=ExtResource("26_2bary")]
+transform = Transform3D(0.9999994, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 0.9999994, 27, 6, -27)
+metadata/asset_placer_res_id = "uid://df8yokeya6u40"
+
+[node name="DoorA6x4Closed3" parent="." unique_id=886722198 instance=ExtResource("17_fqaf8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 6, -27)
+metadata/asset_placer_res_id = "uid://cnnholgmynh68"
+
+[node name="DoorA6x4Closed_2" parent="." unique_id=1296602360 instance=ExtResource("17_fqaf8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 6, -27)
+metadata/asset_placer_res_id = "uid://cnnholgmynh68"
+
+[node name="DoorA6x4Closed_3" parent="." unique_id=2047570748 instance=ExtResource("17_fqaf8")]
+transform = Transform3D(-1.4901161e-08, 0, -0.99999976, 0, 1, 0, 0.99999976, 0, -1.4901161e-08, 27, 6, 0)
+metadata/asset_placer_res_id = "uid://cnnholgmynh68"
+
+[node name="MainHallTopFloorCeilingWall12x10x6" parent="." unique_id=1264064112 instance=ExtResource("27_w25x3")]
+transform = Transform3D(-0.9999997, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.9999997, 0, 14, 21)
+metadata/asset_placer_res_id = "uid://cpwsgkgw72eg6"
+
+[node name="MainHallTopFloorCeilingWall12x10x6_1" parent="." unique_id=1853259075 instance=ExtResource("27_w25x3")]
+transform = Transform3D(-0.9999997, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.9999997, -12, 14, 21)
+metadata/asset_placer_res_id = "uid://cpwsgkgw72eg6"
+
+[node name="MainHallTopFloorCeilingWall12x10x6_2" parent="." unique_id=1793279693 instance=ExtResource("27_w25x3")]
+transform = Transform3D(-0.9999997, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.9999997, 12, 14, 21)
+metadata/asset_placer_res_id = "uid://cpwsgkgw72eg6"
+
+[node name="MainHallTopFloorCeilingWallCorner9x9x6" parent="." unique_id=1373427582 instance=ExtResource("28_c73tj")]
+transform = Transform3D(-0.9999997, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.9999997, -21, 14, 21)
+metadata/asset_placer_res_id = "uid://owhipqu0c4o6"
+
+[node name="MainHallTopFloorCeilingWall12x10x6_3" parent="." unique_id=954383462 instance=ExtResource("27_w25x3")]
+transform = Transform3D(-2.9802322e-08, 0, 0.9999994, 0, 1, 0, -0.9999994, 0, -2.9802322e-08, -21, 14, 12)
+metadata/asset_placer_res_id = "uid://cpwsgkgw72eg6"
+
+[node name="MainHallTopFloorCeilingWall12x10x6_4" parent="." unique_id=1839776759 instance=ExtResource("27_w25x3")]
+transform = Transform3D(-2.9802322e-08, 0, 0.9999994, 0, 1, 0, -0.9999994, 0, -2.9802322e-08, -21, 14, 0)
+metadata/asset_placer_res_id = "uid://cpwsgkgw72eg6"
+
+[node name="MainHallTopFloorCeilingWall12x10x6_5" parent="." unique_id=477941837 instance=ExtResource("27_w25x3")]
+transform = Transform3D(-2.9802322e-08, 0, 0.9999994, 0, 1, 0, -0.9999994, 0, -2.9802322e-08, -21, 14, -12)
+metadata/asset_placer_res_id = "uid://cpwsgkgw72eg6"
+
+[node name="MainHallTopFloorCeilingWallCorner9x9x6_1" parent="." unique_id=66231160 instance=ExtResource("28_c73tj")]
+transform = Transform3D(-5.9604645e-08, 0, 0.99999934, 0, 1, 0, -0.99999934, 0, -5.9604645e-08, -21, 14, -21)
+metadata/asset_placer_res_id = "uid://owhipqu0c4o6"
+
+[node name="MainHallTopFloorCeilingWall12x10x6_6" parent="." unique_id=975250306 instance=ExtResource("27_w25x3")]
+transform = Transform3D(0.9999994, 0, 4.4703484e-08, 0, 1, 0, -4.4703484e-08, 0, 0.9999994, -12, 14, -21)
+metadata/asset_placer_res_id = "uid://cpwsgkgw72eg6"
+
+[node name="MainHallTopFloorCeilingWall12x10x6_7" parent="." unique_id=1554078382 instance=ExtResource("27_w25x3")]
+transform = Transform3D(0.9999994, 0, 4.4703484e-08, 0, 1, 0, -4.4703484e-08, 0, 0.9999994, 0, 14, -21)
+metadata/asset_placer_res_id = "uid://cpwsgkgw72eg6"
+
+[node name="MainHallTopFloorCeilingWall12x10x6_8" parent="." unique_id=1393026096 instance=ExtResource("27_w25x3")]
+transform = Transform3D(0.9999994, 0, 4.4703484e-08, 0, 1, 0, -4.4703484e-08, 0, 0.9999994, 12, 14, -21)
+metadata/asset_placer_res_id = "uid://cpwsgkgw72eg6"
+
+[node name="MainHallTopFloorCeilingWallCorner9x9x6_2" parent="." unique_id=1283806621 instance=ExtResource("28_c73tj")]
+transform = Transform3D(0.9999994, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 0.9999994, 21, 14, -21)
+metadata/asset_placer_res_id = "uid://owhipqu0c4o6"
+
+[node name="MainHallTopFloorCeilingWall12x10x6_9" parent="." unique_id=896009307 instance=ExtResource("27_w25x3")]
+transform = Transform3D(-4.4703484e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, -4.4703484e-08, 21, 14, -12)
+metadata/asset_placer_res_id = "uid://cpwsgkgw72eg6"
+
+[node name="MainHallTopFloorCeilingWall12x10x6_10" parent="." unique_id=1183969239 instance=ExtResource("27_w25x3")]
+transform = Transform3D(-4.4703484e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, -4.4703484e-08, 21, 14, 0)
+metadata/asset_placer_res_id = "uid://cpwsgkgw72eg6"
+
+[node name="MainHallTopFloorCeilingWall12x10x6_11" parent="." unique_id=469297115 instance=ExtResource("27_w25x3")]
+transform = Transform3D(-4.4703484e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, -4.4703484e-08, 21, 14, 12)
+metadata/asset_placer_res_id = "uid://cpwsgkgw72eg6"
+
+[node name="MainHallTopFloorCeilingWallCorner9x9x6_3" parent="." unique_id=1909166279 instance=ExtResource("28_c73tj")]
+transform = Transform3D(-4.4703484e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, -4.4703484e-08, 21, 14, 21)
+metadata/asset_placer_res_id = "uid://owhipqu0c4o6"
+
+[node name="MainHallCeiling56x56" parent="." unique_id=703298101 instance=ExtResource("29_jay6d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21, 0)
+metadata/asset_placer_res_id = "uid://610qr60do5vv"
+
+[node name="MainHallCeilingGiantLamp18x18" parent="MainHallCeiling56x56" unique_id=1921297882 instance=ExtResource("30_446xi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+color3 = Color(0.15686275, 0.18039216, 0.21176471, 1)
+
+[node name="MainHallBigScreen19x6x8" parent="." unique_id=1330890511 instance=ExtResource("31_32qaa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 22.5)
+
+[node name="MainHallBigScreenHolder6x5x16" parent="." unique_id=813576669 instance=ExtResource("32_fx6jl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 18)
+metadata/asset_placer_res_id = "uid://d0sy1waewt3m2"
+
+[node name="MainHallTopFloorBalcony8x16" parent="." unique_id=1102989490 instance=ExtResource("33_hsdcq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 6, 0)
+
+[node name="MainHallConcreteMidPlatformFence" parent="." unique_id=1397641349 instance=ExtResource("34_3to8l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+metadata/asset_placer_res_id = "uid://b5dxsylsvtspo"
+
+[node name="Bench2" parent="." unique_id=1247241218 instance=ExtResource("2_70v0j")]
+transform = Transform3D(0.9999996, 0, -4.4703484e-08, 0, 1, 0, 4.4703484e-08, 0, 0.9999996, -3.5, 1.9999995, -5)
+colorbase = Color(0.25490198, 0.25490198, 0.25490198, 1)
+metadata/asset_placer_res_id = "uid://dou27ldgaq4cc"
+
+[node name="Bench_1" parent="." unique_id=210592882 instance=ExtResource("2_70v0j")]
+transform = Transform3D(0.9999996, 0, -4.4703484e-08, 0, 1, 0, 4.4703484e-08, 0, 0.9999996, 3.5, 2, -5)
+colorbase = Color(0.2556586, 0.25565886, 0.2556587, 1)
+metadata/asset_placer_res_id = "uid://dou27ldgaq4cc"
+
+[node name="DecalNum4" parent="." unique_id=1448419003 instance=ExtResource("35_17qh8")]
+transform = Transform3D(-2.9802322e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, -2.9802322e-08, -6, 1, -3)
+metadata/asset_placer_res_id = "uid://1a8t700w04rl"
+
+[node name="DecalNum5" parent="." unique_id=820120153 instance=ExtResource("36_4f7mx")]
+transform = Transform3D(-2.9802322e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, -2.9802322e-08, -6, 1, -2.4544601)
+metadata/asset_placer_res_id = "uid://dd3jjfix6elji"
+
+[node name="MainHallConcreteStairsFence" parent="." unique_id=2026689795 instance=ExtResource("37_dafvw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 6, 0)
+metadata/asset_placer_res_id = "uid://dsortj5snuyni"
+
+[node name="MainHallConcreteStairsFence_1" parent="." unique_id=344027821 instance=ExtResource("37_dafvw")]
+transform = Transform3D(-2.9802322e-08, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -2.9802322e-08, 0, 6, -20)
+metadata/asset_placer_res_id = "uid://dsortj5snuyni"
+
+[node name="MainHallConcreteStairsFence_2" parent="." unique_id=1040783688 instance=ExtResource("37_dafvw")]
+transform = Transform3D(-0.99999964, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.99999964, -20, 6, -11.5)
+metadata/asset_placer_res_id = "uid://dsortj5snuyni"
+
+[node name="MainHallConcreteStairsFence_3" parent="." unique_id=1029015113 instance=ExtResource("37_dafvw")]
+transform = Transform3D(-0.99999964, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.99999964, -20, 6, 11.5)
+metadata/asset_placer_res_id = "uid://dsortj5snuyni"
+
+[node name="MainHallTopFloorArch9x1x8" parent="." unique_id=2039924881 instance=ExtResource("21_fg2tu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 6, 21)
+metadata/asset_placer_res_id = "uid://boyynx0uggnl8"
+
+[node name="MainHallTopFloorArch9x1x8_9" parent="." unique_id=625783401 instance=ExtResource("21_fg2tu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 6, 21)
+metadata/asset_placer_res_id = "uid://boyynx0uggnl8"
+
+[node name="MainHallTopFloorBorder6x05x2" parent="." unique_id=1593395778 instance=ExtResource("22_domj3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 6, 20.5)
+metadata/asset_placer_res_id = "uid://babbli21sq36o"
+
+[node name="MainHallTopFloorBorder6x05x1_4" parent="." unique_id=764803209 instance=ExtResource("22_domj3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 6, 20.5)
+metadata/asset_placer_res_id = "uid://babbli21sq36o"
+
+[node name="MainHallConcreteStairsMarkings" parent="." unique_id=1071932176 instance=ExtResource("38_2a1qu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+metadata/asset_placer_res_id = "uid://b3ihi4a7810jp"
+
+[node name="MainHallConcreteStairsMarkings_1" parent="." unique_id=1527783343 instance=ExtResource("38_2a1qu")]
+transform = Transform3D(-2.9802322e-08, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -2.9802322e-08, -12, 0, -11.5)
+metadata/asset_placer_res_id = "uid://b3ihi4a7810jp"
+
+[node name="MainHallConcreteStairsMarkings_2" parent="." unique_id=390024507 instance=ExtResource("38_2a1qu")]
+transform = Transform3D(-2.9802322e-08, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -2.9802322e-08, -12, 0, 11.5)
+metadata/asset_placer_res_id = "uid://b3ihi4a7810jp"
+
+[node name="MainHallConcreteStairsMarkings_3" parent="." unique_id=2012960829 instance=ExtResource("38_2a1qu")]
+transform = Transform3D(1.1920929e-07, 0, -0.99999946, 0, 1, 0, 0.99999946, 0, 1.1920929e-07, 12, 0, 0)
+metadata/asset_placer_res_id = "uid://b3ihi4a7810jp"
+
+[node name="MainHallConcreteMidPlatformMarkings" parent="." unique_id=912172004 instance=ExtResource("39_fgikp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+colorbase = Color(0, 0, 0, 1)
+color1 = Color(0.5764706, 0.32156864, 0.1254902, 1)
+metadata/asset_placer_res_id = "uid://0n78numkv3th"
+
+[node name="MainHallBigFloorSideMarking" parent="." unique_id=809514722 instance=ExtResource("40_gxjsl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 0)
+metadata/asset_placer_res_id = "uid://x6t44olcybv7"
+
+[node name="MainHallBigFloorSideMarking_1" parent="." unique_id=435869676 instance=ExtResource("40_gxjsl")]
+transform = Transform3D(-0.9999996, 0, -7.4505806e-08, 0, 1, 0, 7.4505806e-08, 0, -0.9999996, 17, 0, 0)
+metadata/asset_placer_res_id = "uid://x6t44olcybv7"
+
+[node name="MainHallBigFloorSideMarking_2" parent="." unique_id=1401970865 instance=ExtResource("40_gxjsl")]
+transform = Transform3D(2.9802322e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, 2.9802322e-08, 0, 0, -17)
+metadata/asset_placer_res_id = "uid://x6t44olcybv7"
+
+[node name="MainHallBigFloorSideMarking_3" parent="." unique_id=912365333 instance=ExtResource("40_gxjsl")]
+transform = Transform3D(-2.9802322e-08, 0, 0.9999994, 0, 1, 0, -0.9999994, 0, -2.9802322e-08, 0, 0, 17)
+metadata/asset_placer_res_id = "uid://x6t44olcybv7"
+
+[node name="Bench_2" parent="." unique_id=841838912 instance=ExtResource("2_70v0j")]
+transform = Transform3D(-1.4901161e-08, 0, -0.99999976, 0, 1, 0, 0.99999976, 0, -1.4901161e-08, 16, 0, 11)
+colorbase = Color(0.19434929, 0.19434926, 0.19434926, 1)
+color1 = Color(0.4006977, 0.40069774, 0.40069756, 1)
+metadata/asset_placer_res_id = "uid://dou27ldgaq4cc"
+
+[node name="Bench_4" parent="." unique_id=1825698338 instance=ExtResource("2_70v0j")]
+transform = Transform3D(-1.4901161e-08, 0, -0.99999976, 0, 1, 0, 0.99999976, 0, -1.4901161e-08, 16, 0, -11)
+colorbase = Color(0.19434929, 0.19434926, 0.19434926, 1)
+color1 = Color(0.4006977, 0.40069774, 0.40069756, 1)
+metadata/asset_placer_res_id = "uid://dou27ldgaq4cc"
+
+[node name="DecalArrowWhite" parent="." unique_id=397285851 instance=ExtResource("41_m7jyc")]
+transform = Transform3D(2.7090085, -4.6921406, -2.0509998e-07, -1.1473098e-21, -2.3682907e-07, 5.4180174, -4.6921406, -2.7090085, -1.18414526e-07, 11, -9.536743e-07, -15)
+colorbase = Color(0.5764706, 0.32156864, 0.1254902, 1)
+metadata/asset_placer_res_id = "uid://b5lxy0t0lf2aq"
+
+[node name="MainHallSlopedWallEntrance" parent="." unique_id=180659967 instance=ExtResource("42_dmmku")]
+transform = Transform3D(-0.99999964, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.99999964, 0, 0, 19)
+metadata/asset_placer_res_id = "uid://lud2p8ckgh7g"
+
+[node name="MainHallSlopedWallEntrance_1" parent="." unique_id=1065954234 instance=ExtResource("42_dmmku")]
+transform = Transform3D(0.99999934, 0, 1.7881393e-07, 0, 1, 0, -1.7881393e-07, 0, 0.99999934, 12, 0, -19)
+metadata/asset_placer_res_id = "uid://lud2p8ckgh7g"
+
+[node name="MainHallSlopedWallEntrance_2" parent="." unique_id=1207199569 instance=ExtResource("42_dmmku")]
+transform = Transform3D(0.99999934, 0, 1.7881393e-07, 0, 1, 0, -1.7881393e-07, 0, 0.99999934, -12, 0, -19)
+metadata/asset_placer_res_id = "uid://lud2p8ckgh7g"
+
+[node name="MainHallTopFloorBalconyMarkings" parent="." unique_id=1215644554 instance=ExtResource("43_ehghu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 6, 0)
+metadata/asset_placer_res_id = "uid://j4fn8j8wxsbh"
+
+[node name="FloorTile4x4" parent="." unique_id=663949339 instance=ExtResource("48_v8tc3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -4.7683716e-07, 23)
+metadata/asset_placer_res_id = "uid://c5qw6lii6gf8a"
+
+[node name="FloorTile2x2" parent="." unique_id=1668236561 instance=ExtResource("49_6tbdq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -4.7683716e-07, 20)
+floorMat = 3
+metadata/asset_placer_res_id = "uid://bhyhtvnssxqgl"
+
+[node name="FloorTile2x2_1" parent="." unique_id=930715605 instance=ExtResource("49_6tbdq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -4.7683716e-07, 20)
+floorMat = 3
+metadata/asset_placer_res_id = "uid://bhyhtvnssxqgl"
+
+[node name="FloorTile2x2_2" parent="." unique_id=1076776877 instance=ExtResource("49_6tbdq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -4.7683716e-07, 20)
+floorMat = 3
+metadata/asset_placer_res_id = "uid://bhyhtvnssxqgl"
+
+[node name="FloorTile2x2_3" parent="." unique_id=1866944712 instance=ExtResource("49_6tbdq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -4.7683716e-07, 22)
+floorMat = 3
+metadata/asset_placer_res_id = "uid://bhyhtvnssxqgl"
+
+[node name="FloorTile2x2_4" parent="." unique_id=185453311 instance=ExtResource("49_6tbdq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -4.7683716e-07, 24)
+floorMat = 3
+metadata/asset_placer_res_id = "uid://bhyhtvnssxqgl"
+
+[node name="FloorTile1x1" parent="." unique_id=1542018775 instance=ExtResource("50_fqaf8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -4.7683716e-07, 20)
+floorMat = 3
+metadata/asset_placer_res_id = "uid://b25k4g328a0jh"
+
+[node name="FloorTile1x1_1" parent="." unique_id=1479995764 instance=ExtResource("50_fqaf8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 21)
+floorMat = 3
+metadata/asset_placer_res_id = "uid://b25k4g328a0jh"
+
+[node name="FloorTile1x1_2" parent="." unique_id=585822753 instance=ExtResource("50_fqaf8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -4.7683716e-07, 22)
+floorMat = 3
+metadata/asset_placer_res_id = "uid://b25k4g328a0jh"
+
+[node name="FloorTile1x1_3" parent="." unique_id=112416178 instance=ExtResource("50_fqaf8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -4.7683716e-07, 23)
+floorMat = 3
+metadata/asset_placer_res_id = "uid://b25k4g328a0jh"
+
+[node name="FloorTile1x1_4" parent="." unique_id=853314142 instance=ExtResource("50_fqaf8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -4.7683716e-07, 24)
+floorMat = 3
+metadata/asset_placer_res_id = "uid://b25k4g328a0jh"
+
+[node name="WallA4x4" parent="." unique_id=116584686 instance=ExtResource("51_0wo1i")]
+transform = Transform3D(-2.9802322e-08, 0, 0.9999998, 0, 1, 0, -0.9999998, 0, -2.9802322e-08, -2.9, -9.536743e-07, 21.599998)
+metadata/asset_placer_res_id = "uid://cyqosc5s4pb7"
+
+[node name="WallA4x4_1" parent="." unique_id=1536018716 instance=ExtResource("51_0wo1i")]
+transform = Transform3D(-2.9802322e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, -2.9802322e-08, 3.0999994, -4.7683716e-07, 21.599998)
+metadata/asset_placer_res_id = "uid://cyqosc5s4pb7"
+
+[node name="WallA2x4" parent="." unique_id=1786684607 instance=ExtResource("52_33us8")]
+transform = Transform3D(-0.7071066, 0, -0.70710653, 0, 1, 0, 0.70710653, 0, -0.7071066, 2.5, -4.7683716e-07, 24)
+metadata/asset_placer_res_id = "uid://bje3wtdsfumtw"
+
+[node name="WallA2x4_1" parent="." unique_id=1636519990 instance=ExtResource("52_33us8")]
+transform = Transform3D(-0.4999997, 0, 0.8660249, 0, 1, 0, -0.8660249, 0, -0.4999997, -2.5, -4.7683716e-07, 24)
+metadata/asset_placer_res_id = "uid://bje3wtdsfumtw"
+
+[node name="WallA2x1" parent="." unique_id=223064163 instance=ExtResource("53_k07n6")]
+transform = Transform3D(-0.9999997, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.9999997, 0.8999996, 2.8845072, 24.814064)
+metadata/asset_placer_res_id = "uid://bhcye3dmeh5hu"
+
+[node name="WallA2x2" parent="." unique_id=801465234 instance=ExtResource("53_k07n6")]
+transform = Transform3D(-0.9999997, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.9999997, -1.0999999, 2.8845072, 24.814064)
+metadata/asset_placer_res_id = "uid://bhcye3dmeh5hu"
+
+[node name="FloorTile4x4_1" parent="." unique_id=1023181417 instance=ExtResource("48_v8tc3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 4, 23)
+metadata/asset_placer_res_id = "uid://c5qw6lii6gf8a"
+
+[node name="FloorTile4x4_2" parent="." unique_id=617378804 instance=ExtResource("48_v8tc3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 4, 23)
+metadata/asset_placer_res_id = "uid://c5qw6lii6gf8a"
+
+[node name="WallLight" parent="." unique_id=1410158991 instance=ExtResource("54_fg2tu")]
+transform = Transform3D(1.4901161e-08, 0, 0.99999976, 0, 1, 0, -0.99999976, 0, 1.4901161e-08, -2.6637564, 2, 22)
+metadata/asset_placer_res_id = "uid://06pfnmb305cv"

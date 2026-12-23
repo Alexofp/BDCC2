@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b2agcyj2a36tc"]
+
+[ext_resource type="PackedScene" uid="uid://bcmswev26akft" path="res://Mapping/Mineshaft/Raw/MetalSupportTriangle.glb" id="1_4k68j"]
+[ext_resource type="Shader" uid="uid://nppvxa37stu7" path="res://Mesh/Shaders/Prop_all/ORMShader.gdshader" id="2_orqaj"]
+[ext_resource type="Texture2D" uid="uid://llya810wg0bw" path="res://Mapping/Mineshaft/Raw/Textures/SupportsSubstance_DefaultMaterial_BaseColor.png" id="3_bqgej"]
+[ext_resource type="Texture2D" uid="uid://bemv2573m62rx" path="res://Mapping/Mineshaft/Raw/Textures/SupportsSubstance_DefaultMaterial_Normal.png" id="4_b82ax"]
+[ext_resource type="Texture2D" uid="uid://cwr330ti0wnyl" path="res://Mapping/Mineshaft/Raw/Textures/SupportsSubstance_DefaultMaterial_ORM.png" id="5_ldulm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yahle"]
+render_priority = 0
+shader = ExtResource("2_orqaj")
+shader_parameter/texture_albedo = ExtResource("3_bqgej")
+shader_parameter/texture_normal = ExtResource("4_b82ax")
+shader_parameter/texture_orm = ExtResource("5_ldulm")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+
+[node name="MetalSupportTriangle" unique_id=1738010388 instance=ExtResource("1_4k68j")]
+
+[node name="MetalSupportTriangle" parent="." index="0" unique_id=3402915]
+surface_material_override/0 = SubResource("ShaderMaterial_yahle")
+
+[node name="MetalSupportTrianglecol" parent="MetalSupportTriangle" index="0" unique_id=670943426]
+collision_layer = 2
+collision_mask = 2

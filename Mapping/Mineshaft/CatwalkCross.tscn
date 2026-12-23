@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dicbda83yoinv"]
+
+[ext_resource type="PackedScene" uid="uid://c88bn4cf864em" path="res://Mapping/Mineshaft/Raw/CatwalkCross.glb" id="1_g40g2"]
+[ext_resource type="Shader" uid="uid://nppvxa37stu7" path="res://Mesh/Shaders/Prop_all/ORMShader.gdshader" id="2_6i56n"]
+[ext_resource type="Texture2D" uid="uid://bnhmaklcndwls" path="res://Mapping/Mineshaft/Raw/Textures/CatwalkSubstance_CatwalkBase_BaseColor.png" id="3_yxl57"]
+[ext_resource type="Texture2D" uid="uid://8ew1qk50sx17" path="res://Mapping/Mineshaft/Raw/Textures/CatwalkSubstance_CatwalkBase_Normal.png" id="4_5vbo2"]
+[ext_resource type="Texture2D" uid="uid://c2wl4vugqxsf4" path="res://Mapping/Mineshaft/Raw/Textures/CatwalkSubstance_CatwalkBase_ORM.png" id="5_2j4op"]
+[ext_resource type="Material" uid="uid://ca55amqqgo470" path="res://Mesh/Materials/Props/CatwalkMat.tres" id="6_p5kmf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j7cyh"]
+render_priority = 0
+shader = ExtResource("2_6i56n")
+shader_parameter/texture_albedo = ExtResource("3_yxl57")
+shader_parameter/texture_normal = ExtResource("4_5vbo2")
+shader_parameter/texture_orm = ExtResource("5_2j4op")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+
+[node name="CatwalkCross" unique_id=1349629410 instance=ExtResource("1_g40g2")]
+
+[node name="CatwalkCross" parent="." index="0" unique_id=630146803]
+surface_material_override/0 = SubResource("ShaderMaterial_j7cyh")
+surface_material_override/1 = ExtResource("6_p5kmf")
+
+[node name="CatwalkCrossCol" parent="CatwalkCross" index="0" unique_id=1209552921]
+collision_layer = 2
+collision_mask = 2

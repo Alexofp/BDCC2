@@ -1,0 +1,27 @@
+[remap]
+
+importer="streamed_texture_2d"
+type="StreamedTexture2D"
+uid="uid://cdjblrqe1ed6l"
+path.s3tc="res://.godot/imported/FloorLight_ObjFloorLight_ORM.png-4dde3f55d28db60e5ce2631fb4f90998.s3tc.stex"
+path.etc2="res://.godot/imported/FloorLight_ObjFloorLight_ORM.png-4dde3f55d28db60e5ce2631fb4f90998.etc2.stex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://Mapping/Mineshaft/Raw/Textures/FloorLight_ObjFloorLight_ORM.png"
+dest_files=["res://.godot/imported/FloorLight_ObjFloorLight_ORM.png-4dde3f55d28db60e5ce2631fb4f90998.s3tc.stex", "res://.godot/imported/FloorLight_ObjFloorLight_ORM.png-4dde3f55d28db60e5ce2631fb4f90998.etc2.stex"]
+
+[params]
+
+compress/high_quality=false
+compress/hdr_compression=1
+compress/normal_map=2
+compress/channel_pack=0
+roughness/mode=3
+roughness/src_normal="uid://b42iy3uwxf6fb"
+streaming/min_lod_override=0
+streaming/max_lod_override=0

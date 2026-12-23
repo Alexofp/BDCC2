@@ -1,0 +1,1411 @@
+[gd_scene format=3 uid="uid://be3jlk3kows4j"]
+
+[ext_resource type="PackedScene" uid="uid://c0x2sg441e30u" path="res://Maps/Prison/Mineshaft/Raw/Mineshaft.glb" id="1_3crvu"]
+[ext_resource type="NavigationMesh" uid="uid://0a5sp5v36jc5" path="res://Maps/Prison/Mineshaft/MineshaftNavmesh.res" id="2_1re7e"]
+[ext_resource type="Material" uid="uid://c2a1ttn77nlv0" path="res://Mesh/Materials/Props/CaveRockMat.tres" id="2_rl542"]
+[ext_resource type="Material" uid="uid://cfe1w4xn8cwt8" path="res://Mesh/Materials/Props/CaveFloorMat.tres" id="3_sq1uu"]
+[ext_resource type="PackedScene" uid="uid://c010jg28no6wu" path="res://Mapping/Props/construction_light_both.tscn" id="4_ed100"]
+[ext_resource type="PackedScene" uid="uid://c24n0yg58dmg" path="res://Game/MappingElements/Lights/MappingSpotlight.tscn" id="5_qdlnh"]
+[ext_resource type="PackedScene" uid="uid://slgtsa44doi0" path="res://Mapping/Mineshaft/MineshaftPassage.tscn" id="6_sq1uu"]
+[ext_resource type="PackedScene" uid="uid://bnny88x3yxn4t" path="res://Mapping/Special/PickaxeTakingAwayArea.tscn" id="8_30c3j"]
+[ext_resource type="PackedScene" uid="uid://chqbgor7us381" path="res://Mapping/Mineshaft/ShelfIndustrial.tscn" id="8_ed100"]
+[ext_resource type="PackedScene" uid="uid://botekdip48xy4" path="res://Mapping/Props/WallLightBig.tscn" id="9_mepws"]
+[ext_resource type="PackedScene" uid="uid://466xaaxnjrmy" path="res://Mapping/Mineshaft/Crate.tscn" id="11_be6o2"]
+[ext_resource type="PackedScene" uid="uid://06pfnmb305cv" path="res://Mapping/Props/WallLight.tscn" id="12_8ew7d"]
+[ext_resource type="PackedScene" uid="uid://fy8gh2kwueo0" path="res://Mapping/Special/PickaxeGiver.tscn" id="13_30c3j"]
+[ext_resource type="PackedScene" uid="uid://bi2345r0smxnt" path="res://Mapping/Mineshaft/CrateOpen.tscn" id="14_8ew7d"]
+[ext_resource type="PackedScene" uid="uid://5irqq6rgtdd6" path="res://Mapping/Mineshaft/Table1.tscn" id="15_ma0w8"]
+[ext_resource type="PackedScene" uid="uid://ualpxy405vr4" path="res://Mapping/Mineshaft/FenceCatwalk6.tscn" id="15_wsex8"]
+[ext_resource type="PackedScene" uid="uid://vx55m0o5sqie" path="res://Mapping/Mineshaft/FenceCatwalk2.tscn" id="16_vw4sy"]
+[ext_resource type="PackedScene" uid="uid://dqttevjjykp3k" path="res://Mapping/Mineshaft/FenceCatwalk2Alt.tscn" id="17_flxae"]
+[ext_resource type="PackedScene" uid="uid://dogldwxmidpi0" path="res://Mapping/Mineshaft/FenceCatwalkTurn.tscn" id="18_c1vtl"]
+[ext_resource type="PackedScene" uid="uid://dap0nw01f6hyg" path="res://Mapping/Mineshaft/CatwalkStairs.tscn" id="18_nlfkq"]
+[ext_resource type="PackedScene" uid="uid://bstr671qrt7y8" path="res://Mapping/Mineshaft/Catwalk6.tscn" id="18_vw4sy"]
+[ext_resource type="PackedScene" uid="uid://b0puu8msdkp0q" path="res://Mapping/Mineshaft/CatwalkEnd.tscn" id="20_k20yh"]
+[ext_resource type="PackedScene" uid="uid://dcsuynw68gk1o" path="res://Mapping/Mineshaft/FenceCatwalkStairs.tscn" id="21_8utfo"]
+[ext_resource type="PackedScene" uid="uid://b2agcyj2a36tc" path="res://Mapping/Mineshaft/MetalSupportTriangle.tscn" id="22_k20yh"]
+[ext_resource type="PackedScene" uid="uid://bonwdo2ts6ek2" path="res://Mapping/Mineshaft/MetalSupportBig.tscn" id="23_6lvja"]
+[ext_resource type="PackedScene" uid="uid://do0d1dy2gghku" path="res://Mapping/Mineshaft/MetalSupportBeam.tscn" id="24_6lvja"]
+[ext_resource type="PackedScene" uid="uid://caevpontammu7" path="res://Mapping/Mineshaft/MetalSupportRectVert.tscn" id="25_hkwmh"]
+[ext_resource type="PackedScene" uid="uid://c0s6mmwxu7hds" path="res://Mapping/Natural/RockTall2.tscn" id="25_yw2pi"]
+[ext_resource type="PackedScene" uid="uid://cyfhqp1cs2q54" path="res://Mapping/Natural/RockSmall6.tscn" id="27_plwph"]
+[ext_resource type="PackedScene" uid="uid://cp7264vyq2jdg" path="res://Mapping/Natural/RockBig1.tscn" id="27_wlvkj"]
+[ext_resource type="PackedScene" uid="uid://h6vhwck22siq" path="res://Mapping/Natural/RockSmall7.tscn" id="29_nxd2w"]
+[ext_resource type="PackedScene" uid="uid://cxyv3hy37xa3m" path="res://Mapping/Natural/RockTall1.tscn" id="30_x61ia"]
+[ext_resource type="PackedScene" uid="uid://d4hh37majd2ax" path="res://Mapping/Natural/RockSmall3.tscn" id="31_0ecpg"]
+[ext_resource type="PackedScene" uid="uid://bowfu7dq6yd5a" path="res://Mapping/Natural/RockSmall4.tscn" id="32_e3wii"]
+[ext_resource type="PackedScene" uid="uid://cdb5jsyppufxj" path="res://Mapping/Natural/RockSmall1.tscn" id="33_gfo2r"]
+[ext_resource type="PackedScene" uid="uid://bvnd067qfahrn" path="res://Mapping/Natural/RockSmall2.tscn" id="34_0ecpg"]
+[ext_resource type="PackedScene" uid="uid://ccw8b8p51xbs2" path="res://Mapping/Natural/RockSmall5.tscn" id="35_e3wii"]
+[ext_resource type="PackedScene" uid="uid://cm3xkgghh7kle" path="res://Mapping/Natural/RockBig2.tscn" id="36_gfo2r"]
+[ext_resource type="PackedScene" uid="uid://bdwk085dye4u3" path="res://Mapping/Mineshaft/MetalSupportRect.tscn" id="37_e3wii"]
+[ext_resource type="PackedScene" uid="uid://bk0inyubhx411" path="res://Mapping/Mineshaft/PickaxeProp.tscn" id="37_gfo2r"]
+[ext_resource type="PackedScene" uid="uid://ca3ubgxjgrk46" path="res://Mapping/Mineshaft/RockOre1.tscn" id="38_g8p5h"]
+[ext_resource type="PackedScene" uid="uid://ckfuy5qt6qgog" path="res://Mapping/Mineshaft/FloorLight.tscn" id="40_bwixw"]
+[ext_resource type="PackedScene" uid="uid://dj0wn4fo8yawq" path="res://Mapping/Mineshaft/RockOre2.tscn" id="40_lkjhv"]
+[ext_resource type="PackedScene" uid="uid://d7mipnfi550m" path="res://Mapping/Props/chair_3.tscn" id="45_ghe7h"]
+[ext_resource type="PackedScene" uid="uid://b67p0xyy5qvsy" path="res://Mapping/Natural/RockBig3.tscn" id="46_ghe7h"]
+[ext_resource type="PackedScene" uid="uid://cr4o01eeevkjh" path="res://Mapping/Mineshaft/Catwalk4.tscn" id="47_x2kec"]
+[ext_resource type="PackedScene" uid="uid://debbkjo8uqg2l" path="res://Mapping/Mineshaft/FenceCatwalkStairsFlip.tscn" id="48_1re7e"]
+[ext_resource type="PackedScene" uid="uid://1yah5yqk8ipr" path="res://Mapping/Mineshaft/FenceCatwalk4.tscn" id="48_30c3j"]
+[ext_resource type="Script" uid="uid://dvdbnesbskccs" path="res://Game/Systems/ReflectionProbeHandler/ReflectionProbeConnected.gd" id="48_x2kec"]
+[ext_resource type="PackedScene" uid="uid://bi4kdv6nnm78y" path="res://Mapping/Natural/RockTall3.tscn" id="49_1re7e"]
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_ghe7h"]
+size = Vector2(30.817501, 27.53076)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_iqt1q"]
+size = Vector2(58.768, 27.531)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_bhbya"]
+size = Vector2(36.00782, 27.53076)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_x2kec"]
+size = Vector2(21.938, 27.531)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_1re7e"]
+size = Vector2(16.613, 27.531)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_30c3j"]
+size = Vector2(20.798, 27.531)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_wtwsx"]
+size = Vector2(10.173, 27.531)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_h4i7w"]
+size = Vector2(10.173, 27.531)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_ja1od"]
+size = Vector2(20.758, 27.531)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_qt2vn"]
+size = Vector2(8.443, 27.531)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_0nc8x"]
+size = Vector2(11.368, 27.531)
+
+[node name="Mineshaft" unique_id=158462087 groups=["Navmesh"] instance=ExtResource("1_3crvu")]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." index="0" unique_id=1020882223]
+visible = false
+navigation_mesh = ExtResource("2_1re7e")
+
+[node name="Cave" parent="." index="1" unique_id=765333431]
+surface_material_override/0 = ExtResource("2_rl542")
+surface_material_override/1 = ExtResource("3_sq1uu")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="Cave" index="0" unique_id=1109289524]
+transform = Transform3D(0.99585557, 0, 0.09094898, -7.951012e-09, -1, 8.706046e-08, 0.09094898, -8.742278e-08, -0.99585557, -21.553696, -3.1432228, -20.734564)
+occluder = SubResource("QuadOccluder3D_ghe7h")
+
+[node name="OccluderInstance3D9" type="OccluderInstance3D" parent="Cave" index="1" unique_id=1869529197]
+transform = Transform3D(0.95809853, 0, 0.28643894, -2.5041293e-08, -1, 8.375963e-08, 0.28643894, -8.742278e-08, -0.95809853, -31.297909, -3.1432228, -12.031791)
+occluder = SubResource("QuadOccluder3D_iqt1q")
+
+[node name="OccluderInstance3D2" type="OccluderInstance3D" parent="Cave" index="2" unique_id=279138497]
+transform = Transform3D(0.99245566, 0, -0.12260448, 1.0718424e-08, -1, 8.676322e-08, -0.12260448, -8.742278e-08, -0.99245566, -24.797821, -3.143221, -42.922173)
+occluder = SubResource("QuadOccluder3D_bhbya")
+
+[node name="OccluderInstance3D3" type="OccluderInstance3D" parent="Cave" index="3" unique_id=936603314]
+transform = Transform3D(-0.18386652, 0, -0.9829512, 8.593233e-08, -1, -1.6074125e-08, -0.9829512, -8.742278e-08, 0.18386652, -38.743595, -3.143221, -32.792496)
+occluder = SubResource("QuadOccluder3D_x2kec")
+
+[node name="OccluderInstance3D4" type="OccluderInstance3D" parent="Cave" index="4" unique_id=1026881464]
+transform = Transform3D(-0.71546865, 0, -0.6986449, 6.107748e-08, -1, -6.254826e-08, -0.6986449, -8.742278e-08, 0.71546865, -0.13833606, -3.143221, -29.562971)
+occluder = SubResource("QuadOccluder3D_1re7e")
+
+[node name="OccluderInstance3D5" type="OccluderInstance3D" parent="Cave" index="5" unique_id=48183557]
+transform = Transform3D(-0.95535463, 0, -0.29546162, 2.5830083e-08, -1, -8.3519765e-08, -0.29546162, -8.742278e-08, 0.95535463, 6.50395, -3.1432207, -34.597412)
+occluder = SubResource("QuadOccluder3D_30c3j")
+
+[node name="OccluderInstance3D6" type="OccluderInstance3D" parent="Cave" index="6" unique_id=1134226736]
+transform = Transform3D(-0.90569204, 0, 0.42393625, -3.7061675e-08, -1, -7.917812e-08, 0.42393625, -8.742278e-08, 0.90569204, 16.98157, -3.1432207, -16.972769)
+occluder = SubResource("QuadOccluder3D_wtwsx")
+
+[node name="OccluderInstance3D11" type="OccluderInstance3D" parent="Cave" index="7" unique_id=844519169]
+transform = Transform3D(-0.5042664, 0, -0.86354816, 7.549378e-08, -1, -4.4084384e-08, -0.86354816, -8.742278e-08, 0.5042664, 19.150465, -3.1432207, -22.951143)
+occluder = SubResource("QuadOccluder3D_h4i7w")
+
+[node name="OccluderInstance3D10" type="OccluderInstance3D" parent="Cave" index="8" unique_id=788474114]
+transform = Transform3D(-0.9926515, 0, 0.12100837, -1.0578878e-08, -1, -8.678036e-08, 0.12100837, -8.742278e-08, 0.9926515, 12.830307, -3.1432207, -4.4396753)
+occluder = SubResource("QuadOccluder3D_ja1od")
+
+[node name="OccluderInstance3D7" type="OccluderInstance3D" parent="Cave" index="9" unique_id=858834400]
+transform = Transform3D(-0.46415183, 0, -0.88575566, 7.743523e-08, -1, -4.057746e-08, -0.88575566, -8.742278e-08, 0.46415183, 11.372619, -3.1432207, -18.633904)
+occluder = SubResource("QuadOccluder3D_qt2vn")
+
+[node name="OccluderInstance3D8" type="OccluderInstance3D" parent="Cave" index="10" unique_id=1536412515]
+transform = Transform3D(0.49587935, 0, -0.8683914, 7.59172e-08, -1, 4.3351132e-08, -0.8683914, -8.742278e-08, -0.49587935, 7.7694864, -3.1432207, -28.690329)
+occluder = SubResource("QuadOccluder3D_0nc8x")
+
+[node name="ConstructionLightBoth" parent="." index="2" unique_id=1644774559 instance=ExtResource("4_ed100")]
+transform = Transform3D(-0.5, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.5, -5.6, -4.3446927, -6)
+lightRange = 29.0
+
+[node name="MappingSpotlight" parent="." index="3" unique_id=1806315879 instance=ExtResource("5_qdlnh")]
+transform = Transform3D(0.9254327, -0.30503634, -0.22478253, 0.31640664, 0.29571736, 0.90135354, -0.20847347, -0.9052647, 0.37018204, -0.39999986, 6.8, -9.4)
+light_color = Color(1, 0.815, 0.63, 1)
+light_energy = 11.0
+spot_range = 19.0
+spot_angle = 64.68749
+
+[node name="CaveCol" parent="." index="4" unique_id=1830494630]
+visible = false
+
+[node name="MineshaftPassage" parent="." index="5" unique_id=560384710 instance=ExtResource("6_sq1uu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13781625, -0.1675973, 0.474383)
+metadata/asset_placer_res_id = "uid://slgtsa44doi0"
+
+[node name="PickaxeTakingAwayArea" parent="MineshaftPassage" index="1" unique_id=1616394255 instance=ExtResource("8_30c3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09546143, -1.2092434)
+notAllowedText = "You're not allowed to have a pickaxe here."
+areaSize = Vector3(3.805, 2.385, 2.19)
+
+[node name="ShelfIndustrial" parent="." index="6" unique_id=1412704790 instance=ExtResource("8_ed100")]
+transform = Transform3D(0.9654459, -0.03043422, -0.2588189, 0.03150781, 0.9995035, -9.313226e-10, 0.2586904, -0.0081548225, 0.96592546, 0.93745404, -4.6520123, -23.081257)
+metadata/asset_placer_res_id = "uid://chqbgor7us381"
+
+[node name="WallLightBig" parent="." index="7" unique_id=1934575288 instance=ExtResource("9_mepws")]
+transform = Transform3D(0.7071067, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.7071067, 3.6442015, -0.8110017, -22.969183)
+color3 = Color(1, 0.75, 0, 1)
+lightRange = 11.0
+metadata/asset_placer_res_id = "uid://botekdip48xy4"
+
+[node name="Crate" parent="." index="8" unique_id=772150005 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.13644178, -3.9031217, -23.354465)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Crate_1" parent="." index="9" unique_id=1356008858 instance=ExtResource("11_be6o2")]
+transform = Transform3D(1.4901161e-08, 0, -0.99999976, 0, 1, 0, 0.99999976, 0, 1.4901161e-08, 1.8487288, -2.838159, -22.861149)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Crate_2" parent="." index="10" unique_id=1066998476 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0.9930167, 0, -0.1179702, 0, 1, 0, 0.1179702, 0, 0.9930167, -1.1361846, -4.5344667, -14.473617)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Crate_3" parent="." index="11" unique_id=2121729699 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0.14306106, 0, -0.9897135, 0, 1, 0, 0.9897135, 0, 0.14306106, -0.99841297, -4.506457, -13.55425)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Crate_4" parent="." index="12" unique_id=1920807525 instance=ExtResource("11_be6o2")]
+transform = Transform3D(-0.91896266, 0, -0.39434296, 0, 1, 0, 0.39434296, 0, -0.91896266, -1.1290444, -3.8341799, -14.146938)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="WallLight" parent="." index="13" unique_id=1410158991 instance=ExtResource("12_8ew7d")]
+transform = Transform3D(0.13875605, 0, -0.9903264, 0, 1, 0, 0.9903264, 0, 0.13875605, -0.2711042, -1.292875, -13.498122)
+color3 = Color(1, 0.795, 0.59000003, 1)
+metadata/asset_placer_res_id = "uid://06pfnmb305cv"
+
+[node name="CrateOpen" parent="." index="14" unique_id=340282567 instance=ExtResource("14_8ew7d")]
+transform = Transform3D(0.8660253, 0, -0.49999994, 0, 1, 0, 0.49999994, 0, 0.8660253, 3.3365045, -4.5699906, -22.450464)
+metadata/asset_placer_res_id = "uid://bi2345r0smxnt"
+
+[node name="ShelfIndustrial_1" parent="." index="15" unique_id=1067173609 instance=ExtResource("8_ed100")]
+transform = Transform3D(-0.49999994, 0, 0.8660252, 0, 1, 0, -0.8660252, 0, -0.49999994, 9.018198, -4.423994, -16.326347)
+metadata/asset_placer_res_id = "uid://chqbgor7us381"
+
+[node name="Crate_5" parent="." index="16" unique_id=692140849 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0.4999999, 0, -0.8660253, 0, 1, 0, 0.8660253, 0, 0.4999999, 8.474005, -3.6405642, -17.252129)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Crate_6" parent="." index="17" unique_id=2120067620 instance=ExtResource("11_be6o2")]
+transform = Transform3D(-2.9802322e-08, 0, -0.9999998, 0, 1, 0, 0.9999998, 0, -2.9802322e-08, 8.9015875, -3.6405642, -16.496601)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Crate_7" parent="." index="18" unique_id=1602935435 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0.96592546, 0, 0.25881898, 0, 1, 0, -0.25881898, 0, 0.96592546, 9.618049, -3.6405642, -15.232575)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Crate_8" parent="." index="19" unique_id=411439967 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0.4999998, 0, -0.8660249, 0, 1, 0, 0.8660249, 0, 0.4999998, 9.60978, -2.6405706, -15.342313)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Crate_9" parent="." index="20" unique_id=138770041 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0.25881895, 0, -0.96592534, 0, 1, 0, 0.96592534, 0, 0.25881895, 9.2421055, -2.6405706, -16.15887)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Crate_10" parent="." index="21" unique_id=1985762757 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0.9659253, 0, 0.25881892, 0, 1, 0, -0.25881892, 0, 0.9659253, 8.388668, -4.4295535, -16.740389)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Table1" parent="." index="22" unique_id=1529522396 instance=ExtResource("15_ma0w8")]
+transform = Transform3D(0.9352224, 0, -0.35406095, 0, 1, 0, 0.35406095, 0, 0.9352224, 0.22069922, -4.456397, -11.998746)
+metadata/asset_placer_res_id = "uid://5irqq6rgtdd6"
+
+[node name="PickaxeGiver" parent="Table1" index="1" unique_id=1440128157 instance=ExtResource("13_30c3j")]
+transform = Transform3D(0.9680731, 0, 0.25066784, 0, 1, 0, -0.25066784, 0, 0.9680731, 0.971048, 0, -0.013998066)
+visible = false
+
+[node name="Table1_1" parent="." index="23" unique_id=1054306764 instance=ExtResource("15_ma0w8")]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 2.1828852, -4.383333, -11.802174)
+metadata/asset_placer_res_id = "uid://5irqq6rgtdd6"
+
+[node name="Crate_11" parent="." index="24" unique_id=1615918325 instance=ExtResource("11_be6o2")]
+transform = Transform3D(-0.1609854, 0, 0.98695654, 0, 1, 0, -0.98695654, 0, -0.1609854, 0.19886073, -4.4549055, -11.950446)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Catwalk6" parent="." index="25" unique_id=2098786823 instance=ExtResource("18_vw4sy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025135398, -0.06393838, -5.7590733)
+metadata/asset_placer_res_id = "uid://bstr671qrt7y8"
+
+[node name="Catwalk7" parent="." index="26" unique_id=1096066265 instance=ExtResource("18_vw4sy")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.2184453, -0.06393838, -6.0253196)
+metadata/asset_placer_res_id = "uid://bstr671qrt7y8"
+
+[node name="FenceCatwalk6" parent="." index="27" unique_id=1897826731 instance=ExtResource("15_wsex8")]
+transform = Transform3D(-0.9999997, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.9999997, -1.0112562, -0.0639379, -5.734063)
+metadata/asset_placer_res_id = "uid://ualpxy405vr4"
+
+[node name="FenceCatwalk6_1" parent="." index="28" unique_id=265390650 instance=ExtResource("15_wsex8")]
+transform = Transform3D(-4.4703484e-08, 0, 0.99999946, 0, 1, 0, -0.99999946, 0, -4.4703484e-08, 4.1982455, -0.06393838, -7.0408034)
+metadata/asset_placer_res_id = "uid://ualpxy405vr4"
+
+[node name="FenceCatwalk2" parent="." index="29" unique_id=128401070 instance=ExtResource("16_vw4sy")]
+transform = Transform3D(-0.12752302, 0, -0.99183494, 0, 1, 0, 0.99183494, 0, -0.12752302, 6.5016074, -4.2241173, -21.300999)
+metadata/asset_placer_res_id = "uid://vx55m0o5sqie"
+
+[node name="FenceCatwalk2Alt" parent="." index="30" unique_id=2112622062 instance=ExtResource("17_flxae")]
+transform = Transform3D(-0.2588191, -0.034466792, -0.9653105, 0, 0.9993632, -0.03568264, 0.9659255, -0.009235353, -0.25865427, 0.14457238, -4.7812176, -23.11579)
+metadata/asset_placer_res_id = "uid://dqttevjjykp3k"
+
+[node name="FenceCatwalk2Alt_1" parent="." index="31" unique_id=1819329988 instance=ExtResource("17_flxae")]
+transform = Transform3D(-0.86602515, 0, -0.49999982, 0, 1, 0, 0.49999982, 0, -0.86602515, 9.193005, -4.4857044, -15.437437)
+metadata/asset_placer_res_id = "uid://dqttevjjykp3k"
+
+[node name="FenceCatwalkTurn" parent="." index="32" unique_id=1633181549 instance=ExtResource("18_c1vtl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9942015, -0.058217287, -5.059307)
+metadata/asset_placer_res_id = "uid://dogldwxmidpi0"
+
+[node name="CatwalkStairs" parent="." index="33" unique_id=488933531 instance=ExtResource("18_nlfkq")]
+transform = Transform3D(-5.9604645e-08, 0, 0.9999997, 0, 1, 0, -0.9999997, 0, -5.9604645e-08, 7.225787, -0.06393838, -6.0166445)
+metadata/asset_placer_res_id = "uid://dap0nw01f6hyg"
+
+[node name="CatwalkEnd" parent="." index="34" unique_id=442460000 instance=ExtResource("20_k20yh")]
+transform = Transform3D(-2.9802322e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, -2.9802322e-08, 11.862869, -2.0624542, -6.013107)
+metadata/asset_placer_res_id = "uid://b0puu8msdkp0q"
+
+[node name="CatwalkStairs_1" parent="." index="35" unique_id=1029002787 instance=ExtResource("18_nlfkq")]
+transform = Transform3D(-0.99999964, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.99999964, 11.645515, -1.9640251, -7.1717157)
+metadata/asset_placer_res_id = "uid://dap0nw01f6hyg"
+
+[node name="CatwalkStairs_2" parent="." index="36" unique_id=1581501568 instance=ExtResource("18_nlfkq")]
+transform = Transform3D(-0.9999995, 0, -1.1920929e-07, 0, 1, 0, 1.1920929e-07, 0, -0.9999995, 11.65527, -3.783796, -9.238098)
+metadata/asset_placer_res_id = "uid://dap0nw01f6hyg"
+
+[node name="FenceCatwalkStairs" parent="." index="37" unique_id=1273999187 instance=ExtResource("21_8utfo")]
+transform = Transform3D(-0.9999997, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.9999997, 10.613459, -1.8787677, -8.164496)
+metadata/asset_placer_res_id = "uid://dcsuynw68gk1o"
+
+[node name="MetalSupportTriangle" parent="." index="38" unique_id=1738010388 instance=ExtResource("22_k20yh")]
+transform = Transform3D(-0.9659255, 0, -0.258819, 0, 1, 0, 0.258819, 0, -0.9659255, 10.763922, -4.206134, -7.539915)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="MetalSupportTriangle_1" parent="." index="39" unique_id=1265849026 instance=ExtResource("22_k20yh")]
+transform = Transform3D(-0.9999995, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.9999995, 8.381098, -4.4468966, -18.415174)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="MetalSupportTriangle_2" parent="." index="40" unique_id=1300046663 instance=ExtResource("22_k20yh")]
+transform = Transform3D(0.99999946, 8.742278e-08, -1.0430813e-07, 8.742273e-08, -1, 0, -1.0430813e-07, -9.118911e-15, -0.99999946, 6.499954, -0.16080265, -4.5424404)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="MetalSupportTriangle_3" parent="." index="41" unique_id=609341586 instance=ExtResource("22_k20yh")]
+transform = Transform3D(0.99999946, 8.742278e-08, -1.0430813e-07, 8.742273e-08, -1, 0, -1.0430813e-07, -9.118911e-15, -0.99999946, 3.2984781, -0.16080295, -4.54244)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="MetalSupportTriangle_4" parent="." index="42" unique_id=680829565 instance=ExtResource("22_k20yh")]
+transform = Transform3D(-0.49999994, 0, -0.8660252, 0, 1, 0, 0.8660252, 0, -0.49999994, -1.0768828, -4.755807, -24.032286)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="FenceCatwalk2Alt_2" parent="." index="43" unique_id=1173644914 instance=ExtResource("17_flxae")]
+transform = Transform3D(-0.7428145, 0, -0.6694969, 0, 1, 0, 0.6694969, 0, -0.7428145, 5.010742, -4.3534503, -22.228048)
+metadata/asset_placer_res_id = "uid://dqttevjjykp3k"
+
+[node name="ConstructionLightBoth2" parent="." index="44" unique_id=189800349 instance=ExtResource("4_ed100")]
+transform = Transform3D(0.9659254, 0, 0.25881898, 0, 1, 0, -0.25881898, 0, 0.9659254, 7.6495, -4.457493, -20.13741)
+metadata/asset_placer_res_id = "uid://c010jg28no6wu"
+
+[node name="MetalSupportBeam" parent="." index="45" unique_id=1447920918 instance=ExtResource("24_6lvja")]
+transform = Transform3D(0, 0, 0.9999994, 0, 1, 0, -0.9999994, 0, 0, 9.081, -4.183, -6.768)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportBeam2" parent="." index="46" unique_id=1583255780 instance=ExtResource("24_6lvja")]
+transform = Transform3D(0, 0, 0.9999994, 0, 1, 0, -0.9999994, 0, 0, 9.081, -4.183, -5.529)
+
+[node name="MetalSupportBeam_2" parent="." index="47" unique_id=818362762 instance=ExtResource("24_6lvja")]
+transform = Transform3D(2.0705485, 0, 0.5548018, 0, 2.143589, 0, -0.5548018, 0, 2.0705485, 15.351, -4.156, -9.034)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportBeam_3" parent="." index="48" unique_id=140796468 instance=ExtResource("24_6lvja")]
+transform = Transform3D(2.1435895, 0, 5.9604645e-08, 0, 2.143589, 0, -5.9604645e-08, 0, 2.1435895, 15.296, -4.246, -14.473)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportBig" parent="." index="49" unique_id=1479244229 instance=ExtResource("23_6lvja")]
+transform = Transform3D(-1.7795221, 0, 0.47682127, 0, 1.842296, 0, -0.47682127, 0, -1.7795221, 1.1471416, -4.2792974, -5.922284)
+metadata/asset_placer_res_id = "uid://bonwdo2ts6ek2"
+
+[node name="MetalSupportRectVert" parent="." index="50" unique_id=603505248 instance=ExtResource("25_hkwmh")]
+transform = Transform3D(2.1380343, 0, 0.1542241, 0, 2.143589, 0, -0.1542241, 0, 2.1380343, -0.4702715, -4.526077, -14.158019)
+metadata/asset_placer_res_id = "uid://caevpontammu7"
+
+[node name="MetalSupportTriangle_5" parent="." index="51" unique_id=1381997858 instance=ExtResource("22_k20yh")]
+transform = Transform3D(0.53923047, 0, 1.6875005, 0, 1.7715611, 0, -1.6875005, 0, 0.53923047, -0.23498625, -4.484918, -12.813462)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="MetalSupportRectVert_1" parent="." index="52" unique_id=2035381835 instance=ExtResource("25_hkwmh")]
+transform = Transform3D(-0.531953, 0, 1.9852755, 0, 2.0553086, 0, -1.9852755, 0, -0.531953, 13.639236, -4.298422, -14.165888)
+metadata/asset_placer_res_id = "uid://caevpontammu7"
+
+[node name="MetalSupportTriangle_6" parent="." index="53" unique_id=585372587 instance=ExtResource("22_k20yh")]
+transform = Transform3D(-4.4703484e-08, 0, -0.99999976, 0, 1, 0, 0.99999976, 0, -4.4703484e-08, 12.332125, -4.3386116, -13.766271)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="WallLightBig_1" parent="." index="54" unique_id=113130307 instance=ExtResource("9_mepws")]
+transform = Transform3D(0.96592563, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.96592563, 13.63593, -0.37242794, -14.058613)
+color3 = Color(1, 0.5833334, 0, 1)
+metadata/asset_placer_res_id = "uid://botekdip48xy4"
+
+[node name="RockTall2" parent="." index="55" unique_id=216253081 instance=ExtResource("25_yw2pi")]
+transform = Transform3D(-0.9999997, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.9999997, -3.102785, -4.965535, -4.891064)
+metadata/asset_placer_res_id = "uid://c0s6mmwxu7hds"
+
+[node name="RockBig1" parent="." index="56" unique_id=1324403802 instance=ExtResource("27_wlvkj")]
+transform = Transform3D(0.5261982, 1.4025929, 1.7703539, -2.0336587, 1.0850815, -0.25521392, -0.98267525, -1.4945358, 1.4761492, -6.147956, 5.115426, -7.4456406)
+metadata/asset_placer_res_id = "uid://cp7264vyq2jdg"
+
+[node name="RockSmall6" parent="." index="57" unique_id=2063764788 instance=ExtResource("27_plwph")]
+transform = Transform3D(0.9659252, 0, 0.25881892, 0, 1, 0, -0.25881892, 0, 0.9659252, 1.993637, 0.12767935, -0.3340779)
+metadata/asset_placer_res_id = "uid://cyfhqp1cs2q54"
+
+[node name="RockSmall7" parent="." index="58" unique_id=1091266238 instance=ExtResource("29_nxd2w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2174492, 0.6642428, -0.22135273)
+metadata/asset_placer_res_id = "uid://h6vhwck22siq"
+
+[node name="RockTall1" parent="." index="59" unique_id=2106695864 instance=ExtResource("30_x61ia")]
+transform = Transform3D(0.10795605, 0, 0.4028975, 0, 0.41711026, 0, -0.4028975, 0, 0.10795605, -1.9008151, 0.0027252436, -0.17369294)
+metadata/asset_placer_res_id = "uid://cxyv3hy37xa3m"
+
+[node name="RockSmall3" parent="." index="60" unique_id=1981540373 instance=ExtResource("31_0ecpg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.693659, 2.0129867, 0.0427005)
+metadata/asset_placer_res_id = "uid://d4hh37majd2ax"
+
+[node name="RockSmall4" parent="." index="61" unique_id=1391206139 instance=ExtResource("32_e3wii")]
+transform = Transform3D(-0.42472127, -0.3567778, 0.4248758, -0.25223404, 0.600756, 0.25232586, -0.4941536, -7.3812636e-09, -0.49397385, -1.1759766, 2.4602985, -0.107571125)
+metadata/asset_placer_res_id = "uid://bowfu7dq6yd5a"
+
+[node name="RockSmall1" parent="." index="62" unique_id=477662732 instance=ExtResource("33_gfo2r")]
+transform = Transform3D(0.8966825, -0.22997715, -0.7294504, 1.4901161e-08, 1.12403, -0.35437799, 0.7648448, 0.26961878, 0.85518736, -0.61959124, 2.736504, -0.36174387)
+metadata/asset_placer_res_id = "uid://cdb5jsyppufxj"
+
+[node name="RockSmall2" parent="." index="63" unique_id=1137003348 instance=ExtResource("34_0ecpg")]
+transform = Transform3D(-0.25881898, 0, 0.9659255, 0, 1, 0, -0.9659255, 0, -0.25881898, 6.4298334, -4.1240015, -5.081484)
+metadata/asset_placer_res_id = "uid://bvnd067qfahrn"
+
+[node name="RockSmall3_1" parent="." index="64" unique_id=808150523 instance=ExtResource("31_0ecpg")]
+transform = Transform3D(-0.9659253, 0, -0.25881892, 0, 1, 0, 0.25881892, 0, -0.9659253, 5.904197, -4.102864, -4.8652563)
+metadata/asset_placer_res_id = "uid://d4hh37majd2ax"
+
+[node name="RockSmall4_1" parent="." index="65" unique_id=1221275815 instance=ExtResource("32_e3wii")]
+transform = Transform3D(-0.70710635, 0, 0.7071063, 0, 1, 0, -0.7071063, 0, -0.70710635, 4.969243, -4.0633044, -5.0831842)
+metadata/asset_placer_res_id = "uid://bowfu7dq6yd5a"
+
+[node name="RockSmall5" parent="." index="66" unique_id=221590136 instance=ExtResource("35_e3wii")]
+transform = Transform3D(-1.5109812, 0, -0.40486625, 0, 1.5642838, 0, 0.40486625, 0, -1.5109812, 3.9675708, -4.060654, -5.4284983)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockBig1_1" parent="." index="67" unique_id=1659745361 instance=ExtResource("27_wlvkj")]
+transform = Transform3D(-0.70710665, 0, 0.7071066, 0, 1, 0, -0.7071066, 0, -0.70710665, 7.585657, -4.119502, -5.1580935)
+metadata/asset_placer_res_id = "uid://cp7264vyq2jdg"
+
+[node name="RockSmall2_1" parent="." index="68" unique_id=1359259690 instance=ExtResource("34_0ecpg")]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 2.314515, -4.604511, -23.99464)
+metadata/asset_placer_res_id = "uid://bvnd067qfahrn"
+
+[node name="RockSmall1_1" parent="." index="69" unique_id=268273879 instance=ExtResource("33_gfo2r")]
+transform = Transform3D(-0.8660252, 0, -0.49999982, 0, 1, 0, 0.49999982, 0, -0.8660252, 1.7383506, -4.6284757, -23.860575)
+metadata/asset_placer_res_id = "uid://cdb5jsyppufxj"
+
+[node name="RockSmall5_1" parent="." index="70" unique_id=40993491 instance=ExtResource("35_e3wii")]
+transform = Transform3D(0.7071065, 0, -0.7071065, 0, 1, 0, 0.7071065, 0, 0.7071065, 0.64838016, -4.6782265, -23.96357)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockSmall3_2" parent="." index="71" unique_id=1216615876 instance=ExtResource("31_0ecpg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6184278, -4.493996, -21.27827)
+metadata/asset_placer_res_id = "uid://d4hh37majd2ax"
+
+[node name="RockSmall5_2" parent="." index="72" unique_id=1533480899 instance=ExtResource("35_e3wii")]
+transform = Transform3D(1.1920929e-07, 0, -0.99999946, 0, 1, 0, 0.99999946, 0, 1.1920929e-07, 7.3418593, -4.4480867, -21.280512)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockBig2" parent="." index="73" unique_id=1155610664 instance=ExtResource("36_gfo2r")]
+transform = Transform3D(1.5507478, 0, 0, 0, -1.4286115, 0.6032308, 0, -0.6032308, -1.4286115, -6.044662, 0.78827274, -4.08034)
+metadata/asset_placer_res_id = "uid://cm3xkgghh7kle"
+
+[node name="RockSmall3_3" parent="." index="74" unique_id=2044028649 instance=ExtResource("31_0ecpg")]
+transform = Transform3D(0.7071067, -0.7022621, -0.08263135, 0, -0.116858415, 0.99314845, -0.70710677, -0.70226204, -0.08263135, -5.0707936, -0.79663104, -5.150875)
+metadata/asset_placer_res_id = "uid://d4hh37majd2ax"
+
+[node name="RockSmall4_2" parent="." index="75" unique_id=490887866 instance=ExtResource("32_e3wii")]
+transform = Transform3D(-0.70710665, 0, 0.7071066, 0, 1, 0, -0.7071066, 0, -0.70710665, 14.772122, -4.026923, -8.251832)
+metadata/asset_placer_res_id = "uid://bowfu7dq6yd5a"
+
+[node name="RockSmall5_3" parent="." index="76" unique_id=1775367300 instance=ExtResource("35_e3wii")]
+transform = Transform3D(0.2588189, 0, 0.96592546, 0, 1, 0, -0.96592546, 0, 0.2588189, 13.879493, -4.1570544, -8.005543)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockTall2_1" parent="." index="77" unique_id=1696813912 instance=ExtResource("25_yw2pi")]
+transform = Transform3D(-0.22918944, 0, -1.0508525, 0, 1.0755553, 0, 1.0508525, 0, -0.22918944, -7.4694176, -4.7785673, -16.711443)
+metadata/asset_placer_res_id = "uid://c0s6mmwxu7hds"
+
+[node name="RockSmall1_2" parent="." index="78" unique_id=2019866081 instance=ExtResource("33_gfo2r")]
+transform = Transform3D(0.2845901, -0.9568919, 0.058019627, 0.8400461, 0.27808338, 0.46582413, -0.46187764, -0.08382976, 0.8829732, -7.4966865, -0.4188409, -14.589465)
+metadata/asset_placer_res_id = "uid://cdb5jsyppufxj"
+
+[node name="RockBig2_1" parent="." index="79" unique_id=1736479702 instance=ExtResource("36_gfo2r")]
+transform = Transform3D(-0.13948897, -0.848344, 0.51073956, -0.88514805, -0.12439887, -0.448372, 0.44390917, -0.51462334, -0.73355776, -5.0012474, -1.0414665, -20.837801)
+metadata/asset_placer_res_id = "uid://cm3xkgghh7kle"
+
+[node name="MetalSupportBeam_4" parent="." index="80" unique_id=2075733866 instance=ExtResource("24_6lvja")]
+transform = Transform3D(-7.260447e-08, -0.28857574, 1.1834244, 0, 1.1834246, 0.28857565, -1.2181005, 1.720046e-08, -7.05376e-08, -5.0438633, -4.6410046, -20.73152)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportBeam_5" parent="." index="81" unique_id=1970130586 instance=ExtResource("24_6lvja")]
+transform = Transform3D(-0.97881323, -0.45516494, 0.86654496, 2.0626953e-08, 1.2254801, 0.6437003, -0.9788131, 0.45516497, -0.86654496, -5.228801, -4.7869406, -21.871155)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportRect" parent="." index="82" unique_id=1314971821 instance=ExtResource("37_e3wii")]
+transform = Transform3D(0.9752249, -0.19386116, -0.106555656, 0.19497117, 0.980809, 0, 0.10451074, -0.020775283, 0.9943067, -5.1932874, -4.7295594, -19.48366)
+metadata/asset_placer_res_id = "uid://bdwk085dye4u3"
+
+[node name="MetalSupportRect_1" parent="." index="83" unique_id=2146027381 instance=ExtResource("37_e3wii")]
+transform = Transform3D(0.8730624, -0.23265299, -0.42852572, 0.27662775, 0.9600426, 0.042369872, 0.40154546, -0.15553373, 0.9025354, -5.724622, -4.6640644, -17.44566)
+metadata/asset_placer_res_id = "uid://bdwk085dye4u3"
+
+[node name="RockSmall3_4" parent="." index="84" unique_id=3517141 instance=ExtResource("31_0ecpg")]
+transform = Transform3D(0.4999999, 0, 0.8660253, 0, 1, 0, -0.8660253, 0, 0.4999999, -6.5534325, -4.6254854, -16.260742)
+metadata/asset_placer_res_id = "uid://d4hh37majd2ax"
+
+[node name="RockSmall5_4" parent="." index="85" unique_id=842771197 instance=ExtResource("35_e3wii")]
+transform = Transform3D(0.25881898, 0, -0.9659257, 0, 1, 0, 0.9659257, 0, 0.25881898, 1.5480005, -4.5721335, -15.839659)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockSmall4_3" parent="." index="86" unique_id=1992233326 instance=ExtResource("32_e3wii")]
+transform = Transform3D(0.16707577, 0, 0.6235354, 0, 0.64553165, 0, -0.6235354, 0, 0.16707577, 2.371952, -4.5634604, -16.058855)
+metadata/asset_placer_res_id = "uid://bowfu7dq6yd5a"
+
+[node name="RockBig2_2" parent="." index="87" unique_id=972820332 instance=ExtResource("36_gfo2r")]
+transform = Transform3D(0.3220607, -0.2162601, -0.65762436, 1.4901161e-08, 0.7253075, -0.23851758, 0.69227034, 0.100609355, 0.30594257, 3.3718486, -4.64251, -15.151762)
+metadata/asset_placer_res_id = "uid://cm3xkgghh7kle"
+
+[node name="Pickaxe" parent="." index="88" unique_id=526868896 instance=ExtResource("37_gfo2r")]
+transform = Transform3D(0.7071067, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.7071067, -0.20845315, -3.6734295, -12.049745)
+metadata/asset_placer_res_id = "uid://bk0inyubhx411"
+
+[node name="Pickaxe_1" parent="." index="89" unique_id=557481422 instance=ExtResource("37_gfo2r")]
+transform = Transform3D(0.9996952, 0.024590164, -0.002092272, -0.024619948, 0.9995745, -0.015645755, 0.0017066495, 0.015692506, 0.99987525, 0.4964347, -3.6450007, -11.864205)
+metadata/asset_placer_res_id = "uid://bk0inyubhx411"
+
+[node name="Pickaxe_2" parent="." index="90" unique_id=1750513303 instance=ExtResource("37_gfo2r")]
+transform = Transform3D(0.28945994, -0.93085027, -0.22300369, -0.119274676, -0.26623842, 0.9564993, -0.94972974, -0.25026953, -0.18809225, 0.98713154, -3.9748478, -11.494842)
+metadata/asset_placer_res_id = "uid://bk0inyubhx411"
+
+[node name="Pickaxe_3" parent="." index="91" unique_id=1501760048 instance=ExtResource("37_gfo2r")]
+transform = Transform3D(-0.5, 0, 0.8660252, 0, 1, 0, -0.8660252, 0, -0.5, 1.9998167, -3.6170638, -11.894074)
+metadata/asset_placer_res_id = "uid://bk0inyubhx411"
+
+[node name="Pickaxe_4" parent="." index="92" unique_id=1117608203 instance=ExtResource("37_gfo2r")]
+transform = Transform3D(-0.6674003, 0.11667637, 0.73550206, 0.1500345, 0.9884649, -0.020662569, -0.7294287, 0.09656051, -0.6772072, 2.2223985, -3.5765095, -11.842362)
+metadata/asset_placer_res_id = "uid://bk0inyubhx411"
+
+[node name="FloorLight" parent="." index="93" unique_id=1852351804 instance=ExtResource("40_bwixw")]
+transform = Transform3D(0.9639675, -0.07426817, 0.2554399, 0.063634515, 0.9967371, 0.04965606, -0.25829428, -0.031612076, 0.9655482, 10.255196, -4.3486567, -14.191994)
+lightColor = Color(0.9999997, 0.861615, 0.54738253, 1)
+lightEnergy = 3.0
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="FloorLight_1" parent="." index="94" unique_id=618587944 instance=ExtResource("40_bwixw")]
+transform = Transform3D(-0.49999994, 0, 0.8660252, 0, 1, 0, -0.8660252, 0, -0.49999994, 23.115433, -3.9421382, -10.64268)
+lightRange = 11.0
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="RockOre1_1" parent="." index="95" unique_id=1732364964 instance=ExtResource("38_g8p5h")]
+transform = Transform3D(-0.9999997, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, -0.9999997, -20.865032, -5.708351, -23.545248)
+metadata/asset_placer_res_id = "uid://ca3ubgxjgrk46"
+
+[node name="RockOre2_1" parent="." index="96" unique_id=2080811494 instance=ExtResource("40_lkjhv")]
+transform = Transform3D(-0.99999964, 0, -5.9604645e-08, 0, 1, 0, 5.9604645e-08, 0, -0.99999964, -31.600428, -6.3957396, -24.912102)
+metadata/asset_placer_res_id = "uid://dj0wn4fo8yawq"
+
+[node name="RockOre2_2" parent="." index="97" unique_id=1070265439 instance=ExtResource("40_lkjhv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.022709, -6.1539946, -39.526653)
+metadata/asset_placer_res_id = "uid://dj0wn4fo8yawq"
+
+[node name="RockOre1_2" parent="." index="98" unique_id=1100231088 instance=ExtResource("38_g8p5h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1169615, -4.951605, -42.868645)
+metadata/asset_placer_res_id = "uid://ca3ubgxjgrk46"
+
+[node name="RockOre2_3" parent="." index="99" unique_id=962836891 instance=ExtResource("40_lkjhv")]
+transform = Transform3D(0.7071066, 0, 0.7071066, 0, 1, 0, -0.7071066, 0, 0.7071066, 24.393974, 3.246684, -27.884455)
+metadata/asset_placer_res_id = "uid://dj0wn4fo8yawq"
+
+[node name="RockOre1_3" parent="." index="100" unique_id=917017542 instance=ExtResource("38_g8p5h")]
+transform = Transform3D(-0.7071065, 0, -0.7071065, 0, 1, 0, 0.7071065, 0, -0.7071065, 29.734867, -3.4589322, -0.849596)
+metadata/asset_placer_res_id = "uid://ca3ubgxjgrk46"
+
+[node name="RockOre1_4" parent="." index="101" unique_id=1589898881 instance=ExtResource("38_g8p5h")]
+transform = Transform3D(0.9659257, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.9659257, -45.42791, -16.424355, -60.611355)
+metadata/asset_placer_res_id = "uid://ca3ubgxjgrk46"
+
+[node name="RockOre2_4" parent="." index="102" unique_id=999500302 instance=ExtResource("40_lkjhv")]
+transform = Transform3D(-0.49999985, 0, -0.86602503, 0, 1, 0, 0.86602503, 0, -0.49999985, -40.539345, -16.094164, -52.15179)
+metadata/asset_placer_res_id = "uid://dj0wn4fo8yawq"
+
+[node name="RockOre2_5" parent="." index="103" unique_id=1839045986 instance=ExtResource("40_lkjhv")]
+transform = Transform3D(0.7071064, 0, 0.70710635, 0, 1, 0, -0.70710635, 0, 0.7071064, -62.520195, -16.090136, -56.772816)
+metadata/asset_placer_res_id = "uid://dj0wn4fo8yawq"
+
+[node name="RockOre1_5" parent="." index="104" unique_id=382389843 instance=ExtResource("38_g8p5h")]
+transform = Transform3D(-0.25881904, 0, -0.9659256, 0, 1, 0, 0.9659256, 0, -0.25881904, -0.6176448, -5.3698654, -56.389214)
+metadata/asset_placer_res_id = "uid://ca3ubgxjgrk46"
+
+[node name="FloorLight_2" parent="." index="105" unique_id=102718975 instance=ExtResource("40_bwixw")]
+transform = Transform3D(-0.7071064, 0.019267544, 0.7068439, -9.313226e-10, 0.99962866, -0.027248407, -0.7071065, -0.019267542, -0.70684373, -61.661728, -10.064582, -42.352962)
+lightRange = 6.0
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="FloorLight_3" parent="." index="106" unique_id=1620225095 instance=ExtResource("40_bwixw")]
+transform = Transform3D(-0.5, 0, -0.8660252, 0, 1, 0, 0.8660252, 0, -0.5, -57.447647, -16.185776, -53.226612)
+lightColor = Color(1, 0.8000001, 0, 1)
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="FloorLight_4" parent="." index="107" unique_id=867938463 instance=ExtResource("40_bwixw")]
+transform = Transform3D(-0.70710665, 0, 0.7071066, 0, 1, 0, -0.7071066, 0, -0.70710665, -46.884045, -16.22509, -51.787827)
+lightRange = 11.0
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="MetalSupportRect_2" parent="." index="108" unique_id=641763789 instance=ExtResource("37_e3wii")]
+transform = Transform3D(0.9058504, 0.4232402, -0.017395532, -0.4235976, 0.9050864, -0.03719981, 1.8626451e-09, 0.041066173, 0.9991564, -44.691544, -15.842508, -32.123966)
+metadata/asset_placer_res_id = "uid://bdwk085dye4u3"
+
+[node name="MetalSupportBeam_6" parent="." index="109" unique_id=340184608 instance=ExtResource("24_6lvja")]
+transform = Transform3D(-2.642591e-08, 0.36383048, 1.7356899, 2.2841458e-16, 1.7356904, -0.36383042, -1.7734125, -5.421499e-09, -2.58638e-08, -44.55853, -16.012218, -30.683035)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportTriangle_7" parent="." index="110" unique_id=1610788920 instance=ExtResource("22_k20yh")]
+transform = Transform3D(0.98820734, 0.13607109, -0.07021953, -0.13598675, 0.9906925, 0.0060023232, 0.0703827, 0.003617386, 0.9975135, -44.583115, -15.762069, -30.224438)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="MetalSupportBeam_7" parent="." index="111" unique_id=1955148316 instance=ExtResource("24_6lvja")]
+transform = Transform3D(0.37136248, 0.35994703, -1.4976333, -0.17725055, 1.540299, 0.3262493, 1.5300488, 0.09107424, 0.40128952, -44.6632, -15.874028, -33.46292)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportBeam_8" parent="." index="112" unique_id=834592720 instance=ExtResource("24_6lvja")]
+transform = Transform3D(-0.029663399, -1.6139462, -0.17105852, 1.6229298, -0.030918453, 0.010283482, -0.013482679, -0.17083614, 1.614186, -44.12015, -13.143932, -39.44392)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportBeam_9" parent="." index="113" unique_id=1836907681 instance=ExtResource("24_6lvja")]
+transform = Transform3D(-0.023560353, 0.35453942, -1.3982334, 0.00597319, 1.3984318, 0.35448912, 1.4424698, -2.9802322e-08, -0.024305739, -44.663433, -15.976935, -39.465103)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="WallLight_1" parent="." index="114" unique_id=1342340692 instance=ExtResource("12_8ew7d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.79815, -13.229271, -39.351994)
+metadata/asset_placer_res_id = "uid://06pfnmb305cv"
+
+[node name="FloorLight_5" parent="." index="115" unique_id=1945181168 instance=ExtResource("40_bwixw")]
+transform = Transform3D(-0.25662374, 0.04216659, 0.9655909, -0.12996854, 0.98846835, -0.07770719, -0.9577327, -0.14543803, -0.24818416, -48.088875, -15.708904, -22.865198)
+lightColor = Color(1, 0.8666667, 0, 1)
+lightRange = 7.0
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="ConstructionLightBoth_1" parent="." index="116" unique_id=310085449 instance=ExtResource("4_ed100")]
+transform = Transform3D(0.4999999, 0, 0.8660253, 0, 1, 0, -0.8660253, 0, 0.4999999, -26.891573, -5.465025, -55.056473)
+lightRange = 11.0
+metadata/asset_placer_res_id = "uid://c010jg28no6wu"
+
+[node name="ShelfIndustrial_2" parent="." index="117" unique_id=1115666809 instance=ExtResource("8_ed100")]
+transform = Transform3D(0.8660253, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660253, -20.821087, -5.38721, -49.24081)
+metadata/asset_placer_res_id = "uid://chqbgor7us381"
+
+[node name="Table1_2" parent="." index="118" unique_id=600203213 instance=ExtResource("15_ma0w8")]
+transform = Transform3D(0.9659257, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659257, -24.761995, -5.578907, -55.67699)
+metadata/asset_placer_res_id = "uid://5irqq6rgtdd6"
+
+[node name="Table1_3" parent="." index="119" unique_id=1238173247 instance=ExtResource("15_ma0w8")]
+transform = Transform3D(-0.86602485, 0, -0.49999985, 0, 1, 0, 0.49999985, 0, -0.86602485, -23.20484, -5.6069546, -56.475452)
+metadata/asset_placer_res_id = "uid://5irqq6rgtdd6"
+
+[node name="Crate_12" parent="." index="120" unique_id=912294583 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0.8660253, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660253, -24.99458, -4.83325, -55.536404)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Crate_13" parent="." index="121" unique_id=490989210 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0.25881892, 0, -0.9659255, 0, 1, 0, 0.9659255, 0, 0.25881892, -23.136015, -5.6000323, -56.139977)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Crate_14" parent="." index="122" unique_id=1943044523 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0, 0, 0.9999994, 0, 1, 0, -0.9999994, 0, 0, -25.684847, -5.557386, -54.981224)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Crate_15" parent="." index="123" unique_id=620936335 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0, 0, 0.9999994, 0, 1, 0, -0.9999994, 0, 0, -20.306229, -5.4247684, -50.274387)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Crate_16" parent="." index="124" unique_id=1684835625 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0.8660249, 0, 0.4999997, 0, 1, 0, -0.4999997, 0, 0.8660249, -21.927742, -4.60378, -48.67426)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Crate_17" parent="." index="125" unique_id=799795144 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0.4999997, 0, -0.8660249, 0, 1, 0, 0.8660249, 0, 0.4999997, -19.92551, -3.6037862, -49.684692)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="FenceCatwalk2_1" parent="." index="126" unique_id=1843867990 instance=ExtResource("16_vw4sy")]
+transform = Transform3D(-0.9873036, -0.1356122, 0.08270317, -0.1381094, 0.99009544, -0.025235454, -0.078461826, -0.03633719, -0.996254, -17.355717, -5.165057, -53.19328)
+metadata/asset_placer_res_id = "uid://vx55m0o5sqie"
+
+[node name="FloorLight_6" parent="." index="127" unique_id=220885994 instance=ExtResource("40_bwixw")]
+transform = Transform3D(0.258819, 0, -0.96592563, 0, 1, 0, 0.96592563, 0, 0.258819, -18.864338, -5.4769044, -51.73714)
+lightColor = Color(1, 0.8333334, 0, 1)
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="WallLight_2" parent="." index="128" unique_id=966123853 instance=ExtResource("12_8ew7d")]
+transform = Transform3D(-0.9980184, 0.060938936, -0.01567615, 0, 0.24913256, 0.9684694, 0.06292293, 0.96655023, -0.24863888, -23.758055, -5.414781, -47.676826)
+color3 = Color(1, 0.75, 0, 1)
+lightRange = 11.0
+metadata/asset_placer_res_id = "uid://06pfnmb305cv"
+
+[node name="Chair3" parent="." index="129" unique_id=1595650344 instance=ExtResource("45_ghe7h")]
+transform = Transform3D(0.96592575, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.96592575, -24.285706, -5.5611777, -54.726154)
+colorbase = Color(0.3, 0.3, 0.3, 1)
+color1 = Color(0.36, 0.19584002, 0.08640001, 1)
+metadata/asset_placer_res_id = "uid://d7mipnfi550m"
+
+[node name="MetalSupportRect_3" parent="." index="130" unique_id=2117248428 instance=ExtResource("37_e3wii")]
+transform = Transform3D(0.49999988, 0.023213053, -0.86571413, -9.313226e-10, 0.9996407, 0.02680412, 0.8660253, -0.013402061, 0.49982026, -21.751137, -5.4330616, -49.452152)
+metadata/asset_placer_res_id = "uid://bdwk085dye4u3"
+
+[node name="MetalSupportTriangle_8" parent="." index="131" unique_id=1154730429 instance=ExtResource("22_k20yh")]
+transform = Transform3D(0.8660252, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660252, -22.82941, -5.359028, -48.402752)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="MineshaftPassage_1" parent="." index="132" unique_id=1541581724 instance=ExtResource("6_sq1uu")]
+transform = Transform3D(-0.25881898, 0, 0.9659255, 0, 1, 0, -0.9659255, 0, -0.25881898, -17.605755, -5.634344, -56.545017)
+metadata/asset_placer_res_id = "uid://slgtsa44doi0"
+
+[node name="MetalSupportBeam_10" parent="." index="133" unique_id=1187820618 instance=ExtResource("24_6lvja")]
+transform = Transform3D(-0.258819, 0, 0.96592563, 0, 1, 0, -0.96592563, 0, -0.258819, -17.406614, -3.0169795, -54.90191)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportBeam_11" parent="." index="134" unique_id=1876437313 instance=ExtResource("24_6lvja")]
+transform = Transform3D(-0.258819, 0, 0.96592563, 0, 1, 0, -0.96592563, 0, -0.258819, -18.216427, -2.9986072, -58.144493)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportRectVert_2" parent="." index="135" unique_id=862677916 instance=ExtResource("25_hkwmh")]
+transform = Transform3D(1.9076232, -0.31975695, -0.0141585115, 0.32007027, 1.9057559, 0.08438492, 0, -0.08556447, 1.9323949, -27.251812, -5.51307, -53.44679)
+metadata/asset_placer_res_id = "uid://caevpontammu7"
+
+[node name="MetalSupportTriangle_9" parent="." index="136" unique_id=1714033829 instance=ExtResource("22_k20yh")]
+transform = Transform3D(1.287903, -0.3812498, -0.08679061, 0.3848938, 1.2887607, 0.050306335, 0.06885332, -0.072955854, 1.3422052, -27.22066, -5.445245, -52.121323)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="CatwalkEnd_1" parent="." index="137" unique_id=175690265 instance=ExtResource("20_k20yh")]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 26.46885, 0.41739225, -19.501768)
+metadata/asset_placer_res_id = "uid://b0puu8msdkp0q"
+
+[node name="CatwalkStairs_4" parent="." index="138" unique_id=1226326351 instance=ExtResource("18_nlfkq")]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 27.235031, 0.3637781, -16.601236)
+metadata/asset_placer_res_id = "uid://dap0nw01f6hyg"
+
+[node name="CatwalkStairs_6" parent="." index="139" unique_id=436883158 instance=ExtResource("18_nlfkq")]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 27.762234, -1.394058, -14.667025)
+metadata/asset_placer_res_id = "uid://dap0nw01f6hyg"
+
+[node name="CatwalkStairs_7" parent="." index="140" unique_id=226623652 instance=ExtResource("18_nlfkq")]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 28.277285, -3.1399963, -12.741812)
+metadata/asset_placer_res_id = "uid://dap0nw01f6hyg"
+
+[node name="CatwalkEnd_2" parent="." index="141" unique_id=921762397 instance=ExtResource("20_k20yh")]
+transform = Transform3D(-0.258819, 0, 0.96592563, 0, 1, 0, -0.96592563, 0, -0.258819, 22.788464, 0.41534662, -16.651102)
+metadata/asset_placer_res_id = "uid://b0puu8msdkp0q"
+
+[node name="FenceCatwalk2Alt_3" parent="." index="142" unique_id=495924832 instance=ExtResource("17_flxae")]
+transform = Transform3D(0.25881895, 0, -0.96592563, 0, 1, 0, 0.96592563, 0, 0.25881895, 23.049973, 0.49554288, -15.502819)
+metadata/asset_placer_res_id = "uid://dqttevjjykp3k"
+
+[node name="FenceCatwalk2Alt_4" parent="." index="143" unique_id=1070304079 instance=ExtResource("17_flxae")]
+transform = Transform3D(0.25881895, 0, -0.96592563, 0, 1, 0, 0.96592563, 0, 0.25881895, 24.942484, 0.46670222, -15.98594)
+metadata/asset_placer_res_id = "uid://dqttevjjykp3k"
+
+[node name="MetalSupportBig_1" parent="." index="144" unique_id=52490860 instance=ExtResource("23_6lvja")]
+transform = Transform3D(1.3176295, 0, -1.490899, 0, 1.9897056, 0, 1.490899, 0, 1.3176295, 21.965778, -4.1430254, -17.333368)
+metadata/asset_placer_res_id = "uid://bonwdo2ts6ek2"
+
+[node name="MetalSupportTriangle_10" parent="." index="145" unique_id=838890620 instance=ExtResource("22_k20yh")]
+transform = Transform3D(0.7915518, 0, -1.5657389, 0, 1.7544495, 0, 1.5657389, 0, 0.7915518, 20.940947, -4.128824, -16.608747)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="WallLight_3" parent="." index="146" unique_id=572842749 instance=ExtResource("12_8ew7d")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 21.714403, -0.8465942, -17.174074)
+color3 = Color(1, 0.73333335, 0, 1)
+metadata/asset_placer_res_id = "uid://06pfnmb305cv"
+
+[node name="WallLightBig_2" parent="." index="147" unique_id=149601616 instance=ExtResource("9_mepws")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.005703, 2.8533328, -18.75872)
+color3 = Color(1, 0.7833333, 0, 1)
+lightRange = 7.0
+metadata/asset_placer_res_id = "uid://botekdip48xy4"
+
+[node name="MetalSupportTriangle_11" parent="." index="148" unique_id=371211694 instance=ExtResource("22_k20yh")]
+transform = Transform3D(1.3129276, 0, 0.35179788, 0, 1.3592427, 0, -0.35179788, 0, 1.3129276, 26.524141, -3.896622, -14.216486)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="FloorLight_7" parent="." index="149" unique_id=1984300636 instance=ExtResource("40_bwixw")]
+transform = Transform3D(-0.67694426, -0.2043196, -0.7071066, -0.28895146, 0.95734376, 0, 0.67694414, 0.20431955, -0.7071067, 31.1864, 0.9935434, -11.810733)
+lightColor = Color(1, 0.7666667, 0, 1)
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="MetalSupportBeam_12" parent="." index="150" unique_id=544092167 instance=ExtResource("24_6lvja")]
+transform = Transform3D(0.37082446, 0, -1.3839362, 0, 1.4327567, 0, 1.3839362, 0, 0.37082446, 26.382341, -3.8959599, -14.686353)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="FenceCatwalkStairsFlip" parent="." index="151" unique_id=1232105453 instance=ExtResource("48_1re7e")]
+transform = Transform3D(0.9659252, 0, 0.2588188, 0, 1, 0, -0.2588188, 0, 0.9659252, 27.026695, -1.2111174, -13.425322)
+metadata/asset_placer_res_id = "uid://debbkjo8uqg2l"
+
+[node name="FenceCatwalkStairsFlip2" parent="." index="152" unique_id=2033941344 instance=ExtResource("48_1re7e")]
+transform = Transform3D(0.9659252, 0, 0.2588188, 0, 1, 0, -0.2588188, 0, 0.9659252, 26.516266, 0.419069, -15.330269)
+metadata/asset_placer_res_id = "uid://debbkjo8uqg2l"
+
+[node name="FloorLight_8" parent="." index="153" unique_id=355039068 instance=ExtResource("40_bwixw")]
+transform = Transform3D(0.49580705, 0.06461655, -0.86602527, -0.12923309, 0.9916142, 0, 0.858763, 0.11191916, 0.49999988, 30.661795, 3.328803, -26.448214)
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="WallLight_4" parent="." index="154" unique_id=799408426 instance=ExtResource("12_8ew7d")]
+transform = Transform3D(-1.4901161e-08, 0, -0.9999994, 0, 1, 0, 0.9999994, 0, -1.4901161e-08, 23.750114, -2.0256097, -23.951792)
+metadata/asset_placer_res_id = "uid://06pfnmb305cv"
+
+[node name="ConstructionLightBoth_2" parent="." index="155" unique_id=1097799385 instance=ExtResource("4_ed100")]
+transform = Transform3D(0.9324533, 0.05778343, 0.35663924, -0.0004644495, 0.9873182, -0.15875298, -0.3612897, 0.14786415, 0.92065495, 23.359861, -4.724487, -41.192368)
+lightRange = 11.0
+metadata/asset_placer_res_id = "uid://c010jg28no6wu"
+
+[node name="ShelfIndustrial_3" parent="." index="156" unique_id=874139998 instance=ExtResource("8_ed100")]
+transform = Transform3D(0.49999976, 0, -0.8660251, 0, 1, 0, 0.8660251, 0, 0.49999976, 25.846685, -4.706154, -38.73153)
+metadata/asset_placer_res_id = "uid://chqbgor7us381"
+
+[node name="Crate_18" parent="." index="157" unique_id=1722645266 instance=ExtResource("11_be6o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.42992, -3.922724, -37.72346)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Crate_19" parent="." index="158" unique_id=1982444622 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0.4999999, 0, -0.8660253, 0, 1, 0, 0.8660253, 0, 0.4999999, 25.19811, -3.922724, -39.87184)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="CrateOpen_1" parent="." index="159" unique_id=705262934 instance=ExtResource("14_8ew7d")]
+transform = Transform3D(2.9771527e-08, -1, 1.3544681e-09, 0.9989667, 2.9802322e-08, 0.045448408, -0.045448408, 0, 0.9989667, 26.291977, -4.230747, -36.48023)
+metadata/asset_placer_res_id = "uid://bi2345r0smxnt"
+
+[node name="FloorLight_9" parent="." index="160" unique_id=470237632 instance=ExtResource("40_bwixw")]
+transform = Transform3D(1.3409941e-07, -1.7200091e-09, -0.9999994, 0.01282531, 0.99991775, 8.881784e-16, 0.99991715, -0.012825318, 1.3411045e-07, 25.660576, -2.877637, -39.044697)
+lightColor = Color(1, 0.65, 0, 1)
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="MetalSupportRectVert_3" parent="." index="161" unique_id=301839223 instance=ExtResource("25_hkwmh")]
+transform = Transform3D(1.8041289, 0, -1.0416143, 0, 2.0832286, 0, 1.0416143, 0, 1.8041289, 24.355457, -4.49608, -33.746445)
+metadata/asset_placer_res_id = "uid://caevpontammu7"
+
+[node name="MetalSupportBeam_13" parent="." index="162" unique_id=777944604 instance=ExtResource("24_6lvja")]
+transform = Transform3D(-1.8656548, 0, -1.0771362, 0, 2.154273, 0, 1.0771362, 0, -1.8656548, 25.673168, -4.5477753, -34.941425)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportTriangle_12" parent="." index="163" unique_id=1122480719 instance=ExtResource("22_k20yh")]
+transform = Transform3D(-1.6712945, 0, -0.44782186, 0, 1.730252, 0, 0.44782186, 0, -1.6712945, 27.768797, -4.538987, -36.893486)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="FloorLight_10" parent="." index="164" unique_id=1726723985 instance=ExtResource("40_bwixw")]
+transform = Transform3D(-0.9659252, 0, 0.25881892, 0, 1, 0, -0.25881892, 0, -0.9659252, 14.933695, -4.629142, -34.350636)
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="MetalSupportBeam_14" parent="." index="165" unique_id=1554654980 instance=ExtResource("24_6lvja")]
+transform = Transform3D(2.0760329, 0, 0, 0, 2.0760329, 0, 0, 0, 2.0760329, 10.206707, -4.7471285, -35.49926)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MineshaftPassage_2" parent="." index="166" unique_id=2012622747 instance=ExtResource("6_sq1uu")]
+transform = Transform3D(0.25881898, 0, 0.9659257, 0, 1, 0, -0.9659257, 0, 0.25881898, 11.999287, -4.79204, -37.37003)
+metadata/asset_placer_res_id = "uid://slgtsa44doi0"
+
+[node name="MetalSupportRect_4" parent="." index="167" unique_id=2025657490 instance=ExtResource("37_e3wii")]
+transform = Transform3D(1.5635389, 0, -0.41894898, 0, 1.6186945, 0, 0.41894898, 0, 1.5635389, 11.70932, -2.1676445, -37.43643)
+metadata/asset_placer_res_id = "uid://bdwk085dye4u3"
+
+[node name="MetalSupportBeam_15" parent="." index="168" unique_id=1723873968 instance=ExtResource("24_6lvja")]
+transform = Transform3D(0.25881895, 0, 0.96592563, 0, 1, 0, -0.96592563, 0, 0.25881895, 12.186225, -2.1746755, -39.21619)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportBeam_16" parent="." index="169" unique_id=359167157 instance=ExtResource("24_6lvja")]
+transform = Transform3D(0.25881895, 0, 0.96592563, 0, 1, 0, -0.96592563, 0, 0.25881895, 11.292463, -2.1746755, -35.63228)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="WallLightBig_3" parent="." index="170" unique_id=848617211 instance=ExtResource("9_mepws")]
+transform = Transform3D(-0.25881898, 0.5533127, -0.7917433, 0, 0.8196732, 0.5728313, 0.9659256, 0.1482597, -0.21214697, 11.846688, -1.8792363, -37.424946)
+color3 = Color(1, 0.6156863, 0, 1)
+metadata/asset_placer_res_id = "uid://botekdip48xy4"
+
+[node name="FloorLight_11" parent="." index="171" unique_id=155197480 instance=ExtResource("40_bwixw")]
+transform = Transform3D(-0.9838259, 0, 0.17912626, 0, 1, 0, -0.17912626, 0, -0.9838259, 7.90716, -4.809532, -35.723717)
+lightColor = Color(1, 0.8000001, 0, 1)
+lightRange = 7.0
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="RockTall3" parent="." index="172" unique_id=214782932 instance=ExtResource("49_1re7e")]
+transform = Transform3D(0.97028637, 0, 0.24195878, 0, 1, 0, -0.24195878, 0, 0.97028637, 15.418215, 0.28552842, -28.750952)
+metadata/asset_placer_res_id = "uid://bi4kdv6nnm78y"
+
+[node name="FloorLight_12" parent="." index="173" unique_id=70911564 instance=ExtResource("40_bwixw")]
+transform = Transform3D(0.92504364, 0, -0.37986058, 0, 1, 0, 0.37986058, 0, 0.92504364, -1.1713195, -5.704318, -43.841316)
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="FloorLight_13" parent="." index="174" unique_id=1209755233 instance=ExtResource("40_bwixw")]
+transform = Transform3D(-0.258819, 0, -0.96592563, 0, 1, 0, 0.96592563, 0, -0.258819, -1.5389341, -5.7130218, -44.5194)
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="FloorLight_14" parent="." index="175" unique_id=1874509179 instance=ExtResource("40_bwixw")]
+transform = Transform3D(0.866025, 0, 0.49999976, 0, 1, 0, -0.49999976, 0, 0.866025, -22.716475, -6.3122425, -34.386955)
+lightColor = Color(1, 0.8000001, 0, 1)
+lightRange = 11.0
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="FloorLight_15" parent="." index="176" unique_id=1973082067 instance=ExtResource("40_bwixw")]
+transform = Transform3D(-0.86602515, 0, -0.49999982, 0, 1, 0, 0.49999982, 0, -0.86602515, -29.589485, -6.513998, -33.99396)
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="FloorLight_16" parent="." index="177" unique_id=1937144371 instance=ExtResource("40_bwixw")]
+transform = Transform3D(0.70355135, -0.07081627, -0.7071065, 0.10014929, 0.9949724, 0, 0.7035514, -0.07081628, 0.7071064, -6.800405, -5.3614206, -34.32726)
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="MetalSupportRectVert_4" parent="." index="178" unique_id=1674126276 instance=ExtResource("25_hkwmh")]
+transform = Transform3D(1.4180987, 0, -1.4180988, 0, 2.0054946, 0, 1.4180988, 0, 1.4180987, -11.840559, -5.591921, -34.780396)
+metadata/asset_placer_res_id = "uid://caevpontammu7"
+
+[node name="MetalSupportRectVert_5" parent="." index="179" unique_id=483431224 instance=ExtResource("25_hkwmh")]
+transform = Transform3D(1.908914, 0, -0.614862, 0, 2.0054946, 0, 0.614862, 0, 1.908914, -10.877059, -5.591921, -36.88697)
+metadata/asset_placer_res_id = "uid://caevpontammu7"
+
+[node name="MetalSupportTriangle_13" parent="." index="180" unique_id=202327756 instance=ExtResource("22_k20yh")]
+transform = Transform3D(-0.9659255, 0, 0.2588189, 0, 1, 0, -0.2588189, 0, -0.9659255, -10.885221, -5.6236944, -35.721924)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="MetalSupportBeam_17" parent="." index="181" unique_id=1591013340 instance=ExtResource("24_6lvja")]
+transform = Transform3D(0.6051655, 0.3736239, -2.22739, -1.0465657e-08, 2.3059642, 0.38680384, 2.2585087, -0.100112155, 0.59682727, -23.544655, -6.349433, -27.683039)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportBeam_18" parent="." index="182" unique_id=477355390 instance=ExtResource("24_6lvja")]
+transform = Transform3D(-0.2786496, -0.98505455, 2.5157099, -1.3969839e-08, 2.5290556, 0.99027985, -2.701691, 0.101597354, -0.25946742, -18.304882, -6.474426, -27.888159)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="FloorLight_17" parent="." index="183" unique_id=1385362679 instance=ExtResource("40_bwixw")]
+transform = Transform3D(-0.258819, 0, 0.96592563, 0, 1, 0, -0.96592563, 0, -0.258819, -17.448866, -2.9048924, -56.034332)
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="MetalSupportBig_2" parent="." index="184" unique_id=342485704 instance=ExtResource("23_6lvja")]
+transform = Transform3D(0.67296255, 0, 2.0561175, 0, 2.163446, 0, -2.0561175, 0, 0.67296255, 0.8288136, -5.247448, -38.00787)
+metadata/asset_placer_res_id = "uid://bonwdo2ts6ek2"
+
+[node name="MetalSupportTriangle_14" parent="." index="185" unique_id=1567254240 instance=ExtResource("22_k20yh")]
+transform = Transform3D(-0.86602503, -0.056484863, -0.49679917, -3.7252903e-09, 0.99359846, -0.11296965, 0.49999994, -0.09783462, -0.86048114, -0.38300264, -5.329629, -38.29641)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="MetalSupportBeam_19" parent="." index="186" unique_id=1496161155 instance=ExtResource("24_6lvja")]
+transform = Transform3D(-6.1103314e-08, -0.10697398, 2.047494, 0, 2.0474944, 0.10697396, -2.0502865, 3.1880738e-09, -6.102009e-08, -6.7214937, -5.562934, -47.62148)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportBeam_20" parent="." index="187" unique_id=192188467 instance=ExtResource("24_6lvja")]
+transform = Transform3D(-0.5407448, -0.34693316, -1.9880419, 0, 2.058173, -0.35917154, 2.0180867, -0.09296047, -0.53269434, -6.405329, -5.8332486, -51.19446)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="FenceCatwalk2Alt_5" parent="." index="188" unique_id=1806107258 instance=ExtResource("17_flxae")]
+transform = Transform3D(-0.9912253, 0, 0.13218005, 0, 1, 0, -0.13218005, 0, -0.9912253, -3.072776, -5.467389, -53.365902)
+metadata/asset_placer_res_id = "uid://dqttevjjykp3k"
+
+[node name="FloorLight_18" parent="." index="189" unique_id=808133764 instance=ExtResource("40_bwixw")]
+transform = Transform3D(0.27811942, -0.9057961, 0.3196609, 0.85011476, 0.07719076, -0.5209094, 0.44716275, 0.41662344, 0.7914989, -3.7521968, -2.750277, -60.456524)
+lightColor = Color(1, 0.7666667, 0, 1)
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="FloorLight_19" parent="." index="190" unique_id=1107369634 instance=ExtResource("40_bwixw")]
+transform = Transform3D(-0.258819, 0, 0.96592563, 0, 1, 0, -0.96592563, 0, -0.258819, -34.893375, -15.253124, -15.162987)
+lightRange = 11.0
+metadata/asset_placer_res_id = "uid://ckfuy5qt6qgog"
+
+[node name="MetalSupportBeam_21" parent="." index="191" unique_id=674653118 instance=ExtResource("24_6lvja")]
+transform = Transform3D(-1.8824944, -0.2387286, -1.131041e-07, -0.23872852, 1.8824952, 0, 1.12205456e-07, 1.4229339e-08, -1.8975713, -30.972227, -14.757611, -14.059121)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportBeam_22" parent="." index="192" unique_id=698995408 instance=ExtResource("24_6lvja")]
+transform = Transform3D(1.9913856, -0.16774482, -0.008235776, 0.16794685, 1.9889903, 0.09765357, 0, -0.09800025, 1.9960507, -30.859837, -14.932037, -19.93898)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportTriangle_15" parent="." index="193" unique_id=1552193386 instance=ExtResource("22_k20yh")]
+transform = Transform3D(-0.2672347, -0.19295569, -1.380271, -0.21392736, 1.3944403, -0.15351775, 1.3771763, 0.17916688, -0.29168224, -31.45841, -14.880893, -14.197914)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="RockBig2_3" parent="." index="194" unique_id=75919767 instance=ExtResource("36_gfo2r")]
+transform = Transform3D(-0.9659256, 0, -0.25881892, 0, 1, 0, 0.25881892, 0, -0.9659256, 26.882694, -3.5267987, 0.08599639)
+metadata/asset_placer_res_id = "uid://cm3xkgghh7kle"
+
+[node name="RockSmall1_3" parent="." index="195" unique_id=1130816566 instance=ExtResource("33_gfo2r")]
+transform = Transform3D(0.4999999, 0, -0.8660253, 0, 1, 0, 0.8660253, 0, 0.4999999, 28.075846, -3.5045254, -0.50129294)
+metadata/asset_placer_res_id = "uid://cdb5jsyppufxj"
+
+[node name="RockSmall2_2" parent="." index="196" unique_id=1466728557 instance=ExtResource("34_0ecpg")]
+transform = Transform3D(-0.4999998, 0, -0.8660251, 0, 1, 0, 0.8660251, 0, -0.4999998, 28.73111, -3.3680818, 0.3989761)
+metadata/asset_placer_res_id = "uid://bvnd067qfahrn"
+
+[node name="RockSmall3_5" parent="." index="197" unique_id=1393291516 instance=ExtResource("31_0ecpg")]
+transform = Transform3D(-0.86602485, 0, -0.49999967, 0, 1, 0, 0.49999967, 0, -0.86602485, 30.183609, -3.493269, -2.438396)
+metadata/asset_placer_res_id = "uid://d4hh37majd2ax"
+
+[node name="RockSmall4_4" parent="." index="198" unique_id=289712628 instance=ExtResource("32_e3wii")]
+transform = Transform3D(-0.8660249, 0, -0.4999997, 0, 1, 0, 0.4999997, 0, -0.8660249, 30.450947, -3.1150653, -1.9452864)
+metadata/asset_placer_res_id = "uid://bowfu7dq6yd5a"
+
+[node name="RockSmall4_5" parent="." index="199" unique_id=1141394979 instance=ExtResource("32_e3wii")]
+transform = Transform3D(-0.9659256, 0, -0.25881892, 0, 1, 0, 0.25881892, 0, -0.9659256, 24.583231, -3.6044507, -4.5955815)
+metadata/asset_placer_res_id = "uid://bowfu7dq6yd5a"
+
+[node name="RockSmall5_5" parent="." index="200" unique_id=820050205 instance=ExtResource("35_e3wii")]
+transform = Transform3D(-0.25881892, 0, -0.96592534, 0, 1, 0, 0.96592534, 0, -0.25881892, 24.498251, -3.6990044, -5.3924394)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockSmall7_1" parent="." index="201" unique_id=1741724133 instance=ExtResource("29_nxd2w")]
+transform = Transform3D(0.25881892, 0, -0.9659252, 0, 1, 0, 0.9659252, 0, 0.25881892, 24.23393, -3.7221074, -6.1930623)
+metadata/asset_placer_res_id = "uid://h6vhwck22siq"
+
+[node name="RockSmall3_6" parent="." index="202" unique_id=66071387 instance=ExtResource("31_0ecpg")]
+transform = Transform3D(0.25881898, 0, -0.9659257, 0, 1, 0, 0.9659257, 0, 0.25881898, 24.091516, -3.3358693, -5.0685825)
+metadata/asset_placer_res_id = "uid://d4hh37majd2ax"
+
+[node name="RockBig1_2" parent="." index="203" unique_id=248012362 instance=ExtResource("27_wlvkj")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 31.10925, -3.645682, -11.587037)
+metadata/asset_placer_res_id = "uid://cp7264vyq2jdg"
+
+[node name="RockSmall1_4" parent="." index="204" unique_id=600818057 instance=ExtResource("33_gfo2r")]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 30.463581, -3.6601229, -10.51798)
+metadata/asset_placer_res_id = "uid://cdb5jsyppufxj"
+
+[node name="RockSmall2_3" parent="." index="205" unique_id=972645659 instance=ExtResource("34_0ecpg")]
+transform = Transform3D(0.8660253, 0, -0.49999994, 0, 1, 0, 0.49999994, 0, 0.8660253, 30.267494, -3.6225705, -12.937507)
+metadata/asset_placer_res_id = "uid://bvnd067qfahrn"
+
+[node name="RockSmall7_2" parent="." index="206" unique_id=1168892150 instance=ExtResource("29_nxd2w")]
+transform = Transform3D(0.8660253, 0, -0.49999994, 0, 1, 0, 0.49999994, 0, 0.8660253, 30.602774, -3.208077, -13.03151)
+metadata/asset_placer_res_id = "uid://h6vhwck22siq"
+
+[node name="RockSmall7_3" parent="." index="207" unique_id=500083257 instance=ExtResource("29_nxd2w")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 15.990314, -4.22906, -15.198284)
+metadata/asset_placer_res_id = "uid://h6vhwck22siq"
+
+[node name="RockTall1_1" parent="." index="208" unique_id=1973039002 instance=ExtResource("30_x61ia")]
+transform = Transform3D(-0.8660252, 0, -0.5, 0, 1, 0, 0.5, 0, -0.8660252, 17.072044, -4.6212115, -16.165415)
+metadata/asset_placer_res_id = "uid://cxyv3hy37xa3m"
+
+[node name="RockSmall5_6" parent="." index="209" unique_id=1931002992 instance=ExtResource("35_e3wii")]
+transform = Transform3D(0.1537238, 0.6901949, -0.7071066, -0.97608256, 0.21739842, 0, 0.1537238, 0.6901949, 0.7071066, 15.838028, -2.5709305, -15.515184)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockSmall1_5" parent="." index="210" unique_id=120422237 instance=ExtResource("33_gfo2r")]
+transform = Transform3D(0.6480517, 0.7615963, 0, -0.76159626, 0.64805174, 0, 0, 0, 0.99999994, 15.660652, -3.4009218, -15.261762)
+metadata/asset_placer_res_id = "uid://cdb5jsyppufxj"
+
+[node name="RockBig3" parent="." index="211" unique_id=490812487 instance=ExtResource("46_ghe7h")]
+transform = Transform3D(-0.46731055, -1.0136002, -0.8157014, 1.2142379, -0.6510749, 0.11340283, -0.46731058, -0.6781226, 1.1103618, 30.632532, 3.882817, 0.085624695)
+metadata/asset_placer_res_id = "uid://b67p0xyy5qvsy"
+
+[node name="RockSmall3_7" parent="." index="212" unique_id=252478969 instance=ExtResource("31_0ecpg")]
+transform = Transform3D(0.59491915, -0.80378556, 0, 0.80378556, 0.59491915, 0, 0, 0, 1, 30.946941, 1.0219127, 0.30989885)
+metadata/asset_placer_res_id = "uid://d4hh37majd2ax"
+
+[node name="RockSmall4_6" parent="." index="213" unique_id=1906745384 instance=ExtResource("32_e3wii")]
+transform = Transform3D(0.7071067, -0.6864379, -0.16971463, 0, -0.24001276, 0.97076964, -0.70710677, -0.68643785, -0.16971463, 29.02885, 3.0296402, 0.5504)
+metadata/asset_placer_res_id = "uid://bowfu7dq6yd5a"
+
+[node name="RockSmall1_6" parent="." index="214" unique_id=816708873 instance=ExtResource("33_gfo2r")]
+transform = Transform3D(-0.9659256, 0, -0.25881892, 0, 1, 0, 0.25881892, 0, -0.9659256, 35.531475, 1.930432, -13.342233)
+metadata/asset_placer_res_id = "uid://cdb5jsyppufxj"
+
+[node name="RockSmall6_1" parent="." index="215" unique_id=560010448 instance=ExtResource("27_plwph")]
+transform = Transform3D(-0.4999997, 0, 0.8660251, 0, 1, 0, -0.8660251, 0, -0.4999997, 35.30395, 1.8918818, -14.143968)
+metadata/asset_placer_res_id = "uid://cyfhqp1cs2q54"
+
+[node name="RockSmall5_7" parent="." index="216" unique_id=1384759304 instance=ExtResource("35_e3wii")]
+transform = Transform3D(1.1920929e-07, 0, 0.99999946, 0, 1, 0, -0.99999946, 0, 1.1920929e-07, 35.12469, 1.8580606, -14.917313)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockSmall4_7" parent="." index="217" unique_id=913908703 instance=ExtResource("32_e3wii")]
+transform = Transform3D(-0.86602473, 0, 0.49999985, 0, 1, 0, -0.49999985, 0, -0.86602473, 35.28076, 1.9911453, -16.094807)
+metadata/asset_placer_res_id = "uid://bowfu7dq6yd5a"
+
+[node name="RockBig3_1" parent="." index="218" unique_id=619339986 instance=ExtResource("46_ghe7h")]
+transform = Transform3D(0.70710635, 0, 0.70710623, 0, 1, 0, -0.70710623, 0, 0.70710635, 35.43353, 1.4594458, -17.609808)
+metadata/asset_placer_res_id = "uid://b67p0xyy5qvsy"
+
+[node name="RockSmall1_7" parent="." index="219" unique_id=789304551 instance=ExtResource("33_gfo2r")]
+transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 35.178936, 2.4057403, -15.231481)
+metadata/asset_placer_res_id = "uid://cdb5jsyppufxj"
+
+[node name="RockSmall5_8" parent="." index="220" unique_id=993761772 instance=ExtResource("35_e3wii")]
+transform = Transform3D(0.7071067, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.7071067, 34.89608, 1.75283, -19.243507)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockSmall2_4" parent="." index="221" unique_id=1931534125 instance=ExtResource("34_0ecpg")]
+transform = Transform3D(0.7071067, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.7071067, 32.705902, 1.6667132, -14.357681)
+metadata/asset_placer_res_id = "uid://bvnd067qfahrn"
+
+[node name="RockSmall5_9" parent="." index="222" unique_id=1115548153 instance=ExtResource("35_e3wii")]
+transform = Transform3D(0.4999999, 0, -0.86602527, 0, 1, 0, 0.86602527, 0, 0.4999999, 28.753975, -3.6764889, -15.070225)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockSmall7_4" parent="." index="223" unique_id=850585462 instance=ExtResource("29_nxd2w")]
+transform = Transform3D(0.99999946, 0, 1.4901161e-08, 0, 1, 0, -1.4901161e-08, 0, 0.99999946, 28.19686, -3.6831086, -16.414583)
+metadata/asset_placer_res_id = "uid://h6vhwck22siq"
+
+[node name="RockTall2_2" parent="." index="224" unique_id=1692357946 instance=ExtResource("25_yw2pi")]
+transform = Transform3D(-0.5503538, 0, -0.5503539, 0, 0.7783183, 0, 0.5503539, 0, -0.5503538, 21.953203, -4.4756355, -30.654068)
+metadata/asset_placer_res_id = "uid://c0s6mmwxu7hds"
+
+[node name="RockSmall2_5" parent="." index="225" unique_id=956280451 instance=ExtResource("34_0ecpg")]
+transform = Transform3D(-0.8660251, 0, 0.49999976, 0, 1, 0, -0.49999976, 0, -0.8660251, 22.55202, -4.3485017, -31.587324)
+metadata/asset_placer_res_id = "uid://bvnd067qfahrn"
+
+[node name="RockSmall3_8" parent="." index="226" unique_id=2126128677 instance=ExtResource("31_0ecpg")]
+transform = Transform3D(0.4999999, 0, 0.8660253, 0, 1, 0, -0.8660253, 0, 0.4999999, 23.267548, -4.2434974, -31.938313)
+metadata/asset_placer_res_id = "uid://d4hh37majd2ax"
+
+[node name="RockSmall5_10" parent="." index="227" unique_id=1289154852 instance=ExtResource("35_e3wii")]
+transform = Transform3D(0.7071066, 0, -0.7071066, 0, 1, 0, 0.7071066, 0, 0.7071066, 22.989414, -3.8580413, -31.48717)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockBig1_3" parent="." index="228" unique_id=967466196 instance=ExtResource("27_wlvkj")]
+transform = Transform3D(0.9659256, 0, -0.25881898, 0, 1, 0, 0.25881898, 0, 0.9659256, 24.634462, 3.309633, -29.68296)
+metadata/asset_placer_res_id = "uid://cp7264vyq2jdg"
+
+[node name="RockBig3_2" parent="." index="229" unique_id=62735836 instance=ExtResource("46_ghe7h")]
+transform = Transform3D(-1.0430813e-07, 0, -0.99999976, 0, 1, 0, 0.99999976, 0, -1.0430813e-07, 23.325256, 4.3449507, -28.960907)
+metadata/asset_placer_res_id = "uid://b67p0xyy5qvsy"
+
+[node name="RockSmall1_8" parent="." index="230" unique_id=1826796947 instance=ExtResource("33_gfo2r")]
+transform = Transform3D(0.4999999, 0, -0.8660253, 0, 1, 0, 0.8660253, 0, 0.4999999, 24.135979, 5.029634, -30.123402)
+metadata/asset_placer_res_id = "uid://cdb5jsyppufxj"
+
+[node name="RockSmall2_6" parent="." index="231" unique_id=25369974 instance=ExtResource("34_0ecpg")]
+transform = Transform3D(0.25881886, 0, -0.9659256, 0, 1, 0, 0.9659256, 0, 0.25881886, 23.648027, 5.5250826, -29.370802)
+metadata/asset_placer_res_id = "uid://bvnd067qfahrn"
+
+[node name="RockSmall4_8" parent="." index="232" unique_id=1643054561 instance=ExtResource("32_e3wii")]
+transform = Transform3D(0.4999999, 0, -0.8660253, 0, 1, 0, 0.8660253, 0, 0.4999999, 25.496132, 3.2701626, -28.476662)
+metadata/asset_placer_res_id = "uid://bowfu7dq6yd5a"
+
+[node name="RockSmall5_11" parent="." index="233" unique_id=749419306 instance=ExtResource("35_e3wii")]
+transform = Transform3D(0.9659257, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659257, 23.502035, 3.2981157, -26.27532)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="MetalSupportBeam_23" parent="." index="234" unique_id=1565898565 instance=ExtResource("24_6lvja")]
+transform = Transform3D(1.3786956, -0.07625818, -0.7923291, 7.450581e-09, 1.584658, -0.15251634, 0.79599035, 0.13208303, 1.3723541, 26.75174, 3.288577, -28.647451)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportBeam_24" parent="." index="235" unique_id=517756901 instance=ExtResource("24_6lvja")]
+transform = Transform3D(1.0691849, 0.08436886, -1.1764896, 0.05179431, 1.5830128, 0.16059192, 1.1783731, -0.1461311, 1.0604172, 24.367495, 3.0935938, -25.736954)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="RockSmall3_9" parent="." index="236" unique_id=381377142 instance=ExtResource("31_0ecpg")]
+transform = Transform3D(-1.4901161e-08, 0, 0.99999976, 0, 1, 0, -0.99999976, 0, -1.4901161e-08, 27.275078, -3.8792598, -19.078318)
+metadata/asset_placer_res_id = "uid://d4hh37majd2ax"
+
+[node name="RockSmall5_12" parent="." index="237" unique_id=133862525 instance=ExtResource("35_e3wii")]
+transform = Transform3D(-0.8660251, 0, 0.49999976, 0, 1, 0, -0.49999976, 0, -0.8660251, 26.610905, -3.9649034, -20.243515)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockSmall6_2" parent="." index="238" unique_id=1887301808 instance=ExtResource("27_plwph")]
+transform = Transform3D(-0.49999982, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.49999982, 26.035421, -3.929639, -20.789577)
+metadata/asset_placer_res_id = "uid://cyfhqp1cs2q54"
+
+[node name="RockSmall7_5" parent="." index="239" unique_id=1166283161 instance=ExtResource("29_nxd2w")]
+transform = Transform3D(-5.9604645e-08, 0, 0.9999995, 0, 1, 0, -0.9999995, 0, -5.9604645e-08, 25.456844, -3.9462469, -21.25375)
+metadata/asset_placer_res_id = "uid://h6vhwck22siq"
+
+[node name="RockSmall2_7" parent="." index="240" unique_id=1149937542 instance=ExtResource("34_0ecpg")]
+transform = Transform3D(0.91856027, 0, -0.3952809, 0, 1, 0, 0.3952809, 0, 0.91856027, 24.278114, -4.1380196, -24.183025)
+metadata/asset_placer_res_id = "uid://bvnd067qfahrn"
+
+[node name="RockSmall1_9" parent="." index="241" unique_id=2019210913 instance=ExtResource("33_gfo2r")]
+transform = Transform3D(0.96592563, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.96592563, 23.905912, -3.978169, -24.807703)
+metadata/asset_placer_res_id = "uid://cdb5jsyppufxj"
+
+[node name="RockTall3_1" parent="." index="242" unique_id=1659629261 instance=ExtResource("49_1re7e")]
+transform = Transform3D(0.9886658, 0, 0.15013151, 0, 1, 0, -0.15013151, 0, 0.9886658, 11.008242, -4.624401, -34.582962)
+metadata/asset_placer_res_id = "uid://bi4kdv6nnm78y"
+
+[node name="Catwalk4" parent="." index="243" unique_id=491484130 instance=ExtResource("47_x2kec")]
+transform = Transform3D(0.99930733, 0, 0.037212964, 0, 1, 0, -0.037212964, 0, 0.99930733, -27.49007, -1.3479977, -52.470123)
+metadata/asset_placer_res_id = "uid://cr4o01eeevkjh"
+
+[node name="MetalSupportTriangle_16" parent="." index="244" unique_id=1457157782 instance=ExtResource("22_k20yh")]
+transform = Transform3D(-4.470348e-08, 1, -4.3711363e-08, 0, -4.371139e-08, -0.99999946, -0.99999946, -4.470351e-08, 0, -28.333143, -1.5428785, -50.48099)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="FenceCatwalk4" parent="." index="245" unique_id=129491756 instance=ExtResource("48_30c3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.300745, -1.2801293, -52.488056)
+metadata/asset_placer_res_id = "uid://1yah5yqk8ipr"
+
+[node name="Catwalk4_1" parent="." index="246" unique_id=2126512285 instance=ExtResource("47_x2kec")]
+transform = Transform3D(0.9659257, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659257, -27.010025, -1.3518414, -48.77872)
+metadata/asset_placer_res_id = "uid://cr4o01eeevkjh"
+
+[node name="FenceCatwalk2Alt_6" parent="." index="247" unique_id=1809236026 instance=ExtResource("17_flxae")]
+transform = Transform3D(0.96592575, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.96592575, -25.623009, -1.3125052, -48.23875)
+metadata/asset_placer_res_id = "uid://dqttevjjykp3k"
+
+[node name="MetalSupportBeam_25" parent="." index="248" unique_id=77527241 instance=ExtResource("24_6lvja")]
+transform = Transform3D(-0.5162771, 0, -1.9267722, 0, 1.9947424, 0, 1.9267722, 0, -0.5162771, -27.53995, -5.418686, -49.851833)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportBeam_26" parent="." index="249" unique_id=151156952 instance=ExtResource("24_6lvja")]
+transform = Transform3D(1.932267, 0, -0.20736223, 0, 1.9433625, 0, 0.20736223, 0, 1.932267, -26.141735, -5.286521, -46.76853)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="Crate_20" parent="." index="250" unique_id=1869352828 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, -26.290966, -1.3518412, -48.37737)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Crate_21" parent="." index="251" unique_id=1992821186 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0.25881898, 0, -0.9659257, 0, 1, 0, 0.9659257, 0, 0.25881898, -26.002983, -1.3518412, -47.548893)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="Crate_22" parent="." index="252" unique_id=502172909 instance=ExtResource("11_be6o2")]
+transform = Transform3D(0.9659256, 0, -0.25881898, 0, 1, 0, 0.25881898, 0, 0.9659256, -26.19495, -0.6515542, -48.057972)
+metadata/asset_placer_res_id = "uid://466xaaxnjrmy"
+
+[node name="MetalSupportTriangle_17" parent="." index="253" unique_id=720686293 instance=ExtResource("22_k20yh")]
+transform = Transform3D(-1.4901161e-08, 0, 0.99999976, 0, 1, 0, -0.99999976, 0, -1.4901161e-08, -25.251133, -1.8560629, -47.25334)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="MetalSupportRectVert_6" parent="." index="254" unique_id=1971821805 instance=ExtResource("25_hkwmh")]
+transform = Transform3D(-0.5254034, -0.041248646, 1.6151558, -0.13297397, 1.6937525, 0, -1.6102014, -0.12641454, -0.5270201, -24.315578, -5.2328568, -46.982132)
+metadata/asset_placer_res_id = "uid://caevpontammu7"
+
+[node name="RockTall1_2" parent="." index="255" unique_id=1715311559 instance=ExtResource("30_x61ia")]
+transform = Transform3D(-0.44919932, 0.050495975, 1.2210679, -0.06475081, 1.2981292, -0.077502854, -1.2203951, -0.087461576, -0.44533482, -41.48815, -16.481945, -57.380417)
+metadata/asset_placer_res_id = "uid://cxyv3hy37xa3m"
+
+[node name="RockBig3_3" parent="." index="256" unique_id=1559428708 instance=ExtResource("46_ghe7h")]
+transform = Transform3D(-0.7071067, 0, 0.7071066, 0, 1, 0, -0.7071066, 0, -0.7071067, -47.20811, -16.493452, -61.7608)
+metadata/asset_placer_res_id = "uid://b67p0xyy5qvsy"
+
+[node name="RockSmall3_10" parent="." index="257" unique_id=2021944989 instance=ExtResource("31_0ecpg")]
+transform = Transform3D(0.25881898, 0, 0.9659257, 0, 1, 0, -0.9659257, 0, 0.25881898, -46.99962, -15.362702, -61.86927)
+metadata/asset_placer_res_id = "uid://d4hh37majd2ax"
+
+[node name="RockSmall4_9" parent="." index="258" unique_id=2040304505 instance=ExtResource("32_e3wii")]
+transform = Transform3D(0.96592563, 0, -0.2588189, 0, 1, 0, 0.2588189, 0, 0.96592563, -47.515278, -15.676703, -61.29021)
+metadata/asset_placer_res_id = "uid://bowfu7dq6yd5a"
+
+[node name="RockSmall5_13" parent="." index="259" unique_id=262185948 instance=ExtResource("35_e3wii")]
+transform = Transform3D(0.8660251, 0, -0.4999997, 0, 1, 0, 0.4999997, 0, 0.8660251, -47.475048, -15.12245, -61.829155)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockSmall4_10" parent="." index="260" unique_id=459512491 instance=ExtResource("32_e3wii")]
+transform = Transform3D(-0.49999976, 0, -0.8660252, 0, 1, 0, 0.8660252, 0, -0.49999976, -46.599304, -16.522352, -60.29282)
+metadata/asset_placer_res_id = "uid://bowfu7dq6yd5a"
+
+[node name="RockSmall2_8" parent="." index="261" unique_id=1431855398 instance=ExtResource("34_0ecpg")]
+transform = Transform3D(0.68390524, -0.17964822, 0.70710677, 0.25406092, 0.9671882, 0, -0.6839053, 0.17964824, 0.7071067, -45.46394, -15.625673, -61.791233)
+metadata/asset_placer_res_id = "uid://bvnd067qfahrn"
+
+[node name="RockBig3_4" parent="." index="262" unique_id=607923396 instance=ExtResource("46_ghe7h")]
+transform = Transform3D(0.8660249, 0, 0.4999997, 0, 1, 0, -0.4999997, 0, 0.8660249, -41.903854, -16.729843, -59.939552)
+metadata/asset_placer_res_id = "uid://b67p0xyy5qvsy"
+
+[node name="RockSmall1_10" parent="." index="263" unique_id=219421992 instance=ExtResource("33_gfo2r")]
+transform = Transform3D(0.8660252, 0, -0.49999994, 0, 1, 0, 0.49999994, 0, 0.8660252, -44.479183, -15.776351, -61.31658)
+metadata/asset_placer_res_id = "uid://cdb5jsyppufxj"
+
+[node name="RockSmall4_11" parent="." index="264" unique_id=742644519 instance=ExtResource("32_e3wii")]
+transform = Transform3D(0.25881892, 0, -0.9659256, 0, 1, 0, 0.9659256, 0, 0.25881892, -44.226856, -16.416658, -60.659153)
+metadata/asset_placer_res_id = "uid://bowfu7dq6yd5a"
+
+[node name="RockSmall5_14" parent="." index="265" unique_id=2065549268 instance=ExtResource("35_e3wii")]
+transform = Transform3D(-8.940697e-08, 0, -0.9999995, 0, 1, 0, 0.9999995, 0, -8.940697e-08, -43.92721, -16.424711, -60.11108)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockSmall5_15" parent="." index="266" unique_id=459308823 instance=ExtResource("35_e3wii")]
+transform = Transform3D(-0.8660251, 0, 0.49999988, 0, 1, 0, -0.49999988, 0, -0.8660251, -41.55522, -16.109522, -51.51088)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockSmall3_11" parent="." index="267" unique_id=1974351904 instance=ExtResource("31_0ecpg")]
+transform = Transform3D(0.9659252, 0, -0.2588189, 0, 1, 0, 0.2588189, 0, 0.9659252, -40.96286, -15.448752, -51.123016)
+metadata/asset_placer_res_id = "uid://d4hh37majd2ax"
+
+[node name="RockSmall5_16" parent="." index="268" unique_id=342269629 instance=ExtResource("35_e3wii")]
+transform = Transform3D(0.7071065, 0, 0.7071065, 0, 1, 0, -0.7071065, 0, 0.7071065, -38.88603, -16.045563, -51.79185)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockSmall6_3" parent="." index="269" unique_id=162400928 instance=ExtResource("27_plwph")]
+transform = Transform3D(-0.70710635, 0, 0.7071063, 0, 1, 0, -0.7071063, 0, -0.70710635, -38.06223, -16.145145, -51.666668)
+metadata/asset_placer_res_id = "uid://cyfhqp1cs2q54"
+
+[node name="RockSmall7_6" parent="." index="270" unique_id=1071949994 instance=ExtResource("29_nxd2w")]
+transform = Transform3D(0.41511005, -0.12917428, -0.9005535, 0.23256597, 0.9720466, -0.03222775, 0.8795428, -0.19606026, 0.43354788, -38.442833, -15.856215, -51.46301)
+metadata/asset_placer_res_id = "uid://h6vhwck22siq"
+
+[node name="RockBig3_5" parent="." index="271" unique_id=1569787467 instance=ExtResource("46_ghe7h")]
+transform = Transform3D(-0.70710635, 0, 0.7071064, 0, 1, 0, -0.7071064, 0, -0.70710635, -36.052994, -16.158937, -51.661613)
+metadata/asset_placer_res_id = "uid://b67p0xyy5qvsy"
+
+[node name="RockSmall2_9" parent="." index="272" unique_id=711896445 instance=ExtResource("34_0ecpg")]
+transform = Transform3D(0.4999999, 0, 0.8660253, 0, 1, 0, -0.8660253, 0, 0.4999999, -35.359295, -15.851646, -52.865868)
+metadata/asset_placer_res_id = "uid://bvnd067qfahrn"
+
+[node name="RockSmall3_12" parent="." index="273" unique_id=761024045 instance=ExtResource("31_0ecpg")]
+transform = Transform3D(0.96592575, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.96592575, -35.226627, -15.854248, -53.610638)
+metadata/asset_placer_res_id = "uid://d4hh37majd2ax"
+
+[node name="RockSmall4_12" parent="." index="274" unique_id=596284749 instance=ExtResource("32_e3wii")]
+transform = Transform3D(0.9659256, 0, -0.25881892, 0, 1, 0, 0.25881892, 0, 0.9659256, -35.50887, -16.242336, -53.012302)
+metadata/asset_placer_res_id = "uid://bowfu7dq6yd5a"
+
+[node name="RockSmall7_7" parent="." index="275" unique_id=1773020612 instance=ExtResource("29_nxd2w")]
+transform = Transform3D(-0.49999994, 0, -0.8660252, 0, 1, 0, 0.8660252, 0, -0.49999994, -35.93027, -16.213541, -55.946724)
+metadata/asset_placer_res_id = "uid://h6vhwck22siq"
+
+[node name="RockSmall6_4" parent="." index="276" unique_id=291751344 instance=ExtResource("27_plwph")]
+transform = Transform3D(0.7071067, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.7071067, -36.379524, -16.16812, -56.29266)
+metadata/asset_placer_res_id = "uid://cyfhqp1cs2q54"
+
+[node name="RockSmall3_13" parent="." index="277" unique_id=1809303035 instance=ExtResource("31_0ecpg")]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, -36.392815, -15.01778, -51.171303)
+metadata/asset_placer_res_id = "uid://d4hh37majd2ax"
+
+[node name="RockSmall1_11" parent="." index="278" unique_id=1669269091 instance=ExtResource("33_gfo2r")]
+transform = Transform3D(-0.49964082, 0.5521245, -0.6674703, 0.20277187, -0.6745882, -0.7097982, -0.84216475, -0.48998904, 0.22509655, -47.46174, -13.096245, -45.443)
+metadata/asset_placer_res_id = "uid://cdb5jsyppufxj"
+
+[node name="RockSmall2_10" parent="." index="279" unique_id=1964423098 instance=ExtResource("34_0ecpg")]
+transform = Transform3D(0.37377673, 0.83230585, 0.4093387, -0.84719074, 0.48601228, -0.21461605, -0.3775698, -0.26656947, 0.88678175, -47.22424, -13.004012, -44.606247)
+metadata/asset_placer_res_id = "uid://bvnd067qfahrn"
+
+[node name="RockSmall5_17" parent="." index="280" unique_id=876109686 instance=ExtResource("35_e3wii")]
+transform = Transform3D(0.31996867, 0.9474281, 0, -0.9474281, 0.31996867, 0, 0, 0, 1, -47.3848, -13.800254, -45.153263)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockSmall7_8" parent="." index="281" unique_id=1199614210 instance=ExtResource("29_nxd2w")]
+transform = Transform3D(0.8660252, 0, 0.49999988, 0, 1, 0, -0.49999988, 0, 0.8660252, -63.46231, -15.944104, -55.15246)
+metadata/asset_placer_res_id = "uid://h6vhwck22siq"
+
+[node name="RockSmall6_5" parent="." index="282" unique_id=1894312383 instance=ExtResource("27_plwph")]
+transform = Transform3D(0.5686651, 0.42026156, -0.7071066, -0.59433943, 0.8042141, 0, 0.5686651, 0.4202616, 0.7071065, -63.591022, -15.453357, -56.03625)
+metadata/asset_placer_res_id = "uid://cyfhqp1cs2q54"
+
+[node name="RockSmall3_14" parent="." index="283" unique_id=1702000510 instance=ExtResource("31_0ecpg")]
+transform = Transform3D(-0.25881898, 0, -0.9659254, 0, 1, 0, 0.9659254, 0, -0.25881898, -62.686493, -14.860595, -57.32965)
+metadata/asset_placer_res_id = "uid://d4hh37majd2ax"
+
+[node name="RockSmall2_11" parent="." index="284" unique_id=367564693 instance=ExtResource("34_0ecpg")]
+transform = Transform3D(-0.8660249, 0, 0.4999997, 0, 1, 0, -0.4999997, 0, -0.8660249, -63.602203, -15.170414, -56.39436)
+metadata/asset_placer_res_id = "uid://bvnd067qfahrn"
+
+[node name="RockSmall5_18" parent="." index="285" unique_id=1323254137 instance=ExtResource("35_e3wii")]
+transform = Transform3D(0.70710653, 0, -0.7071063, 0, 1, 0, 0.7071063, 0, 0.70710653, -42.343212, -16.420996, -56.797783)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="MetalSupportBeam_27" parent="." index="286" unique_id=826177651 instance=ExtResource("24_6lvja")]
+transform = Transform3D(1.962533, -0.3848205, -0.53587306, 0.39839548, 2.0317636, 8.205977e-09, 0.52585906, -0.103112385, 1.9999056, -15.2287035, -5.0957584, -17.494144)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportBeam_28" parent="." index="287" unique_id=55400759 instance=ExtResource("24_6lvja")]
+transform = Transform3D(1.9861242, 0.23437877, -0.53587306, -0.24264674, 2.056187, 1.4901161e-08, 0.53218037, 0.06280155, 1.9999057, -17.258284, -5.729072, -18.03797)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportRect_5" parent="." index="288" unique_id=1936355894 instance=ExtResource("37_e3wii")]
+transform = Transform3D(-0.6279992, 0.015557393, 1.0880601, 0.031114776, 1.2559985, -9.313226e-10, -1.0877265, 0.02694619, -0.62819195, -30.464338, -5.1446314, -43.95628)
+metadata/asset_placer_res_id = "uid://bdwk085dye4u3"
+
+[node name="MetalSupportRect_6" parent="." index="289" unique_id=217404949 instance=ExtResource("37_e3wii")]
+transform = Transform3D(-0.6279992, 0.059785265, 1.0865278, 0.031114778, 1.25496, -0.051069133, -1.0877265, 0.0013815034, -0.6287681, -28.275936, -5.189335, -45.22103)
+metadata/asset_placer_res_id = "uid://bdwk085dye4u3"
+
+[node name="MetalSupportTriangle_18" parent="." index="290" unique_id=98628825 instance=ExtResource("22_k20yh")]
+transform = Transform3D(-0.04994428, -0.21087645, -0.83150846, 0.06881388, 0.8292477, -0.21443626, 0.8550672, -0.07905322, -0.031310856, -31.615356, -5.129659, -43.436394)
+metadata/asset_placer_res_id = "uid://b2agcyj2a36tc"
+
+[node name="RockSmall1_12" parent="." index="291" unique_id=158588784 instance=ExtResource("33_gfo2r")]
+transform = Transform3D(0.18360224, -0.4650701, 0.86602515, 0.93013996, 0.36720452, 2.9802322e-08, -0.31800836, 0.805525, 0.49999985, -39.95335, -7.393474, -49.277393)
+metadata/asset_placer_res_id = "uid://cdb5jsyppufxj"
+
+[node name="RockSmall2_12" parent="." index="292" unique_id=14582274 instance=ExtResource("34_0ecpg")]
+transform = Transform3D(-0.8920321, -0.07591987, 0.44555026, 0.25458527, 0.7301278, 0.63411343, -0.37345043, 0.67908, -0.6319692, -39.098083, -7.1675725, -49.07995)
+metadata/asset_placer_res_id = "uid://bvnd067qfahrn"
+
+[node name="RockSmall4_13" parent="." index="293" unique_id=1841966080 instance=ExtResource("32_e3wii")]
+transform = Transform3D(-0.92400694, -0.22552535, 0.30878693, -1.4901161e-08, 0.8075489, 0.5898006, -0.38237557, 0.54497993, -0.7461809, -37.037506, -6.807218, -48.78262)
+metadata/asset_placer_res_id = "uid://bowfu7dq6yd5a"
+
+[node name="RockSmall1_13" parent="." index="294" unique_id=2046452996 instance=ExtResource("33_gfo2r")]
+transform = Transform3D(0.8298955, -0.49792406, -0.2516843, 0.34303236, 0.81115603, -0.47366095, 0.44000244, 0.30675322, 0.8439788, -36.441536, -6.4469924, -48.238018)
+metadata/asset_placer_res_id = "uid://cdb5jsyppufxj"
+
+[node name="RockSmall1_14" parent="." index="295" unique_id=663640378 instance=ExtResource("33_gfo2r")]
+transform = Transform3D(0.25881898, 0, -0.9659256, 0, 1, 0, 0.9659256, 0, 0.25881898, -61.5258, -16.288498, -57.385956)
+metadata/asset_placer_res_id = "uid://cdb5jsyppufxj"
+
+[node name="RockSmall5_19" parent="." index="296" unique_id=614084910 instance=ExtResource("35_e3wii")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -61.920357, -15.6059, -57.8262)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockSmall5_20" parent="." index="297" unique_id=422909147 instance=ExtResource("35_e3wii")]
+transform = Transform3D(0.49999976, 0, 0.86602485, 0, 1, 0, -0.86602485, 0, 0.49999976, -58.114227, -16.156675, -52.433777)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="MetalSupportBeam_29" parent="." index="298" unique_id=206562465 instance=ExtResource("24_6lvja")]
+transform = Transform3D(1.5166271, -0.12007794, -1.5161109, 0.11336788, 2.144093, -0.05640844, 1.5166274, -0.040193014, 1.5203274, -11.350839, -5.2477865, -26.499374)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="MetalSupportBeam_30" parent="." index="299" unique_id=1846353262 instance=ExtResource("24_6lvja")]
+transform = Transform3D(-1.019517, -0.061606795, 1.7647799, 0, 2.037793, 0.07113738, -1.7658548, 0.035568707, -1.0188963, -5.9214625, -5.193277, -30.125137)
+metadata/asset_placer_res_id = "uid://do0d1dy2gghku"
+
+[node name="RockSmall5_21" parent="." index="300" unique_id=988635866 instance=ExtResource("35_e3wii")]
+transform = Transform3D(-2.9802322e-08, 0, -0.99999964, 0, 1, 0, 0.99999964, 0, -2.9802322e-08, -5.4088535, -5.0473056, -29.396063)
+metadata/asset_placer_res_id = "uid://ccw8b8p51xbs2"
+
+[node name="RockSmall4_14" parent="." index="301" unique_id=111194632 instance=ExtResource("32_e3wii")]
+transform = Transform3D(0.86602485, 0, 0.49999973, 0, 1, 0, -0.49999973, 0, 0.86602485, -10.502767, -5.025036, -25.37865)
+metadata/asset_placer_res_id = "uid://bowfu7dq6yd5a"
+
+[node name="RockSmall2_13" parent="." index="302" unique_id=1286733330 instance=ExtResource("34_0ecpg")]
+transform = Transform3D(-0.9999995, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, -0.9999995, -9.8685255, -5.0204363, -24.873323)
+metadata/asset_placer_res_id = "uid://bvnd067qfahrn"
+
+[node name="RockTall3_2" parent="." index="303" unique_id=1928291493 instance=ExtResource("49_1re7e")]
+transform = Transform3D(0.84872735, 0.11290145, 0.87085974, -0.22420773, 1.1988469, 0.06308689, -0.84904325, -0.20372133, 0.85387635, -8.241452, -5.9914556, -40.98944)
+metadata/asset_placer_res_id = "uid://bi4kdv6nnm78y"
+
+[node name="RockSmall2_14" parent="." index="304" unique_id=1152756454 instance=ExtResource("34_0ecpg")]
+transform = Transform3D(0.8660249, 0, -0.4999997, 0, 1, 0, 0.4999997, 0, 0.8660249, -22.101551, -5.681335, -58.005093)
+metadata/asset_placer_res_id = "uid://bvnd067qfahrn"
+
+[node name="RockSmall3_15" parent="." index="305" unique_id=444534661 instance=ExtResource("31_0ecpg")]
+transform = Transform3D(-0.25881892, 0, -0.9659252, 0, 1, 0, 0.9659252, 0, -0.25881892, -21.322023, -5.6411786, -58.350418)
+metadata/asset_placer_res_id = "uid://d4hh37majd2ax"
+
+[node name="RockTall1_3" parent="." index="306" unique_id=1090647141 instance=ExtResource("30_x61ia")]
+transform = Transform3D(-0.60652316, 5.2621054e-08, 6.524007e-09, -5.302394e-08, -0.60191476, -0.07462594, -2.2167468e-16, -0.07462594, 0.60191476, -23.65374, 4.646797, -50.518715)
+metadata/asset_placer_res_id = "uid://cxyv3hy37xa3m"
+
+[node name="ReflectionProbeMineshaft" type="ReflectionProbe" parent="." index="307" unique_id=1353191073]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -17.964962, -4.7347846, -33.99443)
+size = Vector3(94, 26.800001, 71.4)
+origin_offset = Vector3(-20.12, 3.475, -15.68)
+box_projection = true
+interior = true
+ambient_mode = 2
+ambient_color = Color(0.21230498, 0.2123048, 0.21230483, 1)
+script = ExtResource("48_x2kec")
+metadata/_custom_type_script = "uid://dvdbnesbskccs"

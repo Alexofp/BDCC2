@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" script_class="MyMasterMaterial" format=3 uid="uid://dlkx810pk8ksc"]
+
+[ext_resource type="Script" uid="uid://bk8a3rmejmdn" path="res://addons/MyMasterMaterial/Material/MyMasterMaterial.gd" id="1_d4y5n"]
+[ext_resource type="Shader" uid="uid://cavd4nruv0hlb" path="res://Mesh/Shaders/Prop_all/ORMTransparentShader.gdshader" id="2_d4y5n"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("2_d4y5n")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+script = ExtResource("1_d4y5n")
+normalMap = 1
+pbrSetup = 3
+alphaTransparency = true
+metadata/_custom_type_script = "uid://bk8a3rmejmdn"

@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://dhbu8i506nmte"]
+
+[ext_resource type="PackedScene" uid="uid://boiw7nvqweinr" path="res://Mapping/Props/Raw/Vendomat.glb" id="1_kwxy7"]
+[ext_resource type="Shader" uid="uid://nppvxa37stu7" path="res://Mesh/Shaders/Prop_all/ORMShader.gdshader" id="2_e8ph0"]
+[ext_resource type="Script" uid="uid://bk2usb0cebd30" path="res://Mapping/Props/VendomatGeneral.gd" id="2_kxpw7"]
+[ext_resource type="Texture2D" uid="uid://df0y37iw06b65" path="res://Mapping/Props/Raw/Textures/Vendomat_Vendomat_BaseColor.png" id="3_2oxdy"]
+[ext_resource type="Texture2D" uid="uid://dt17bxom10iah" path="res://Mapping/Props/Raw/Textures/Vendomat_Vendomat_Normal.png" id="4_2vgng"]
+[ext_resource type="Texture2D" uid="uid://etdcohboaoeh" path="res://Mapping/Props/Raw/Textures/Vendomat_Vendomat_ORM.png" id="5_3bosx"]
+[ext_resource type="Shader" uid="uid://bv7l0oq1fwokp" path="res://Mesh/Shaders/DollClothes_skeleton/ORMEmissive.gdshader" id="6_eako5"]
+[ext_resource type="Texture2D" uid="uid://df37a45y02jsu" path="res://Mapping/Props/Raw/Textures/Vendomat_VendomatContents_BaseColor.png" id="7_45kvb"]
+[ext_resource type="Shader" uid="uid://cavd4nruv0hlb" path="res://Mesh/Shaders/Prop_all/ORMTransparentShader.gdshader" id="8_kxpw7"]
+[ext_resource type="Texture2D" uid="uid://cjlwe3ls3pswf" path="res://Mapping/Props/Raw/Textures/Vendomat_VendomatScreens_BaseColor.png" id="9_hk5xj"]
+[ext_resource type="Texture2D" uid="uid://drlnyi4ylfwd" path="res://Mapping/Props/Raw/Textures/Vendomat_VendomatTopScreen_BaseColor.png" id="10_m4oix"]
+[ext_resource type="PackedScene" uid="uid://1lwatfg8lepg" path="res://Mapping/Special/Vendomat.tscn" id="12_hk5xj"]
+[ext_resource type="PackedScene" uid="uid://c24n0yg58dmg" path="res://Game/MappingElements/Lights/MappingSpotlight.tscn" id="13_hk5xj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dasjw"]
+render_priority = 0
+shader = ExtResource("2_e8ph0")
+shader_parameter/texture_albedo = ExtResource("3_2oxdy")
+shader_parameter/texture_normal = ExtResource("4_2vgng")
+shader_parameter/texture_orm = ExtResource("5_3bosx")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2tphd"]
+render_priority = 0
+shader = ExtResource("6_eako5")
+shader_parameter/texture_albedo = ExtResource("7_45kvb")
+shader_parameter/texture_emission = ExtResource("7_45kvb")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/emission = Color(1, 1, 1, 1)
+shader_parameter/emission_energy = 0.999999977648
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p7inx"]
+render_priority = 0
+shader = ExtResource("8_kxpw7")
+shader_parameter/albedo = Color(0.25, 0.10000001, 0, 0.8901961)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aq6iv"]
+render_priority = 0
+shader = ExtResource("6_eako5")
+shader_parameter/texture_albedo = ExtResource("9_hk5xj")
+shader_parameter/texture_emission = ExtResource("9_hk5xj")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/emission = Color(1, 1, 1, 1)
+shader_parameter/emission_energy = 1.46999996714256
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_75op4"]
+render_priority = 0
+shader = ExtResource("6_eako5")
+shader_parameter/texture_albedo = ExtResource("10_m4oix")
+shader_parameter/texture_emission = ExtResource("10_m4oix")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/emission = Color(1, 1, 1, 1)
+shader_parameter/emission_energy = 0.999999977648
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t0hei"]
+size = Vector3(1.4949402, 2.2000005, 1.002506)
+
+[sub_resource type="QuadOccluder3D" id="QuadOccluder3D_l52n1"]
+size = Vector2(1.4819765, 2.1065843)
+
+[node name="VendomatGeneral" unique_id=1730975691 instance=ExtResource("1_kwxy7")]
+script = ExtResource("2_kxpw7")
+vendomatType = "test"
+
+[node name="Vendomat" parent="." index="0" unique_id=606464979]
+surface_material_override/0 = SubResource("ShaderMaterial_dasjw")
+
+[node name="VendomatContents" parent="Vendomat" index="0" unique_id=1883383727]
+surface_material_override/0 = SubResource("ShaderMaterial_2tphd")
+
+[node name="VendomatGlass" parent="Vendomat" index="1" unique_id=1431893051]
+surface_material_override/0 = SubResource("ShaderMaterial_p7inx")
+
+[node name="VendomatScreens" parent="Vendomat" index="2" unique_id=1135296378]
+surface_material_override/0 = SubResource("ShaderMaterial_aq6iv")
+
+[node name="VendomatTopScreen" parent="Vendomat" index="3" unique_id=2053445999]
+surface_material_override/0 = SubResource("ShaderMaterial_75op4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Vendomat" index="4" unique_id=1959921435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0999998, -0.39163458)
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vendomat/StaticBody3D" index="0" unique_id=261133938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0071124434)
+shape = SubResource("BoxShape3D_t0hei")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="Vendomat" index="5" unique_id=553132736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0999998, -0.731351)
+occluder = SubResource("QuadOccluder3D_l52n1")
+
+[node name="VendomatProp" parent="." index="1" unique_id=1440128157 instance=ExtResource("12_hk5xj")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.14868203)
+visible = false
+
+[node name="MappingSpotlight" parent="." index="2" unique_id=1806315879 instance=ExtResource("13_hk5xj")]
+transform = Transform3D(1, 0, 0, 0, -0.97686523, 0.21385597, 0, -0.21385597, -0.97686523, 0, 1.6866897, -0.029072821)
+light_color = Color(1, 0.274, 0.00999999, 1)
+light_energy = 0.25
+distance_fade_begin = 10.0
+spot_range = 2.0
+spot_attenuation = 2.0
+spot_angle = 89.99
+spot_angle_attenuation = 0.042688824

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ca3ubgxjgrk46"]
+
+[ext_resource type="PackedScene" uid="uid://bkxfdln3qgji" path="res://Mapping/Mineshaft/Raw/RockOre1.glb" id="1_3260y"]
+[ext_resource type="Script" uid="uid://qoh4rm5ixawr" path="res://Mapping/Mineshaft/RockOre.gd" id="2_ovaxx"]
+[ext_resource type="Material" uid="uid://c2a1ttn77nlv0" path="res://Mesh/Materials/Props/CaveRockMat.tres" id="2_qbwp6"]
+[ext_resource type="Material" uid="uid://df2tir3pvv4on" path="res://Mesh/Materials/Props/CaveGoldRockMat.tres" id="3_ovaxx"]
+[ext_resource type="PackedScene" uid="uid://h5xguvxq7fid" path="res://Mapping/World/RockMineable.tscn" id="4_qbwp6"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_e3wii"]
+
+[node name="RockOre1" unique_id=1732364964 instance=ExtResource("1_3260y")]
+script = ExtResource("2_ovaxx")
+
+[node name="RockOre1" parent="." index="0" unique_id=125934089]
+transform = Transform3D(0.22653833, 0, 0.97400224, 0, 1, 0, -0.97400224, 0, 0.22653833, -0.0051890193, -0.3659342, 0.022310205)
+surface_material_override/0 = ExtResource("2_qbwp6")
+surface_material_override/1 = ExtResource("3_ovaxx")
+
+[node name="RockMineable" parent="." index="1" unique_id=1193758559 instance=ExtResource("4_qbwp6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07928926, 0.6555855)
+visible = false
+
+[node name="Pointer" type="MeshInstance3D" parent="." index="2" unique_id=346236637]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 1.5039451)
+mesh = SubResource("PrismMesh_e3wii")

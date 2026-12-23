@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://chqbgor7us381"]
+
+[ext_resource type="PackedScene" uid="uid://2qn0ts6itv71" path="res://Mapping/Mineshaft/Raw/ShelfIndustrial.glb" id="1_s6iy0"]
+[ext_resource type="Shader" uid="uid://nppvxa37stu7" path="res://Mesh/Shaders/Prop_all/ORMShader.gdshader" id="2_dvrv4"]
+[ext_resource type="Texture2D" uid="uid://ccvokwuagc4nl" path="res://Mapping/Mineshaft/Raw/Textures/Shelf_Shelf_BaseColor.png" id="3_2nnu1"]
+[ext_resource type="Texture2D" uid="uid://3a1fo51mkkqv" path="res://Mapping/Mineshaft/Raw/Textures/Shelf_Shelf_Normal.png" id="4_3nwt6"]
+[ext_resource type="Texture2D" uid="uid://bo4rrikkob8ra" path="res://Mapping/Mineshaft/Raw/Textures/Shelf_Shelf_ORM.png" id="5_gq3ai"]
+[ext_resource type="Material" uid="uid://ca55amqqgo470" path="res://Mesh/Materials/Props/CatwalkMat.tres" id="6_mf2em"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3bsk3"]
+render_priority = 0
+shader = ExtResource("2_dvrv4")
+shader_parameter/texture_albedo = ExtResource("3_2nnu1")
+shader_parameter/texture_normal = ExtResource("4_3nwt6")
+shader_parameter/texture_orm = ExtResource("5_gq3ai")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+
+[node name="ShelfIndustrial" unique_id=1412704790 instance=ExtResource("1_s6iy0")]
+
+[node name="ShelfIndustrial" parent="." index="0" unique_id=1577235588]
+surface_material_override/0 = SubResource("ShaderMaterial_3bsk3")
+surface_material_override/1 = ExtResource("6_mf2em")
+
+[node name="ShelfIndustrialCol" parent="ShelfIndustrial" index="0" unique_id=987223262]
+collision_layer = 2
+collision_mask = 2

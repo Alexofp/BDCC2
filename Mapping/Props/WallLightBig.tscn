@@ -23,7 +23,7 @@ lightSpecular = 0.5
 lightRange = 5.0
 lightEnergy = 2.0
 
-[node name="WallLightBig" parent="." index="0" unique_id=953654497]
+[node name="WallLightBig" parent="." index="0" unique_id=656863258]
 instance_shader_parameters/roughness_mult = 0.5
 instance_shader_parameters/trim_color_base = Color(0.5254902, 0.5254902, 0.5254902, 1)
 instance_shader_parameters/trim_color_main = Color(0.20784314, 0.20784314, 0.20784314, 1)

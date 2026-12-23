@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dogldwxmidpi0"]
+
+[ext_resource type="PackedScene" uid="uid://ci7m2yxq8h5ch" path="res://Mapping/Mineshaft/Raw/FenceCatwalkTurn.glb" id="1_pbqjn"]
+[ext_resource type="Shader" uid="uid://nppvxa37stu7" path="res://Mesh/Shaders/Prop_all/ORMShader.gdshader" id="2_q2q7j"]
+[ext_resource type="Texture2D" uid="uid://bnhmaklcndwls" path="res://Mapping/Mineshaft/Raw/Textures/CatwalkSubstance_CatwalkBase_BaseColor.png" id="3_gmlnd"]
+[ext_resource type="Texture2D" uid="uid://8ew1qk50sx17" path="res://Mapping/Mineshaft/Raw/Textures/CatwalkSubstance_CatwalkBase_Normal.png" id="4_u17bf"]
+[ext_resource type="Texture2D" uid="uid://c2wl4vugqxsf4" path="res://Mapping/Mineshaft/Raw/Textures/CatwalkSubstance_CatwalkBase_ORM.png" id="5_2bal5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d20fs"]
+render_priority = 0
+shader = ExtResource("2_q2q7j")
+shader_parameter/texture_albedo = ExtResource("3_gmlnd")
+shader_parameter/texture_normal = ExtResource("4_u17bf")
+shader_parameter/texture_orm = ExtResource("5_2bal5")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/ao_light_affect = 0.0
+shader_parameter/ao_mult = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+
+[node name="FenceCatwalkTurn" unique_id=1633181549 instance=ExtResource("1_pbqjn")]
+
+[node name="FenceCatwalkTurn" parent="." index="0" unique_id=1107208833]
+surface_material_override/0 = SubResource("ShaderMaterial_d20fs")
+
+[node name="FenceCatwalkTurncol" parent="FenceCatwalkTurn" index="0" unique_id=868861229]
+collision_layer = 2
+collision_mask = 2

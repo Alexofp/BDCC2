@@ -1,20 +1,8 @@
 [gd_scene format=3 uid="uid://h5xguvxq7fid"]
 
 [ext_resource type="PackedScene" uid="uid://csnoiieke2oej" path="res://Mapping/World/Raw/RockTest1.glb" id="1_dmags"]
-[ext_resource type="Texture2D" uid="uid://k3fqn8gimg6h" path="res://Mesh/Textures/Tileable/rock35/rock35_color.png" id="2_d53ro"]
-[ext_resource type="Texture2D" uid="uid://b1ogd70f5bxor" path="res://Mesh/Textures/Tileable/rock35/rock35_normal.png" id="3_tg3vt"]
-[ext_resource type="Texture2D" uid="uid://jp18v6311y2c" path="res://Mesh/Textures/Tileable/rock35/rock35_ORM.png" id="4_i7amm"]
+[ext_resource type="Material" uid="uid://dlpqvk287wyuc" path="res://Mesh/Materials/Props/RockMat.tres" id="2_oo4vv"]
 [ext_resource type="PackedScene" uid="uid://og8hq42pg7ig" path="res://AnimScenes/Scenes/Mining/MiningHandler.tscn" id="5_d53ro"]
-
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_25krb"]
-albedo_texture = ExtResource("2_d53ro")
-orm_texture = ExtResource("4_i7amm")
-normal_enabled = true
-normal_texture = ExtResource("3_tg3vt")
-ao_enabled = true
-uv1_scale = Vector3(2, 2, 2)
-uv1_triplanar = true
-uv1_triplanar_sharpness = 150.0
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_frf2e"]
 points = PackedVector3Array(-0.1194344, -0.530042, 1.6938463, 0.5252969, -1.0670823, -1.3166419, -1.7515945, -0.9143372, -0.35537085, -0.54409873, 0.9100247, -0.82331437, 1.5937955, 0.006512469, 0.08106999, 1.3662007, -1.10824, 0.29365385, -0.7443674, 0.31620568, 1.0771786, 1.0867938, 0.2640482, 0.9203397, -1.5732198, -0.746021, 1.0492314, -1.4002174, 0.16606693, -0.9331828, 1.5425634, -0.74345315, -0.93753374, 0.30621395, 0.8007603, -0.9262706, -0.64414454, -1.1553425, 0.5564725, 0.84393907, -1.3308342, -1.0422041, -0.75192803, 0.85011005, 0.13542564, -1.6130995, -0.15399629, 0.7213088, 1.1647723, -0.5281876, 1.2043203, 0.9372049, 0.636552, 0.39833102, -1.4154034, -0.7474093, -0.9995972, -1.193364, 0.22191297, -1.1008271, -0.16875237, 0.5243967, 1.0237006, 0.997633, -1.00424, 0.9317115, -0.11632956, 0.9422267, 0.18788493, -0.999192, -0.2583958, 1.4867738, 1.6546234, -0.90624887, -0.08060075, -0.59288085, -0.8404422, 1.402224, 0.46405616, -0.31280243, 1.616359, 1.2228942, -1.3312942, -0.6541022, 1.3110112, 0.2690454, -0.34100932, -1.550962, -1.0563467, 0.08196979, 1.5514694, -0.4770936, 0.7266297, 0.2002278, 0.6949415, -1.0328438)
@@ -23,7 +11,7 @@ points = PackedVector3Array(-0.1194344, -0.530042, 1.6938463, 0.5252969, -1.0670
 
 [node name="RockTest1" parent="." index="0" unique_id=201877930]
 transform = Transform3D(0.58746374, 0, 0, 0, 0.58746374, 0, 0, 0, 0.58746374, 0, 0.26800638, 0)
-surface_material_override/0 = SubResource("ORMMaterial3D_25krb")
+surface_material_override/0 = ExtResource("2_oo4vv")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="RockTest1" index="0" unique_id=936549972]
 
