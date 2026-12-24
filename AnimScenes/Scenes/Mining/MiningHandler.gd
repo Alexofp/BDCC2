@@ -7,13 +7,19 @@ class_name MiningHandler
 @onready var sit_spawner: AnimSceneSpawner = $SitSpawner
 @onready var pawn_interactable: PawnInteractable = %PawnInteractable
 @onready var stand_spot: Marker3D = %StandSpot
+@onready var recover_timer: Timer = %RecoverTimer
+
+var ore:float = 1.0
+var hasOre:bool = true
+
+signal onHasOreChanged(_hasOre:bool)
 
 func _ready():
 	pawn_interactable.setTarget(self)
 	#if(addAsWorldSitter):
 	#	World.addThing(WorldThing.SittingSpot, self)
 	World.addThing(WorldThing.MineRock, self)
-	
+	setHasOre(hasOre)
 
 func getInteractCategory(_pawn:CharacterPawn) -> InteractCategory:
 	var category := InteractCategory.new()
@@ -29,7 +35,7 @@ func getInteractCategory(_pawn:CharacterPawn) -> InteractCategory:
 func getQuickInteractActions(_pawn:CharacterPawn) -> Array[InteractEntryDo]:
 	var result:Array[InteractEntryDo] = []
 	
-	if(_pawn.isHoldingAPickaxe()): # Do this differently? Special action that checks if we have a pickaxe
+	if(_pawn.isHoldingAPickaxe() && hasOre): # Do this differently? Special action that checks if we have a pickaxe
 		result.append(InteractEntryDo.create("SitProp", ["dom", "Start mining"]))
 	
 	return result
@@ -64,7 +70,7 @@ func updateSitterMining(_dt:float = 0.0):
 		return
 	set_physics_process(true)
 	
-	if(!thePawn.isHoldingAPickaxe()):
+	if(!thePawn.isHoldingAPickaxe() || !canBeMined()):
 		sit_spawner.setSitter("dom", null)
 	
 	if(delayBetweenActions <= 0.0):
@@ -79,20 +85,57 @@ var delayBetweenActions:float = 0.0
 func _physics_process(_delta: float) -> void:
 	updateSitterMining(_delta)
 
+func canBeMined() -> bool:
+	return hasOre
+
+func doMine(_pawn:CharacterPawn):
+	ore -= RNG.randfRange(GM.GB.mineableRockMineMin, GM.GB.mineableRockMineMax)
+	if(ore <= 0.0):
+		setHasOre(false)
+
+func _on_recover_timer_timeout() -> void:
+	setHasOre(true)
+
+func startRecover():
+	if(!Network.isServer()):
+		return
+
+func setHasOre(_h:bool, _startRecover:bool = true):
+	hasOre = _h
+	if(hasOre):
+		ore = 1.0
+		if(!GM.main.world.freeRocks.has(self)):
+			GM.main.world.freeRocks.append(self)
+	else:
+		ore = 0.0
+		GM.main.world.freeRocks.erase(self)
+		if(_startRecover && Network.isServer() && recover_timer.is_stopped()):
+			recover_timer.start(RNG.randfRange(GM.GB.mineableRockRecoverTimeMin, GM.GB.mineableRockRecoverTimeMax))
+	onHasOreChanged.emit(hasOre)
+
 func saveNetworkData() -> Bins:
 	return Bins.saveStartEnd([
 		Bins.BINS, sit_spawner.saveNetworkData(),
+		Bins.Float, ore,
+		Bins.Bool, hasOre,
 	])
 
 func loadNetworkData(_data:Bins):
 	_data.loadStart()
 	sit_spawner.loadNetworkData(_data.readBins())
+	ore = _data.readFloat()
+	var _hasOre:bool = _data.readBool()
 	_data.endLoad()
+	setHasOre(_hasOre)
 			
 func saveData() -> Dictionary:
 	return {
 		sit = sit_spawner.saveData(),
+		o = ore,
+		ho = hasOre,
 	}
 
 func loadData(_data:Dictionary):
 	sit_spawner.loadData(SAVE.loadVar(_data, "sit", {}))
+	ore = SAVE.loadFloat(_data, "o", 1.0)
+	setHasOre(SAVE.loadBool(_data, "ho", true))

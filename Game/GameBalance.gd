@@ -10,7 +10,7 @@ class_name GameBalance
 ## How quickly should the annoyance fade. 0.01 = 1% per second
 var socialAnnoyanceFadeRate:float = 0.01
 ## How quickly should the cooldowns of social interactions go down
-var socialCooldownDecayRate:float = 1.0 #TODO: def=1.0
+var socialCooldownDecayRate:float = 1.0
 
 ## How many seconds before social exhaustion begins to recover
 var socialExhaustionRecoverStartAfter:float = 50.0
@@ -44,3 +44,16 @@ var combatBlockDamageBaseMult:float = 0.1
 var combatBlockDamageStrainedMult:float = 0.6
 ## When does block strain begins to have effect on the received damage
 var combatBlockStrainStartsAt:float = 0.5
+
+## Mining rocks stuff.
+var mineableRockRecoverTimeMin:float = 600.0
+var mineableRockRecoverTimeMax:float = 1800.0
+var mineableRockMineMin:float = 0.1
+var mineableRockMineMax:float = 0.4
+var mineableRockTime:float = 15.0
+
+## Pawn spawning/despawning stuff.
+var pawnSleepCD:float = 30.0
+var pawnGoToSleepAfter:float = 3600.0
+## What percentage of pawns relative to total character amount should always be out.
+var pawnMinAmountShare:float = 0.1

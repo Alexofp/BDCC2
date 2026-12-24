@@ -1225,6 +1225,8 @@ func updateDollHoleData():
 			thePart.applyDollHoleData(holeData)
 
 func animEvent(_eventID:String):
-	if(_eventID == "step"):
+	if(_eventID == "pickaxe"):
+		Audio.playSound3DAdvanced(self, preload("res://Sounds/Tools/PickaxeRandom.tres"))
+	elif(_eventID == "step"):
 		Audio.playSound3DAdvanced(self, preload("res://Sounds/Footsteps/Concrete.tres"), -5.0)
 #	print(_eventID)

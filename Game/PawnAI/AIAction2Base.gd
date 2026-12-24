@@ -194,6 +194,8 @@ const STATUS_TO_TEXT:Dictionary[int, String] = {
 func internal_sendActionStatusToParent(_status:int, _args:Array = []) -> bool:
 	if(DEBUG_AI_ACTIONS && OS.is_debug_build()):
 		Log.Print("- "+pawn.getID()+":"+id+(("(tag="+tag+"): ") if !tag.is_empty() else ": ")+STATUS_TO_TEXT.get(_status, "error"))
+	if(_status != STATUS_COMPLETED):
+		pass
 	if(parentAction):
 		return parentAction.onSubActionEndedFinal(_status, self, _args)
 	if(actionHandler):

@@ -1,11 +1,21 @@
 extends RefCounted
 class_name WorldPawnSpawner
 
-const PawnSleepCD:float = 30.0
-const PawnGoToSleepAfter:float = 300.0
-
 var nextSpawnTime:float = 3.0
 var spawnCD:Dictionary[String, float] # dict[charID, howMuchTime]
+var pawnsCanLeave:bool = true
+
+func loaderRegisters():
+	LoadSpreader.register(self)
+	LoadSpreader.register(self, 2.0, 1)
+
+func processScheduled(_delta:float, _key:int):
+	if(!Network.isServer()):
+		return
+	if(_key == 1):
+		checkPawnsCanLeave()
+		return
+	processSpawner(_delta)
 
 func spawnWave(_shareMin:float = 0.3, _shareMax:float = 0.5, _countCurrent:bool = true):
 	var theShare:float = RNG.randfRange(_shareMin, _shareMax)
@@ -65,6 +75,14 @@ func processSpawner(_dt:float):
 	for _charID:String in toRem:
 		spawnCD.erase(_charID)
 
+func checkPawnsCanLeave():
+	pawnsCanLeave = true
+	if(getPawnPopFullness() < GM.GB.pawnMinAmountShare || getCurrentPawnCount() <= 1):
+		pawnsCanLeave = false
+
+func canPawnsLeave() -> bool:
+	return pawnsCanLeave
+
 func trySpawnPawn() -> bool:
 	var theChars:Array[BaseCharacter] = getCharactersCanSpawn()
 	if(theChars.is_empty()):
@@ -101,7 +119,7 @@ func getCharactersCanSpawn() -> Array[BaseCharacter]:
 func onPawnWentHome(_pawn:CharacterPawn):
 	if(!_pawn):
 		return
-	spawnCD[_pawn.getID()] = PawnSleepCD
+	spawnCD[_pawn.getID()] = GM.GB.pawnSleepCD
 	var theFullness:float = getPawnPopFullness()
 	if(theFullness < 0.3):
 		nextSpawnTime = minf(RNG.randfRange(5.0, 15.0), nextSpawnTime)

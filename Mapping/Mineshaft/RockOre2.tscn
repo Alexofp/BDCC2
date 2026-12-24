@@ -4,23 +4,27 @@
 [ext_resource type="Script" uid="uid://qoh4rm5ixawr" path="res://Mapping/Mineshaft/RockOre.gd" id="2_7mut8"]
 [ext_resource type="Material" uid="uid://c2a1ttn77nlv0" path="res://Mesh/Materials/Props/CaveRockMat.tres" id="2_07qn7"]
 [ext_resource type="Material" uid="uid://df2tir3pvv4on" path="res://Mesh/Materials/Props/CaveGoldRockMat.tres" id="3_7mut8"]
-[ext_resource type="PackedScene" uid="uid://h5xguvxq7fid" path="res://Mapping/World/RockMineable.tscn" id="4_07qn7"]
+[ext_resource type="PackedScene" uid="uid://og8hq42pg7ig" path="res://AnimScenes/Scenes/Mining/MiningHandler.tscn" id="5_7mut8"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_4a5tc"]
 
-[node name="RockOre2" unique_id=2080811494 instance=ExtResource("1_icbcp")]
+[node name="RockOre2" unique_id=2080811494 node_paths=PackedStringArray("rock") instance=ExtResource("1_icbcp")]
 script = ExtResource("2_7mut8")
+rock = NodePath("RockOre2")
 
-[node name="RockOre2" parent="." index="0" unique_id=667291558]
+[node name="RockOre2" parent="." index="0" unique_id=1624348494]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2603501, -0.16002953)
 surface_material_override/0 = ExtResource("2_07qn7")
 surface_material_override/1 = ExtResource("3_7mut8")
 
-[node name="RockMineable" parent="." index="1" unique_id=1193758559 instance=ExtResource("4_07qn7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7677839)
-visible = false
+[node name="MiningHandler" parent="." index="1" unique_id=1469755165 instance=ExtResource("5_7mut8")]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2.0654607)
 
 [node name="Pointer" type="MeshInstance3D" parent="." index="2" unique_id=1424408696]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 1.5039451)
 mesh = SubResource("PrismMesh_4a5tc")
+
+[connection signal="onHasOreChanged" from="MiningHandler" to="." method="_on_mining_handler_on_has_ore_changed"]

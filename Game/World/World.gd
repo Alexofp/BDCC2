@@ -13,6 +13,8 @@ var thingsDynamic:Array[Node3D]
 var thingsCheckOnce:Array[Node3D]
 var kindToThings:Dictionary[int, Array] # dict[kind, array[thing]]
 
+var freeRocks:Array[MiningHandler]
+
 func getChunkPos2(_pos:Vector3) -> Vector2i:
 	return Vector2i(int(round(_pos.x/CHUNK_SIZE)), int(round(_pos.z/CHUNK_SIZE)))
 
@@ -359,22 +361,41 @@ func getClosestVendomat(_pos:Vector3, _type:String) -> PropVendomat:
 	
 	return theClosest
 
+func getRandomMineableRock(_pos:Vector3) -> MiningHandler:
+	if(freeRocks.is_empty()):
+		return null
+	var possible:Dictionary[MiningHandler, float] = {}
+	
+	for theHandler:MiningHandler in freeRocks:
+		if(theHandler.getAllFreeSitterSlots().is_empty() || !theHandler.canBeMined()):
+			continue
+		
+		var theDist:float = theHandler.global_position.distance_squared_to(_pos)
+		if(theDist < 20.0):
+			theDist = 20.0
+		var theScore:float = 100.0 / sqrt(theDist)
+		possible[theHandler] = theScore
+	
+	if(possible.is_empty()):
+		return null
+	return RNG.pickWeightedDict(possible)
+	
 func getClosestMineableRock(_pos:Vector3) -> MiningHandler:
-	var allProps:Array[Node3D] = GM.world.getAllOf(WorldThing.MineRock)
-	if(allProps.is_empty()):
+	if(freeRocks.is_empty()):
 		return null
 	var theClosest:MiningHandler = null
 	var theClosestDist:float = 0.0
 	
-	for theHandlerNode:Node3D in allProps:
-		if(theHandlerNode is MiningHandler):
-			var theHandler:MiningHandler = theHandlerNode
-			if(theHandler.getAllFreeSitterSlots().is_empty()):
-				continue
-			
-			var theDist:float = theHandler.global_position.distance_squared_to(_pos)
-			if(!theClosest || theDist < theClosestDist):
-				theClosest = theHandler
-				theClosestDist = theDist
+	for theHandler:MiningHandler in freeRocks:
+		if(theHandler.getAllFreeSitterSlots().is_empty() || !theHandler.canBeMined()):
+			continue
+		
+		var theDist:float = theHandler.global_position.distance_squared_to(_pos)
+		if(!theClosest || theDist < theClosestDist):
+			theClosest = theHandler
+			theClosestDist = theDist
 	
 	return theClosest
+
+func hasMineableRocks() -> bool:
+	return !freeRocks.is_empty()

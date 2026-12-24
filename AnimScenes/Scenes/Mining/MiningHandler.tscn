@@ -17,3 +17,9 @@ scene = ExtResource("3_v0025")
 
 [node name="PawnInteractable" parent="." unique_id=1185841991 instance=ExtResource("4_vqsif")]
 unique_name_in_owner = true
+
+[node name="RecoverTimer" type="Timer" parent="." unique_id=223374480]
+unique_name_in_owner = true
+one_shot = true
+
+[connection signal="timeout" from="RecoverTimer" to="." method="_on_recover_timer_timeout"]

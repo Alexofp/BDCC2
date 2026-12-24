@@ -48,6 +48,7 @@ func think():
 			# Only one can interact, others just gonna wait
 			if(GM.main.prop_ui_system.getPawnsOfProp(propUI).is_empty()):
 				pawn.setPropUI(propUI)
+				return # Adds delay
 			else:
 				return
 		else:

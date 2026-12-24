@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cl6u3xxdju7ib"]
+
+[ext_resource type="AudioStream" uid="uid://bjvnxxd5wdtp4" path="res://Sounds/Tools/Pickaxe1.ogg" id="1_2qkl8"]
+[ext_resource type="AudioStream" uid="uid://bwx8iaasn6nqs" path="res://Sounds/Tools/Pickaxe2.ogg" id="2_hgy2d"]
+[ext_resource type="AudioStream" uid="uid://16g5dgyttqko" path="res://Sounds/Tools/Pickaxe3.ogg" id="3_p37qw"]
+
+[resource]
+random_pitch = 1.0836633
+streams_count = 3
+stream_0/stream = ExtResource("1_2qkl8")
+stream_1/stream = ExtResource("2_hgy2d")
+stream_2/stream = ExtResource("3_p37qw")

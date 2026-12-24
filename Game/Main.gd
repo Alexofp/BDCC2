@@ -310,13 +310,11 @@ func _process(_delta: float) -> void:
 				if(interact_menu.isActuallyVisible()):
 					interact_menu.showBestTarget()
 					#showInteractMenuSpecific(GM.pcPawn)
-	
-	if(Network.isServer()):
-		pawnSpawner.processSpawner(_delta)
 
 func loaderRegisters() -> void:
 	LoadSpreader.register(self)
 	LoadSpreader.register(self, 1.0, 1)
+	pawnSpawner.loaderRegisters()
 
 func processScheduled(_delta:float, _key:int):
 	if(_key == 1):
