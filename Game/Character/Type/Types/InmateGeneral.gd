@@ -24,3 +24,5 @@ func giveDefaultClothes(_char:BaseCharacter):
 	theShorts.recolorForCharacterType(self)
 	_char.inventory.equipItem(theShorts, InventorySlot.Bottom)
 	_char.inventory.equipItem(GlobalRegistry.createItem("InmateCollar"), InventorySlot.Collar)
+	
+	_char.addCredits(5)

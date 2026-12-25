@@ -19,7 +19,7 @@ func _ready():
 	#if(addAsWorldSitter):
 	#	World.addThing(WorldThing.SittingSpot, self)
 	World.addThing(WorldThing.MineRock, self)
-	setHasOre(hasOre)
+	setHasOre(RNG.chance(GM.GB.mineableRockPercentageEnabled*100.0))
 
 func getInteractCategory(_pawn:CharacterPawn) -> InteractCategory:
 	var category := InteractCategory.new()
@@ -94,7 +94,15 @@ func doMine(_pawn:CharacterPawn):
 		setHasOre(false)
 
 func _on_recover_timer_timeout() -> void:
-	setHasOre(true)
+	var thePercentage:float = GM.main.world.getPercentageOfMineableRocks()
+	var _shouldEnable:bool = true
+	if(thePercentage > GM.GB.mineableRockPercentageEnabled):
+		if(RNG.chance(90.0)):
+			_shouldEnable = false
+	else:
+		if(RNG.chance(10.0)):
+			_shouldEnable = false
+	setHasOre(_shouldEnable)
 
 func startRecover():
 	if(!Network.isServer()):
@@ -106,12 +114,22 @@ func setHasOre(_h:bool, _startRecover:bool = true):
 		ore = 1.0
 		if(!GM.main.world.freeRocks.has(self)):
 			GM.main.world.freeRocks.append(self)
+		if(Network.isServerNotSingleplayer()):
+			GM.main.networked_nodes.sendGlobalEvent(self, "ore")
 	else:
 		ore = 0.0
 		GM.main.world.freeRocks.erase(self)
 		if(_startRecover && Network.isServer() && recover_timer.is_stopped()):
 			recover_timer.start(RNG.randfRange(GM.GB.mineableRockRecoverTimeMin, GM.GB.mineableRockRecoverTimeMax))
+		if(Network.isServerNotSingleplayer()):
+			GM.main.networked_nodes.sendGlobalEvent(self, "noore")
 	onHasOreChanged.emit(hasOre)
+
+func handleGlobalEvent(_id:String, _args:Array):
+	if(_id == "ore"):
+		setHasOre(true)
+	elif(_id == "noore"):
+		setHasOre(false)
 
 func saveNetworkData() -> Bins:
 	return Bins.saveStartEnd([

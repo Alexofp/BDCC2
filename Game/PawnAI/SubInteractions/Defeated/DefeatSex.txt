@@ -1,0 +1,11 @@
+def DefeatSexStart
+fill DefeatSexStart simple
+<
+Come here, let's have some fun.
+>
+
+def DefeatSexAfterSex
+fill DefeatSexAfterSex simple
+<
+Go away now.
+>

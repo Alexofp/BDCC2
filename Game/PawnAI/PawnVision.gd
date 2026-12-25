@@ -8,6 +8,8 @@ var blind:bool = false
 
 var seePawns:Array[CharacterPawn] = []
 
+const DEBUG_PAWN_VISION:bool = false
+
 func saveData() -> Dictionary:
 	var memoryData:Array = []
 	for thePawn:CharacterPawn in memory:
@@ -295,6 +297,8 @@ func makeSeePawn(_newPawn:CharacterPawn):
 	theMem.time = 0.0
 
 func getDebugString() -> String:
+	if(!DEBUG_PAWN_VISION):
+		return ""
 	var strs:Array[String]
 	for thePawn:CharacterPawn in memory:
 		var theSeen := memory[thePawn]

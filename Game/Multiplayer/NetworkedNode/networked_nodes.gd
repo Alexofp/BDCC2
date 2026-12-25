@@ -162,14 +162,13 @@ func getAllDynamicSyncNodes() -> Array[Node]:
 	return get_tree().get_nodes_in_group(SYNC_DYNAMIC_GROUP)
 
 # Sends an event to every client (and server too)
-func sendGlobalEvent(_node:Node, _eventID:String, _args:Array=[]):
+func sendGlobalEvent(_node:Node, _eventID:String, _args:Array=[], _sendLocally:bool = false):
 	if(!Network.isServer()):
 		assert(false, "THIS FUNCTION CAN ONLY BE CALLED FROM A SERVER")
 		return
 	var theNodeRef = GI.getUniqueIDOf(_node)
 	
-	# Call it locally
-	if(_node.has_method("handleGlobalEvent")):
+	if(_sendLocally && _node.has_method("handleGlobalEvent")):
 		_node.call("handleGlobalEvent", _eventID, _args)
 	
 	Network.rpcClients(handleNodeGlobalEvent_RPC.bind(theNodeRef, _eventID, _args))

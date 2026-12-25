@@ -55,7 +55,7 @@ func getItemActionAIScore(_context:ItemUseContext, _actionID:String, _actionScor
 		return 0.0
 	return _actionScore
 
-func getStealChance() -> float:
+func getStealChance(_isEquipped:bool = false) -> float:
 	return 0.8
 
 func getBuyPrice() -> int:

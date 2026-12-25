@@ -123,14 +123,14 @@ func onPawnChange(_newPawn:CharacterPawn):
 	if(doll):
 		doll = null
 		onDollSwitch.emit(doll, _theOldDoll)
-		print(doll, "  ", _theOldDoll)
+		#print(doll, "  ", _theOldDoll)
 	pawn = _newPawn
 	if(pawn):
 		#pawn.tree_exiting.connect(onPawnDeleted)
 		pawn.dollSwitched.connect(onDollChanged)
 		doll = pawn.getDoll()
 		onDollSwitch.emit(doll, _theOldDoll)
-		print(doll, "  ", _theOldDoll)
+		#print(doll, "  ", _theOldDoll)
 	
 	onPawnSwitch.emit(_newPawn)
 	#dollUpdate()
@@ -149,7 +149,7 @@ func internal_updateDoll():
 	else:
 		doll = pawn.getDoll()
 	onDollSwitch.emit(doll, _theOldDoll)
-	print(doll, "  ", _theOldDoll)
+	#print(doll, "  ", _theOldDoll)
 
 # Returns the node that this pose spot belongs to
 # Either a PropHandlerBase or a SexEngine

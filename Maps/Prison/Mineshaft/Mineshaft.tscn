@@ -159,7 +159,6 @@ metadata/asset_placer_res_id = "uid://slgtsa44doi0"
 [node name="PickaxeTakingAwayArea" parent="MineshaftPassage" index="1" unique_id=1616394255 instance=ExtResource("8_30c3j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09546143, -1.2092434)
 notAllowedText = "You're not allowed to have a pickaxe here."
-areaSize = Vector3(3.805, 2.385, 2.19)
 
 [node name="ShelfIndustrial" parent="." index="6" unique_id=1412704790 instance=ExtResource("8_ed100")]
 transform = Transform3D(0.9654459, -0.03043422, -0.2588189, 0.03150781, 0.9995035, -9.313226e-10, 0.2586904, -0.0081548225, 0.96592546, 0.93745404, -4.6520123, -23.081257)
@@ -564,7 +563,7 @@ transform = Transform3D(0.7071064, 0, 0.70710635, 0, 1, 0, -0.70710635, 0, 0.707
 metadata/asset_placer_res_id = "uid://dj0wn4fo8yawq"
 
 [node name="RockOre1_5" parent="." index="104" unique_id=382389843 instance=ExtResource("38_g8p5h")]
-transform = Transform3D(-0.25881904, 0, -0.9659256, 0, 1, 0, 0.9659256, 0, -0.25881904, -0.6176448, -5.3698654, -56.389214)
+transform = Transform3D(-0.25881904, 0, -0.9659256, 0, 1, 0, 0.9659256, 0, -0.25881904, -0.6176448, -5.865333, -56.389214)
 metadata/asset_placer_res_id = "uid://ca3ubgxjgrk46"
 
 [node name="FloorLight_2" parent="." index="105" unique_id=102718975 instance=ExtResource("40_bwixw")]

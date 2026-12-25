@@ -56,6 +56,7 @@
 [ext_resource type="PackedScene" uid="uid://bje3wtdsfumtw" path="res://Mapping/Walls/WallA2x4.tscn" id="52_33us8"]
 [ext_resource type="PackedScene" uid="uid://bhcye3dmeh5hu" path="res://Mapping/Walls/WallA2x1.tscn" id="53_k07n6"]
 [ext_resource type="PackedScene" uid="uid://06pfnmb305cv" path="res://Mapping/Props/WallLight.tscn" id="54_fg2tu"]
+[ext_resource type="Script" uid="uid://bk2usb0cebd30" path="res://Mapping/Props/VendomatGeneral.gd" id="57_v8tc3"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_bkld8"]
 
@@ -1319,3 +1320,9 @@ metadata/asset_placer_res_id = "uid://c5qw6lii6gf8a"
 [node name="WallLight" parent="." unique_id=1410158991 instance=ExtResource("54_fg2tu")]
 transform = Transform3D(1.4901161e-08, 0, 0.99999976, 0, 1, 0, -0.99999976, 0, 1.4901161e-08, -2.6637564, 2, 22)
 metadata/asset_placer_res_id = "uid://06pfnmb305cv"
+
+[node name="VendomatGeneral" type="Node3D" parent="." unique_id=1572461274 instance=ExtResource("4_7m8vq")]
+transform = Transform3D(1.1920929e-07, 0, -0.99999946, 0, 1, 0, 0.99999946, 0, 1.1920929e-07, 4.5469646, -2, 3.6725144)
+script = ExtResource("57_v8tc3")
+vendomatType = "kinky"
+metadata/asset_placer_res_id = "uid://dhbu8i506nmte"

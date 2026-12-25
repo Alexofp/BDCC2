@@ -18,7 +18,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2603501, -0.16002953)
 surface_material_override/0 = ExtResource("2_07qn7")
 surface_material_override/1 = ExtResource("3_7mut8")
 
-[node name="MiningHandler" parent="." index="1" unique_id=1469755165 instance=ExtResource("5_7mut8")]
+[node name="MiningHandler" parent="." index="1" unique_id=1469755165 groups=["SyncChild", "SyncStatic"] instance=ExtResource("5_7mut8")]
 unique_name_in_owner = true
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 2.0654607)
 

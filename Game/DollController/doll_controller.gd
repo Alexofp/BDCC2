@@ -365,6 +365,12 @@ func processScheduled(_delta:float, _key:int):
 
 func _physics_process(_delta:float):
 	var theIsControlledByUs:bool = isControlledByUs()
+	#if(theIsControlledByUs):
+	#	if(_delta > 0.0):
+	#		_physics_process.call_deferred(-_delta)
+	#		return
+	#	else:
+	#		_delta = -_delta
 	#processCameraBlindness()
 	#processRandomLookAt(_delta)
 

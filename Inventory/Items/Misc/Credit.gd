@@ -14,5 +14,8 @@ func getDescription() -> String:
 func canCombine() -> bool:
 	return true
 
-func getStealChance() -> float:
+func getStealChance(_isEquipped:bool = false) -> float:
 	return 0.3
+
+func canGiftItemAtAll() -> bool:
+	return false

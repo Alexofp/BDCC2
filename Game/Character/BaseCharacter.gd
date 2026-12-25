@@ -776,7 +776,10 @@ func hasReachablePenisOrStrapon() -> bool:
 	return hasReachablePenis() || isWearingStrapon()
 
 func hasVagina() -> bool:
-	return true #TODO: Implement me
+	var theBody:BodypartBase = getBodypart(BodypartSlot.Body)
+	if(theBody && (theBody is BodypartBodyBase)):
+		return theBody.hasVagina()
+	return false
 	
 ## Should return true if the character has a vagina and it's not blocked by something like chastity belt or chastity piercings
 func hasReachableVagina() -> bool:

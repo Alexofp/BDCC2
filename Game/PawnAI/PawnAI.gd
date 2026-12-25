@@ -165,7 +165,7 @@ func teleportToNextPathPosition() -> bool:
 	return true
 
 func processRare(_dt:float):
-	if(pawn.isControlledByAnyPlayer()):
+	if(pawn.isControlledByAnyPlayer() || pawn.isDoingSex()):
 		#actionHandler.stopAll()
 		return
 	goalHandler.processRare(_dt)

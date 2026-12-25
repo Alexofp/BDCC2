@@ -335,3 +335,6 @@ func applyOption(_optionID:String, _value:Variant):
 		var theChar := getCharacter()
 		if(theChar):
 			theChar.triggerLeashpointUpdate()
+
+func hasVagina() -> bool:
+	return vagina

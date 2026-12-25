@@ -45,7 +45,10 @@ var combatBlockDamageStrainedMult:float = 0.6
 ## When does block strain begins to have effect on the received damage
 var combatBlockStrainStartsAt:float = 0.5
 
-## Mining rocks stuff.
+# Mining rocks stuff.
+
+## What percentage of rocks should be mineable roughly
+var mineableRockPercentageEnabled:float = 0.5
 var mineableRockRecoverTimeMin:float = 600.0
 var mineableRockRecoverTimeMax:float = 1800.0
 var mineableRockMineMin:float = 0.1

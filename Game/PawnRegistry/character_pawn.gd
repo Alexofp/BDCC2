@@ -2046,8 +2046,17 @@ func calcPossibleLoot(_thief:CharacterPawn, _lootType:int = LOOTING_STEAL, _maxE
 		return []
 	
 	var possible:Array = []
+	for theSlot:int in theInv.equipped:
+		var theItem:ItemBase = theInv.equipped[theSlot]
+		if(!theItem.canBeStolenWhileEquipped()):
+			continue
+		var theChance:float = theItem.getLootChance(_lootType, true)
+		if(!RNG.chance(theChance*100.0)):
+			continue
+		possible.append([theItem.uniqueID, theItem.amount])
+	
 	for theItem:ItemBase in theInv.items:
-		var theChance:float = theItem.getLootChance(_lootType)
+		var theChance:float = theItem.getLootChance(_lootType, false)
 		var theCanStealAm:int = Util.rollStealAmount(theItem.amount, theChance)
 		if(theCanStealAm <= 0):
 			continue

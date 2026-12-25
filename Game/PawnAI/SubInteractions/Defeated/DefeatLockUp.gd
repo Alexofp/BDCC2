@@ -2,8 +2,8 @@ extends InteractionSocialBase
 
 func _init() -> void:
 	id = "DefeatLockUp"
-	socialActionName = "Lock up"
-	socialDefaultScore = 1.0
+	socialActionName = "Lock up and use"
+	socialDefaultScore = 0.5
 	#socialActionCategory = CATEGORY_FRIENDLY
 	
 	registerForInteractionType = [InteractionType.Defeated]

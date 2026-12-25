@@ -431,6 +431,11 @@ func isBondageGear() -> bool:
 func isStrapon() -> bool:
 	return false
 
+func canBeStolenWhileEquipped() -> bool:
+	if(isBondageGear()):
+		return false
+	return true
+
 const EQUIP_OK = 0
 const EQUIP_SLOT_OCCUPIED = 1
 const EQUIP_MISSING_BODYPART = 2 #Trying to equip a chastity cage onto a character with no penis or something
@@ -633,6 +638,8 @@ func calculateItemValue(_ctx:ItemValueContext) -> float:
 	return theValue
 
 func canGiftItemAtAll() -> bool:
+	if(isWeirdItem()):
+		return false
 	if(cachedFlags & CACHEDFLAG_NOGIFTING):
 		return false
 	return canDropItem()
@@ -705,17 +712,22 @@ func sendGlobalEvent(_eventID:int, _args:Array = [], _sendLocally:bool = true, _
 func onGlobalEvent(_eventID:int, _args:Array):
 	pass
 
-func getStealChance() -> float:
+func isWeirdItem() -> bool:
+	return true
+
+func getStealChance(_isEquipped:bool = false) -> float:
+	return 0.1
+
+func getSearchTakeChance(_isEquipped:bool = false) -> float:
 	return 0.0
 
-func getSearchTakeChance() -> float:
-	return 0.0
-
-func getLootChance(_lootType:int) -> float:
+func getLootChance(_lootType:int, _isEquipped:bool = false) -> float:
+	if(isWeirdItem()):
+		return 0.0
 	if(_lootType == CharacterPawn.LOOTING_STEAL):
-		return getStealChance()
+		return getStealChance(_isEquipped)
 	if(_lootType == CharacterPawn.LOOTING_SEARCH):
-		return getSearchTakeChance()
+		return getSearchTakeChance(_isEquipped)
 	return 0.0
 
 func shouldAIDoActions() -> bool:

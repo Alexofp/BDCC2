@@ -792,6 +792,7 @@ notAllowedText = "You're not allowed to have a pickaxe here."
 
 [node name="VendomatGeneral_1" parent="Usefull" unique_id=1730975691 instance=ExtResource("14_mebx5")]
 transform = Transform3D(-1.4901161e-08, 0, 0.99999976, 0, 1, 0, -0.99999976, 0, -1.4901161e-08, 9.155002, 5, 14.074335)
+vendomatType = "clothing"
 metadata/asset_placer_res_id = "uid://dhbu8i506nmte"
 
 [node name="ReflectionProbe" type="ReflectionProbe" parent="Usefull" unique_id=480369977]

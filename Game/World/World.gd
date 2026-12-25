@@ -3,7 +3,7 @@ class_name World
 
 ## Class responsible for finding nearby points of interest
 
-const DEBUG_WORLD:bool = true
+const DEBUG_WORLD:bool = false
 const CHUNK_SIZE = 50.0
 
 var things:Dictionary[int, Dictionary] # dict[kind, dict[vec2i, array[thing]]]
@@ -67,7 +67,7 @@ func addThingToWorld(_kind:int, _node:Node3D, _dynamic:bool = false):
 		thingsDynamic.append(_node)
 	else:
 		thingsCheckOnce.append(_node)
-	if(DEBUG_WORLD):
+	if(DEBUG_WORLD && OS.is_debug_build()):
 		Log.Print("(World) thing added "+str(theVec2)+": "+str(_node))
 
 func onThingRemoved(_node:Node3D):
@@ -92,7 +92,7 @@ func onThingRemoved(_node:Node3D):
 	thingToCachedPos.erase(_node)
 	thingsDynamic.erase(_node)
 	thingsCheckOnce.erase(_node)
-	if(DEBUG_WORLD):
+	if(DEBUG_WORLD && OS.is_debug_build()):
 		Log.Print("(World) thing removed "+str(thePos)+": "+str(_node))
 
 func _ready() -> void:
@@ -399,3 +399,11 @@ func getClosestMineableRock(_pos:Vector3) -> MiningHandler:
 
 func hasMineableRocks() -> bool:
 	return !freeRocks.is_empty()
+
+func getPercentageOfMineableRocks() -> float:
+	var allRocks:Array[Node3D] = getAllOf(WorldThing.MineRock)
+	var allAmount:int = allRocks.size()
+	var mineableAmount:int = freeRocks.size()
+	if(allAmount <= 0):
+		return 0.0
+	return float(mineableAmount)/float(allAmount)

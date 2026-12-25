@@ -92,5 +92,5 @@ func doOpenForPawn(_pawn:CharacterPawn):
 	if(theOwnerPawn):
 		theOwnerPawn.sendToChat("Rumors spread fast. "+_pawn.getFullName()+" has just opened the stolen bag of items, you can no longer retrieve it.", Color(0.87, 0.76, 0.4, 1.0))
 
-func canGiftItemAtAll() -> bool:
-	return false
+func isWeirdItem() -> bool:
+	return true
